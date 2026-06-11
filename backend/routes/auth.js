@@ -14,74 +14,128 @@ const cookieOptions = {
 };
 
 const generateToken = (id) => {
-    return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "30d" });
+    return jwt.sign({ id }, process.env.JWT_SECRET, {
+        expiresIn: "30d",
+    });
 };
 
 // Register a new user
 router.post("/register", async (req, res) => {
-    const { email, password } = req.body || {};
-    if (!email || !password) {
-        return res.status(400).json({ message: "Please provide all fields" });
+    try {
+        console.log("REGISTER BODY:", req.body);
+
+        const { email, password } = req.body || {};
+
+        if (!email || !password) {
+            return res.status(400).json({
+                message: "Please provide all fields",
+            });
+        }
+
+        const userExists = await pool.query(
+            "SELECT * FROM users WHERE email = $1",
+            [email],
+        );
+
+        if (userExists.rows.length > 0) {
+            return res.status(400).json({
+                message: "User already exists",
+            });
+        }
+
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash(password, salt);
+
+        const newUser = await pool.query(
+            "INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email",
+            [email, hashedPassword],
+        );
+
+        const token = generateToken(newUser.rows[0].id);
+
+        res.cookie("token", token, cookieOptions);
+
+        return res.status(201).json({
+            user: newUser.rows[0],
+            message: "User registered successfully",
+        });
+    } catch (error) {
+        console.error("Register error:", error);
+
+        return res.status(500).json({
+            message: "Server error",
+        });
     }
-
-    const userExists = await pool.query(
-        "SELECT * FROM users WHERE email = $1",
-        [email],
-    );
-
-    if (userExists.rows.length > 0) {
-        return res.status(400).json({ message: "User already exists" });
-    }
-
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(password, salt);
-
-    const newUser = await pool.query(
-        "INSERT INTO users (email, password) VALUES ($1, $2) RETURNING id, email",
-        [email, hashedPassword],
-    );
-
-    const token = generateToken(newUser.rows[0].id);
-    res.cookie("token", token, cookieOptions);
-    res.status(201).json({
-        user: newUser.rows[0],
-        message: "User registered successfully",
-    });
 });
 
 // Login user
 router.post("/login", async (req, res) => {
-    const { email, password } = req.body || {};
-    if (!email || !password) {
-        return res.status(400).json({ message: "Please provide all fields" });
+    try {
+        console.log("LOGIN BODY:", req.body);
+
+        const { email, password } = req.body || {};
+
+        if (!email || !password) {
+            return res.status(400).json({
+                message: "Please provide all fields",
+            });
+        }
+
+        const user = await pool.query("SELECT * FROM users WHERE email = $1", [
+            email,
+        ]);
+
+        if (user.rows.length === 0) {
+            return res.status(400).json({
+                message: "Invalid credentials",
+            });
+        }
+
+        const isMatch = await bcrypt.compare(
+            password,
+            user.rows[0].password_hash,
+        );
+
+        if (!isMatch) {
+            return res.status(400).json({
+                message: "Invalid credentials",
+            });
+        }
+
+        const token = generateToken(user.rows[0].id);
+
+        res.cookie("token", token, cookieOptions);
+
+        return res.json({
+            user: {
+                id: user.rows[0].id,
+                email: user.rows[0].email,
+            },
+            message: "User logged in successfully",
+        });
+    } catch (error) {
+        console.error("Login error:", error);
+
+        return res.status(500).json({
+            message: "Server error",
+        });
     }
-
-    const user = await pool.query("SELECT * FROM users WHERE email = $1", [
-        email,
-    ]);
-
-    if (user.rows.length === 0) {
-        return res.status(400).json({ message: "Invalid credentials" });
-    }
-
-    const isMatch = await bcrypt.compare(password, user.rows[0].password);
-
-    if (!isMatch) {
-        return res.status(400).json({ message: "Invalid credentials" });
-    }
-
-    const token = generateToken(user.rows[0].id);
-    res.cookie("token", token, cookieOptions);
-    res.json({ user: user.rows[0], message: "User logged in successfully" });
 });
 
 // Me route to get current user info
 router.get("/me", authMiddleware, async (req, res) => {
-    res.json({ user: req.user || null });
+    return res.json({
+        user: req.user || null,
+    });
 });
 
 // Logout user
 router.post("/logout", (req, res) => {
     res.clearCookie("token", cookieOptions);
-    res.json({ message: "User logged out successfully" });
+
+    return res.json({
+        message: "User logged out successfully",
+    });
 });
+
+export default router;

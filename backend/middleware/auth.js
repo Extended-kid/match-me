@@ -26,3 +26,5 @@ export const authMiddleware = async (req, res, next) => {
         res.status(401).json({ message: "Not authorized" });
     }
 };
+
+export default authMiddleware;
