@@ -22,8 +22,6 @@ const generateToken = (id) => {
 // Register a new user
 router.post("/register", async (req, res) => {
     try {
-        console.log("REGISTER BODY:", req.body);
-
         const { email, password } = req.body || {};
 
         if (!email || !password) {
@@ -60,8 +58,6 @@ router.post("/register", async (req, res) => {
             message: "User registered successfully",
         });
     } catch (error) {
-        console.error("Register error:", error);
-
         return res.status(500).json({
             message: "Server error",
         });
@@ -71,8 +67,6 @@ router.post("/register", async (req, res) => {
 // Login user
 router.post("/login", async (req, res) => {
     try {
-        console.log("LOGIN BODY:", req.body);
-
         const { email, password } = req.body || {};
 
         if (!email || !password) {
