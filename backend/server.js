@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.js";
+import pool from "./config/db.js";
 
 dotenv.config();
 
@@ -31,32 +32,25 @@ app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
 
-app.get("/users", (req, res) => {
-  const users = [
-    {
-      id: 1,
-      name: "Alice",
-      profilePictureUrl: null,
-      age: 25,
-      city: "Tallinn",
-    },
-    {
-      id: 2,
-      name: "Bob",
-      profilePictureUrl: null,
-    age: 30,
-      city: "Tallinn",
-    },
-    {
-      id: 3,
-      name: "Charlie",
-      profilePictureUrl: null,
-      age: 35,
-      city: "Tallinn",
-    },
-  ];
+app.get("/users", async (req, res) => {
+    try {
+        const result = await pool.query(`
+      SELECT
+        users.id,
+        profiles.display_name AS name,
+        profiles.age,
+        profiles.city,
+        profiles.profile_picture_url AS "profilePictureUrl"
+      FROM users
+      JOIN profiles ON profiles.user_id = users.id
+      ORDER BY users.id
+    `);
 
-  res.json(users);
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Failed to load users:", error);
+        res.status(500).json({ error: "Failed to load users" });
+    }
 });
 
 export default app;

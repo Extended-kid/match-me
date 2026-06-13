@@ -4,8 +4,8 @@ type User = {
   id: number;
   name: string;
   profilePictureUrl: string | null;
-  age: number;
-  city: string;
+  age: number | null;
+  city: string | null;
 };
 
 function UserList() {
@@ -33,8 +33,8 @@ function UserList() {
                 {user.profilePictureUrl ? "🖼️" : "👤"}
             </div>
             <p className="user-name">{user.name}</p>
-            <p className="user-age">{user.age} years old</p>
-            <p className="user-city">{user.city}</p>
+            {user.age !== null && <p className="user-age">{user.age} years old</p>}
+            {user.city !== null && <p className="user-city">{user.city}</p>}
             </div>
         ))}
         </div>
