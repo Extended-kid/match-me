@@ -1,35 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8" />
-    <title>Match Me Auth Test</title>
-    <link rel="stylesheet" href="./style.css" />
-</head>
-<body>
-    <h1>Match Me</h1>
-
-    <div id="guest-view">
-        <h2>Register</h2>
-        <form id="register-form">
-            <input id="register-email" type="email" placeholder="Email" />
-            <input id="register-password" type="password" placeholder="Password" />
-            <button type="submit">Register</button>
-        </form>
-
-        <h2>Login</h2>
-        <form id="login-form">
-            <input id="login-email" type="email" placeholder="Email" />
-            <input id="login-password" type="password" placeholder="Password" />
-            <button type="submit">Login</button>
-        </form>
-    </div>
-
-    <div id="user-view" hidden>
-        <h2 id="hello-text"></h2>
-        <button id="logout-button">Logout</button>
-    </div>
-    <p id="message"></p>
-
-    <script src="./app.js"></script>
-</body>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Match Me</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
