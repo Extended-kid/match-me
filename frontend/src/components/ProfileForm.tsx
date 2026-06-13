@@ -1,4 +1,5 @@
 import { SyntheticEvent, useState } from "react";
+import { API_URL } from "../api";
 
 function ProfileForm() {
   const [name, setName] = useState("");
@@ -11,7 +12,7 @@ function ProfileForm() {
         event.preventDefault();
 
         try {
-            const response = await fetch("http://localhost:3000/api/profile", {
+            const response = await fetch(`${API_URL}/profile`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

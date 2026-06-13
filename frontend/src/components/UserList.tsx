@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../api";
 
 type User = {
   id: number;
@@ -13,7 +14,7 @@ function UserList() {
 
   useEffect(() => {
     async function loadUsers() {
-      const response = await fetch("http://localhost:3000/api/users");
+      const response = await fetch(`${API_URL}/users`);
       const data: User[] = await response.json();
 
       setUsers(data);
