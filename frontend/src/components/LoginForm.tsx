@@ -1,7 +1,16 @@
 import { SyntheticEvent, useState } from "react";
 import { API_URL } from "../api";
 
-function LoginForm() {
+type User = {
+    id: number;
+    email: string;
+};
+
+type LoginFormProps = {
+    onLogin: (user: User) => void;
+};
+
+function LoginForm({ onLogin }: LoginFormProps) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [message, setMessage] = useState("");
@@ -38,6 +47,7 @@ function LoginForm() {
             const meData = await meResponse.json();
             console.log("Current user:", meData);
             setMessage("Logged in!");
+            onLogin(meData.user);
         } catch (error) {
             console.error("Login request failed:", error);
             setMessage("Login failed.");

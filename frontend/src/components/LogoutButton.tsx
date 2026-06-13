@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { API_URL } from "../api";
 
-function LogoutButton() {
+type LogoutButtonProps = {
+    onLogout: () => void;
+};
+
+function LogoutButton({ onLogout }: LogoutButtonProps) {
     const [message, setMessage] = useState("");
 
     async function handleLogout() {
@@ -19,6 +23,7 @@ function LogoutButton() {
             }
 
             setMessage("Logged out!");
+            onLogout();
         } catch (error) {
             console.error("Logout request failed:", error);
             setMessage("Logout failed.");
