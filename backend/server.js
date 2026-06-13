@@ -34,7 +34,7 @@ app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
 
-app.get("/users", async (req, res) => {
+app.get("/api/users", async (req, res) => {
     try {
         const result = await pool.query(`
       SELECT

@@ -53,7 +53,7 @@ router.put("/", authMiddleware, async (req, res) => {
                 about_me,
                 is_complete
              )
-             VALUES ($1, $2, $3, $4, $5, $6, $7)
+             VALUES ($1, $2, $3, $4, $5, $6, true)
              ON CONFLICT (user_id) DO UPDATE SET
                 display_name = EXCLUDED.display_name,
                 age = EXCLUDED.age,

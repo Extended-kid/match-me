@@ -13,7 +13,7 @@ function UserList() {
 
   useEffect(() => {
     async function loadUsers() {
-      const response = await fetch("http://localhost:3000/users");
+      const response = await fetch("http://localhost:3000/api/users");
       const data: User[] = await response.json();
 
       setUsers(data);

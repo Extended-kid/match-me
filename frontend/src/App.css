@@ -45,3 +45,9 @@ body {
   font-size: 18px;
   font-weight: bold;
 }
+
+.form-message {
+    color: red;
+    font-weight: bold;
+    margin-top: 12px;
+}
