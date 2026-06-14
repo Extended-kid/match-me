@@ -55,7 +55,7 @@ function LoginForm({ onLogin }: LoginFormProps) {
     }
 
     return (
-        <section className="login-form">
+        <section id="login-form" className="login-form">
             <h2>Login</h2>
             <form onSubmit={handleLogin}>
                 <input

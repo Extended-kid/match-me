@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "./api";
 
+import Header from "./components/Header";
 import LoginForm from "./components/LoginForm";
-import LogoutButton from "./components/LogoutButton";
 import ProfileForm from "./components/ProfileForm";
 import UserList from "./components/UserList";
 
+// TypeScript may complain about missing type declarations for this side-effect CSS import.
+// @ts-ignore
 import "./App.css";
 
 type User = {
@@ -49,13 +51,11 @@ function App() {
 
     return (
         <main className="main">
-            <header>
-                <h1 className="title">Match Me</h1>
-
-                {currentUser && (
-                    <LogoutButton onLogout={() => setCurrentUser(null)} />
-                )}
-            </header>
+            <Header
+                title="Match Me"
+                user={currentUser}
+                onLogout={() => setCurrentUser(null)}
+            /> 
 
             {!currentUser && (
                 <LoginForm onLogin={(user) => setCurrentUser(user)} />
@@ -63,7 +63,6 @@ function App() {
 
             {currentUser && (
                 <>
-                    <p>Logged in as: {currentUser.email}</p>
                     <ProfileForm />
                     <UserList />
                 </>
