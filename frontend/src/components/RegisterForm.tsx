@@ -17,7 +17,27 @@ function RegisterForm({ onRegister }: RegisterFormProps) {
 
     async function handleRegister(event: SyntheticEvent<HTMLFormElement>) {
         event.preventDefault();
-        // Need to implement email and password Valiadation
+
+        // Email and password validation
+        if (!email.trim()) {
+            setMessage("Email is required.");
+            return;
+        }
+
+        if (!password.trim()) {
+            setMessage("Password is required.");
+            return;
+        }
+
+        if (!email.includes("@")) {
+            setMessage("Please enter a valid email address.");
+            return;
+        }
+
+        if (password.length < 6) {
+            setMessage("Password must be at least 6 characters long.");
+            return;
+        }
 
         try {
             const response = await fetch(`${API_URL}/auth/register`, {

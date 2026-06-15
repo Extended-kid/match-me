@@ -23,16 +23,29 @@ const generateToken = (id) => {
 router.post("/register", async (req, res) => {
     try {
         const { email, password } = req.body || {};
+        const normalizedEmail = email ? email.trim().toLowerCase() : null;
 
-        if (!email || !password) {
+        if (!normalizedEmail || !password) {
             return res.status(400).json({
                 message: "Please provide all fields",
             });
         }
 
+        if (!normalizedEmail.includes("@")) {
+            return res.status(400).json({
+                message: "Please provide a valid email",
+            });
+        }
+
+        if (password.length < 6) {
+            return res.status(400).json({
+                message: "Password must be at least 6 characters",
+            });
+        }
+
         const userExists = await pool.query(
             "SELECT * FROM users WHERE email = $1",
-            [email],
+            [normalizedEmail],
         );
 
         if (userExists.rows.length > 0) {
@@ -46,7 +59,7 @@ router.post("/register", async (req, res) => {
 
         const newUser = await pool.query(
             "INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email",
-            [email, hashedPassword],
+            [normalizedEmail, hashedPassword],
         );
 
         const token = generateToken(newUser.rows[0].id);
