@@ -9,9 +9,10 @@ type HeaderProps = {
     title: string;
     user: User | null;
     onLogout: () => void;
+    onLoginClick: () => void;
 };
 
-function Header({ title, user, onLogout }: HeaderProps) {
+function Header({ title, user, onLogout, onLoginClick }: HeaderProps) {
     return (
         <header className="app-header">
             <div className="header-title-group">
@@ -27,9 +28,9 @@ function Header({ title, user, onLogout }: HeaderProps) {
                 {user ? (
                     <LogoutButton onLogout={onLogout} />
                 ) : (
-                    <a className="header-button" href="#login-form">
+                    <button className="header-button" type="button" onClick={onLoginClick}>
                         Login
-                    </a>
+                    </button>
                 )}
             </div>
         </header>

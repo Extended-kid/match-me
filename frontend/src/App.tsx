@@ -18,6 +18,7 @@ type User = {
 function App() {
     const [currentUser, setCurrentUser] = useState<User | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
     useEffect(() => {
         async function checkAuth() {
@@ -51,22 +52,36 @@ function App() {
 
     return (
         <main className="main">
+            {/* Header */}
             <Header
                 title="Match Me"
                 user={currentUser}
                 onLogout={() => setCurrentUser(null)}
+                onLoginClick={() => setIsAuthModalOpen(true)}
             />
 
-            {!currentUser && (
-                <AuthForms onLogin={(user) => setCurrentUser(user)} />
-            )}
+            {/* Modal window of AuthForms */}
+            {!currentUser && isAuthModalOpen && (
+                <div className="modal-backdrop">
+                    <div className="modal">
+                        <button
+                            className="modal-close"
+                            type="button"
+                            onClick={() => setIsAuthModalOpen(false)}
+                        >
+                            ×
+                        </button>
 
-            {currentUser && (
-                <>
-                    <ProfileForm />
-                    <UserList />
-                </>
+                        <AuthForms
+                            onLogin={(user) => {
+                                setCurrentUser(user);
+                                setIsAuthModalOpen(false);
+                            }}
+                        />
+                    </div>
+                </div>
             )}
+            
         </main>
     );
 }
