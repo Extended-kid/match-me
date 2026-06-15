@@ -4,16 +4,11 @@ import { API_URL } from "./api";
 import Header from "./components/Header";
 import AuthForms from "./components/AuthForms";
 import ProfileForm from "./components/ProfileForm";
-import UserList from "./components/UserList";
+import { User, Profile } from "./types";
 
 // TypeScript may complain about missing type declarations for this side-effect CSS import.
 // @ts-ignore
 import "./App.css";
-
-type User = {
-    id: number;
-    email: string;
-};
 
 function App() {
     const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -81,7 +76,7 @@ function App() {
                     </div>
                 </div>
             )}
-            
+
         </main>
     );
 }

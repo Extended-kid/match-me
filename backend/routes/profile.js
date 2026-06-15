@@ -14,6 +14,7 @@ router.get("/", authMiddleware, async (req, res) => {
                 profiles.display_name AS name,
                 profiles.age,
                 profiles.city,
+                profiles.gender,
                 profiles.profile_picture_url AS "profilePictureUrl",
                 profiles.about_me AS "aboutMe",
                 profiles.is_complete AS "isComplete"
@@ -37,35 +38,39 @@ router.get("/", authMiddleware, async (req, res) => {
 // Update current user profile
 router.put("/", authMiddleware, async (req, res) => {
     try {
-        const { name, age, city, profilePictureUrl, aboutMe } = req.body || {};
+        const { name, age, city, profilePictureUrl, aboutMe, gender } = req.body || {};
+        const ageNumber = Number(age);
 
-        if (!name) {
-            return res.status(400).json({ message: "Name is required" });
+        if (!name || !age || !city || !gender || Number.isNaN(ageNumber)) {
+            return res.status(400).json({ message: "All fields are required" });
         }
 
         await pool.query(
             `INSERT INTO profiles (
                 user_id,
                 display_name,
-                age,
+                ageNumber,
                 city,
+                gender,
                 profile_picture_url,
                 about_me,
                 is_complete
              )
-             VALUES ($1, $2, $3, $4, $5, $6, true)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, true)
              ON CONFLICT (user_id) DO UPDATE SET
                 display_name = EXCLUDED.display_name,
                 age = EXCLUDED.age,
                 city = EXCLUDED.city,
+                gender = EXCLUDED.gender,
                 profile_picture_url = EXCLUDED.profile_picture_url,
                 about_me = EXCLUDED.about_me,
                 is_complete = true`,
             [
                 req.user.id,
                 name,
-                age ?? null,
+                ageNumber ?? null,
                 city ?? null,
+                gender ?? null,
                 profilePictureUrl ?? null,
                 aboutMe ?? null,
             ],
@@ -78,6 +83,7 @@ router.put("/", authMiddleware, async (req, res) => {
                 profiles.display_name AS name,
                 profiles.age,
                 profiles.city,
+                profiles.gender AS "gender",
                 profiles.profile_picture_url AS "profilePictureUrl",
                 profiles.about_me AS "aboutMe",
                 profiles.is_complete AS "isComplete"

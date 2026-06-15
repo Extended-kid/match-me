@@ -1,10 +1,6 @@
 import { SyntheticEvent, useState } from "react";
 import { API_URL } from "../api";
-
-type User = {
-    id: number;
-    email: string;
-};
+import { User } from "../types";
 
 type RegisterFormProps = {
     onRegister: (user: User) => void;

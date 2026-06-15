@@ -1,11 +1,7 @@
 import { useState } from "react";
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
-
-type User = {
-    id: number;
-    email: string;
-};
+import { User } from "../types";
 
 type AuthFormsProps = {
     onLogin: (user: User) => void;

@@ -1,9 +1,5 @@
 import LogoutButton from "./LogoutButton";
-
-type User = {
-    id: number;
-    email: string;
-};
+import { User } from "../types";
 
 type HeaderProps = {
     title: string;
