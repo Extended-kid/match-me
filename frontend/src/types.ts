@@ -1,0 +1,16 @@
+export type User = {
+    id: number;
+    email: string;
+};
+
+export type Profile = {
+    id: number;
+    email: string;
+    name: string | null;
+    age: number | null;
+    city: string | null;
+    gender: string | null;
+    profilePictureUrl: string | null;
+    aboutMe: string | null;
+    isComplete: boolean | null;
+};
