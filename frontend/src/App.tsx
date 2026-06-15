@@ -14,6 +14,7 @@ function App() {
     const [currentUser, setCurrentUser] = useState<User | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+    const [profile, setProfile] = useState<Profile | null>(null);
 
     useEffect(() => {
         async function checkAuth() {
@@ -26,6 +27,7 @@ function App() {
 
                 if (!response.ok || !data.user) {
                     setCurrentUser(null);
+                    setProfile(null);
                     return;
                 }
 
@@ -33,6 +35,7 @@ function App() {
             } catch (error) {
                 console.error("Auth check failed:", error);
                 setCurrentUser(null);
+                setProfile(null);
             } finally {
                 setIsLoading(false);
             }
@@ -55,6 +58,19 @@ function App() {
                 onLoginClick={() => setIsAuthModalOpen(true)}
             />
 
+            {/* Profile section */}
+            {currentUser && (
+                <section className="profile-section">
+                    <h2>Profile</h2>
+
+                    {profile?.isComplete ? (
+                        <p>Welcome, {profile.name}!</p>
+                    ) : (
+                        <ProfileForm onProfileSaved={(savedProfile) => setProfile(savedProfile)} />
+                    )}
+                </section>
+            )}
+
             {/* Modal window of AuthForms */}
             {!currentUser && isAuthModalOpen && (
                 <div className="modal-backdrop">
@@ -76,7 +92,6 @@ function App() {
                     </div>
                 </div>
             )}
-
         </main>
     );
 }

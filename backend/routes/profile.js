@@ -38,7 +38,8 @@ router.get("/", authMiddleware, async (req, res) => {
 // Update current user profile
 router.put("/", authMiddleware, async (req, res) => {
     try {
-        const { name, age, city, profilePictureUrl, aboutMe, gender } = req.body || {};
+        const { name, age, city, profilePictureUrl, aboutMe, gender } =
+            req.body || {};
         const ageNumber = Number(age);
 
         if (!name || !age || !city || !gender || Number.isNaN(ageNumber)) {
@@ -49,7 +50,7 @@ router.put("/", authMiddleware, async (req, res) => {
             `INSERT INTO profiles (
                 user_id,
                 display_name,
-                ageNumber,
+                age,
                 city,
                 gender,
                 profile_picture_url,

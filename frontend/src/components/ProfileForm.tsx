@@ -44,6 +44,7 @@ function ProfileForm({ onProfileSaved }: ProfileFormProps) {
             }
 
             setMessage("Profile updated!");
+            onProfileSaved(data.profile);
         } catch (error) {
             console.error("Profile request failed:", error);
             setMessage("Request failed. Check console.");
