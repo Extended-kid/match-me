@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { API_URL } from "./api";
 
 import Header from "./components/Header";
-import LoginForm from "./components/LoginForm";
+import AuthForms from "./components/AuthForms";
 import ProfileForm from "./components/ProfileForm";
 import UserList from "./components/UserList";
 
@@ -55,10 +55,10 @@ function App() {
                 title="Match Me"
                 user={currentUser}
                 onLogout={() => setCurrentUser(null)}
-            /> 
+            />
 
             {!currentUser && (
-                <LoginForm onLogin={(user) => setCurrentUser(user)} />
+                <AuthForms onLogin={(user) => setCurrentUser(user)} />
             )}
 
             {currentUser && (
