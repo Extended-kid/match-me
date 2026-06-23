@@ -4,6 +4,7 @@ import { API_URL } from "./api";
 import Header from "./components/Header";
 import AuthForms from "./components/AuthForms";
 import ProfileForm from "./components/ProfileForm";
+import Dashboard from "./components/Dashboard";
 import { User, Profile } from "./types";
 
 // TypeScript may complain about missing type declarations for this side-effect CSS import.
@@ -58,15 +59,18 @@ function App() {
                 onLoginClick={() => setIsAuthModalOpen(true)}
             />
 
-            {/* Profile section */}
+            {/* Profile / Dashboard section */}
             {currentUser && (
                 <section className="profile-section">
-                    <h2>Profile</h2>
-
                     {profile?.isComplete ? (
-                        <p>Welcome, {profile.name}!</p>
+                        <Dashboard />
                     ) : (
-                        <ProfileForm onProfileSaved={(savedProfile) => setProfile(savedProfile)} />
+                        <>
+                            <h2>Profile</h2>
+                            <ProfileForm
+                                onProfileSaved={(savedProfile) => setProfile(savedProfile)}
+                            />
+                        </>
                     )}
                 </section>
             )}
@@ -92,6 +96,7 @@ function App() {
                     </div>
                 </div>
             )}
+
         </main>
     );
 }
