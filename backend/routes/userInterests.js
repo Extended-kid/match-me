@@ -78,4 +78,34 @@ router.post("/", authMiddleware, async (req, res) => {
     }
 });
 
+// Delete user's interest
+router.delete("/:interestId", authMiddleware, async (req, res) => {
+    try {
+        const { interestId } = req.params;
+
+        const result = await pool.query(
+            `DELETE FROM user_interests
+            WHERE user_id = $1 AND interest_id = $2
+            RETURNING *`,
+            [req.user.id, interestId]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Interest not found",
+            });
+        }
+
+        return res.json({
+            userInterest: result.rows[0],
+            message: "Interest deleted",
+        });
+    } catch (error) {
+        console.error("Failed to delete user interest:", error);
+        return res.status(500).json({
+            message: "Failed to delete user interest",
+        });
+    }
+});
+
 export default router;

@@ -16,6 +16,10 @@ function App() {
     const [isLoading, setIsLoading] = useState(true);
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
     const [profile, setProfile] = useState<Profile | null>(null);
+    const [isInterestsOpen, setIsInterestsOpen] = useState(false);
+
+    const canShowInterests =
+        currentUser !== null && profile?.isComplete === true;
 
     useEffect(() => {
         async function checkAuth() {
@@ -33,6 +37,16 @@ function App() {
                 }
 
                 setCurrentUser(data.user);
+
+                const profileResponse = await fetch(`${API_URL}/profile`, {
+                    credentials: "include",
+                });
+
+                const profileData = await profileResponse.json();
+
+                if (profileResponse.ok) {
+                    setProfile(profileData.profile);
+                }
             } catch (error) {
                 console.error("Auth check failed:", error);
                 setCurrentUser(null);
@@ -55,7 +69,10 @@ function App() {
             <Header
                 title="Match Me"
                 user={currentUser}
-                onLogout={() => setCurrentUser(null)}
+                onLogout={() => {
+                    setCurrentUser(null);
+                    setProfile(null);
+                }}
                 onLoginClick={() => setIsAuthModalOpen(true)}
             />
 
@@ -68,7 +85,9 @@ function App() {
                         <>
                             <h2>Profile</h2>
                             <ProfileForm
-                                onProfileSaved={(savedProfile) => setProfile(savedProfile)}
+                                onProfileSaved={(savedProfile) =>
+                                    setProfile(savedProfile)
+                                }
                             />
                         </>
                     )}
@@ -96,7 +115,6 @@ function App() {
                     </div>
                 </div>
             )}
-
         </main>
     );
 }

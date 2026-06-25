@@ -14,3 +14,16 @@ export type Profile = {
     aboutMe: string | null;
     isComplete: boolean | null;
 };
+
+export type Interest = {
+    id: number;
+    name: string;
+    category: string;
+};
+
+export type UserInterest = {
+    id: number;
+    name: string;
+    category: string | null;
+    importance: number;
+};
