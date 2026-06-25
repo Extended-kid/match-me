@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.js";
 import profileRoutes from "./routes/profile.js";
+import userInterestsRoutes from "./routes/userInterests.js";
 import interestsRoutes from "./routes/interests.js";
 
 dotenv.config();
@@ -28,6 +29,7 @@ app.use(cookieParser());
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/interests", interestsRoutes);
+app.use("/api/me/interests", userInterestsRoutes);
 
 const PORT = process.env.PORT || 3000;
 
