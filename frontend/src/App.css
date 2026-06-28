@@ -131,3 +131,66 @@ body {
 .modal-content {
     margin-top: 16px;
 }
+
+.interest-button {
+    min-width: 100px;
+    padding: 10px;
+    border-radius: 100px;
+    margin: 0 10px;
+
+
+    background: #2A7B9B;
+background: linear-gradient(90deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(42, 123, 155, 1) 100%);
+  background-size: 200% 100%;
+    background-position: 0% 50%;
+}
+
+.interest-button > span {
+    font-size: 30px;
+
+    background: #09343D;
+background: linear-gradient(90deg, rgba(9, 52, 61, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(9, 52, 61, 1) 100%);
+    
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    -webkit-text-stroke: 0.4px rgba(0, 0, 0, 0.45);
+}
+
+.interest-button > span {
+    animation: textGradientMove 1s linear infinite;
+}
+
+@keyframes textGradientMove {
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 200% 50%;
+    }
+}
+
+.interest-button {
+    animation: interestGradientMove 1s linear infinite;
+}
+
+.interest-button:hover {
+    animation: none;
+}
+
+@keyframes interestGradientMove {
+    from {
+        background-position: 200% 50%;
+    }
+
+    to {
+        background-position: 0% 50%;
+    }
+}

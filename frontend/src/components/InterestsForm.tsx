@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../api";
-import type { Interest } from "../types";
+import type { Interest, UserInterest } from "../types";
 
 type InterestsFormProps = {
     onSubmit?: (interests: Interest[]) => void;
@@ -8,7 +8,23 @@ type InterestsFormProps = {
 
 function InterestsForm({ onSubmit }: InterestsFormProps) {
     const [allInterests, setAllInterests] = useState<Interest[]>([]);
+    const [userInterests, setUserInterests] = useState<UserInterest[]>([]);
     const [message, setMessage] = useState("");
+
+    const interestsByCategory = allInterests.reduce<Record<string, Interest[]>>(
+        (groups, interest) => {
+            const category = interest.category || "other";
+
+            if (!groups[category]) {
+                groups[category] = [];
+            }
+
+            groups[category].push(interest);
+
+            return groups;
+        },
+        {},
+    );
 
     useEffect(() => {
         async function loadAllInterests() {
@@ -29,22 +45,62 @@ function InterestsForm({ onSubmit }: InterestsFormProps) {
             }
         }
 
+        async function loadUserInterests() {
+            try {
+                const response = await fetch(`${API_URL}/me/interests`, {
+                    credentials: "include",
+                });
+
+                 const data: { interests: UserInterest[] } = await response.json()
+
+                if (!response.ok) {
+                    setMessage("Failed to load user interests");
+                    return;
+                }
+
+                setUserInterests(data.interests);
+            } catch (error) {
+                console.error("Failed to load user interests:", error);
+                setMessage("Request failed");
+            }
+        }
+
         loadAllInterests();
+        loadUserInterests();
     }, []);
+
+    console.log("all interests:", allInterests);
+    console.log("user interests:", userInterests);
 
     return (
         <section className="interests-form">
-            <h2>Interests</h2>
-
+            <h2>Your Interests</h2>
+            <button>Add interest</button>
+            {userInterests.map((UserInterest) => (
+                <button key={UserInterest.id} type="button">
+                    {UserInterest.name}
+                    {UserInterest.importance}
+                </button>
+            ))}
+            
             {message && <p>{message}</p>}
 
-            <ul>
-                {allInterests.map((interest) => (
-                    <li key={interest.id}>
-                        {interest.name} — {interest.category}
-                    </li>
-                ))}
-            </ul>
+            <h2>Interests</h2>
+            
+
+            {Object.entries(interestsByCategory).map(
+                ([category, interests]) => (
+                    <div key={category}>
+                        <h3>{category}</h3>
+
+                        {interests.map((interest) => (
+                            <button className="interest-button" key={interest.id} type="button">
+                                <span className="interest-button-text">{interest.name}</span>
+                            </button>
+                        ))}
+                    </div>
+                ),
+            )}
         </section>
     );
 }
