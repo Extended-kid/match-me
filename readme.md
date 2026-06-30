@@ -401,6 +401,13 @@ CLIENT_URL=http://localhost:5173
 
 Do not commit `.env`.
 
+## Code formatting
+
+This project uses Prettier for shared code formatting.
+
+Please use the project Prettier config before committing, so we do not get random formatting changes from different editor settings.
+
+
 ## Current next tasks
 
 ### Backend
