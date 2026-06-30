@@ -1,49 +1,49 @@
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f4f6;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
 }
 
 .main {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px;
 }
 
 .title {
-  font-size: 40px;
-  margin-bottom: 24px;
+    font-size: 40px;
+    margin-bottom: 24px;
 }
 
 .users-section {
-  background: white;
-  padding: 24px;
-  border-radius: 12px;
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
 }
 
 .users-list {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
 .user-card {
-  width: 160px;
-  padding: 16px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  text-align: center;
-  background: #fafafa;
+    width: 160px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    background: #fafafa;
 }
 
 .user-avatar {
-  font-size: 36px;
-  margin-bottom: 8px;
+    font-size: 36px;
+    margin-bottom: 8px;
 }
 
 .user-name {
-  font-size: 18px;
-  font-weight: bold;
+    font-size: 18px;
+    font-weight: bold;
 }
 
 .form-message {
@@ -53,49 +53,48 @@ body {
 }
 
 .app-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
 }
 
 .header-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .user-info {
-  margin: 0;
-  color: #4b5563;
-  font-size: 0.95rem;
+    margin: 0;
+    color: #4b5563;
+    font-size: 0.95rem;
 }
 
 .header-actions {
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
 }
 
 .header-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 18px;
-  border-radius: 8px;
-  border: 1px solid #2563eb;
-  background: #2563eb;
-  color: white;
-  text-decoration: none;
-  font-weight: 600;
-  cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .header-button:hover {
-  background: #1d4ed8;
+    background: #1d4ed8;
 }
-
 
 /* =========================
    Modal
@@ -130,16 +129,16 @@ body {
 }
 
 .modal-close {
-  width: 30px;
-  height: 30px;
-  margin-left: auto;
-  font-size: large;
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+    font-size: large;
 }
 
 .modal-close:hover {
     border-radius: 16px;
-  background-color: rgb(236, 91, 91);
-  transition:
+    background-color: rgb(236, 91, 91);
+    transition:
         background-color 0.5s ease,
         border-radius 0.5s ease;
 }

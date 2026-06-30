@@ -24,7 +24,11 @@ function Header({ title, user, onLogout, onLoginClick }: HeaderProps) {
                 {user ? (
                     <LogoutButton onLogout={onLogout} />
                 ) : (
-                    <button className="header-button" type="button" onClick={onLoginClick}>
+                    <button
+                        className="header-button"
+                        type="button"
+                        onClick={onLoginClick}
+                    >
                         Login
                     </button>
                 )}

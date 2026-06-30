@@ -239,13 +239,19 @@ function InterestSection({
             <p>{description}</p>
 
             {selectedInterests.map((interest) => (
-                <button className="interest-container" key={interest.id} type="button">
+                <button
+                    className="interest-container"
+                    key={interest.id}
+                    type="button"
+                >
                     {interest.name} {interest.importance}
                     <button
                         className="interest-close"
                         type="button"
                         onClick={() => handleDelete(interest.id)}
-                    >×</button>
+                    >
+                        ×
+                    </button>
                 </button>
             ))}
 
