@@ -124,10 +124,25 @@ body {
 
 .modal-header {
     display: flex;
+    height: auto;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
 }
 
+.modal-close {
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  font-size: large;
+}
+
+.modal-close:hover {
+    border-radius: 16px;
+  background-color: rgb(236, 91, 91);
+  transition:
+        background-color 0.5s ease,
+        border-radius 0.5s ease;
+}
 
 /* =========================
    Cringe
@@ -319,4 +334,22 @@ body {
 .rating-submit-disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+.interest-container {
+    position: relative;
+    display: inline-block;
+}
+
+.interest-close {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.interest-container:hover .interest-close {
+    opacity: 1;
+    pointer-events: auto;
 }

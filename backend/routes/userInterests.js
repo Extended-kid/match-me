@@ -1,7 +1,6 @@
 import express from "express";
 import pool from "../config/db.js";
 import { authMiddleware } from "../middleware/auth.js";
-import { exitCode } from "node:process";
 
 const router = express.Router();
 
@@ -13,7 +12,8 @@ router.get("/", authMiddleware, async (req, res) => {
                 interests.id,
                 interests.name,
                 interests.category,
-                user_interests.importance
+                user_interests.importance,
+                user_interests.interest_type
             FROM user_interests
             JOIN interests ON interests.id = user_interests.interest_id
             WHERE user_interests.user_id = $1
@@ -33,7 +33,9 @@ router.get("/", authMiddleware, async (req, res) => {
 // Add new user's interest
 router.post("/", authMiddleware, async (req, res) => {
     try {
-        const { interestId, importance } = req.body || {};
+        const { interestId, importance, interestType } = req.body || {};
+
+        const interestTypeValue = interestType ?? "own";
 
         if (!interestId) {
             return res.status(400).json({
@@ -57,13 +59,14 @@ router.post("/", authMiddleware, async (req, res) => {
             `INSERT INTO user_interests (
                 user_id,
                 interest_id,
-                importance
+                importance,
+                interest_type
             )
-            VALUES ($1, $2, $3)
-            ON CONFLICT (user_id, interest_id) DO UPDATE SET
+            VALUES ($1, $2, $3, $4)
+            ON CONFLICT (user_id, interest_id, interest_type) DO UPDATE SET
                 importance = EXCLUDED.importance
             RETURNING *`,
-            [req.user.id, interestId, importanceNumber],
+            [req.user.id, interestId, importanceNumber, interestTypeValue],
         );
 
         return res.status(201).json({
@@ -82,12 +85,21 @@ router.post("/", authMiddleware, async (req, res) => {
 router.delete("/:interestId", authMiddleware, async (req, res) => {
     try {
         const { interestId } = req.params;
+        const interestType = req.query.type ?? "own";
+
+        if (!["own", "wanted"].includes(interestType)) {
+            return res.status(400).json({
+                message: "Interest type must be 'own' or 'wanted'",
+            });
+        }
 
         const result = await pool.query(
             `DELETE FROM user_interests
-            WHERE user_id = $1 AND interest_id = $2
+            WHERE user_id = $1 
+              AND interest_id = $2
+              AND interest_type = $3
             RETURNING *`,
-            [req.user.id, interestId]
+            [req.user.id, interestId, interestType],
         );
 
         if (result.rows.length === 0) {

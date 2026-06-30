@@ -26,4 +26,7 @@ export type UserInterest = {
     name: string;
     category: string | null;
     importance: number;
+    interest_type: string;
 };
+
+export type InterestType = "own" | "wanted";
