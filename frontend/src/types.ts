@@ -31,7 +31,7 @@ export type UserInterest = {
 
 export type InterestType = "own" | "wanted";
 
-//Todo: Add more types as needed for the application, such as for messages, matches, etc.
+//Todo [KAN-4]: Add more types as needed for the application, such as for messages, matches, etc.
 export type Page =
     | "dashboard"
     | "recommendations"
