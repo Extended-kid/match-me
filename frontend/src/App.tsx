@@ -3,11 +3,17 @@ import { API_URL } from "./api";
 
 import Header from "./components/Header";
 import AuthForms from "./components/AuthForms";
-import ProfileForm from "./components/ProfileForm";
 import Dashboard from "./components/Dashboard";
-import { User, Profile } from "./types";
 
-// TypeScript may complain about missing type declarations for this side-effect CSS import.
+import RecommendationsPage from "./pages/RecommendationsPage";
+import ChatsPage from "./pages/ChatsPage";
+import InterestsPage from "./pages/InterestsPage";
+import PartnerPreferencesPage from "./pages/PartnerPreferencesPage";
+import ProfilePage from "./pages/ProfilePage";
+
+import type { User, Profile, Page } from "./types";
+
+// TypeScript may complain about missing type declarations for this side-effect CSS import. 
 // @ts-ignore
 import "./App.css";
 
@@ -16,10 +22,7 @@ function App() {
     const [isLoading, setIsLoading] = useState(true);
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
     const [profile, setProfile] = useState<Profile | null>(null);
-    const [isInterestsOpen, setIsInterestsOpen] = useState(false);
-
-    const canShowInterests =
-        currentUser !== null && profile?.isComplete === true;
+    const [activePage, setActivePage] = useState<Page>("dashboard");
 
     useEffect(() => {
         async function checkAuth() {
@@ -59,42 +62,70 @@ function App() {
         checkAuth();
     }, []);
 
+    function handleLogout() {
+        setCurrentUser(null);
+        setProfile(null);
+        setActivePage("dashboard");
+    }
+
+    function renderPage() {
+        if (!currentUser) {
+            return (
+                <section className="welcome-section">
+                    <h2>Welcome to Match Me</h2>
+                    <p>Please log in or register to continue.</p>
+                </section>
+            );
+        }
+
+        if (!profile?.isComplete) {
+            return <ProfilePage onProfileSaved={setProfile} />;
+        }
+
+        if (activePage === "dashboard") {
+            return <Dashboard />;
+        }
+
+        if (activePage === "recommendations") {
+            return <RecommendationsPage />;
+        }
+
+        if (activePage === "chats") {
+            return <ChatsPage />;
+        }
+
+        if (activePage === "interests") {
+            return <InterestsPage />;
+        }
+
+        if (activePage === "preferences") {
+            return <PartnerPreferencesPage />;
+        }
+
+        if (activePage === "profile") {
+            return <ProfilePage onProfileSaved={setProfile} />;
+        }
+
+        return <Dashboard />;
+    }
+
     if (isLoading) {
         return <p>Loading...</p>;
     }
 
     return (
         <main className="main">
-            {/* Header */}
             <Header
                 title="Match Me"
                 user={currentUser}
-                onLogout={() => {
-                    setCurrentUser(null);
-                    setProfile(null);
-                }}
+                activePage={activePage}
+                onPageChange={setActivePage}
+                onLogout={handleLogout}
                 onLoginClick={() => setIsAuthModalOpen(true)}
             />
 
-            {/* Profile / Dashboard section */}
-            {currentUser && (
-                <section className="profile-section">
-                    {profile?.isComplete ? (
-                        <Dashboard />
-                    ) : (
-                        <>
-                            <h2>Profile</h2>
-                            <ProfileForm
-                                onProfileSaved={(savedProfile) =>
-                                    setProfile(savedProfile)
-                                }
-                            />
-                        </>
-                    )}
-                </section>
-            )}
+            {renderPage()}
 
-            {/* Modal window of AuthForms */}
             {!currentUser && isAuthModalOpen && (
                 <div className="modal-backdrop">
                     <div className="modal">

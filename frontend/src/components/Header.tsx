@@ -1,14 +1,32 @@
 import LogoutButton from "./LogoutButton";
-import { User } from "../types";
+import type { Page, User } from "../types";
 
 type HeaderProps = {
     title: string;
     user: User | null;
+    activePage: Page;
+    onPageChange: (page: Page) => void;
     onLogout: () => void;
     onLoginClick: () => void;
 };
 
-function Header({ title, user, onLogout, onLoginClick }: HeaderProps) {
+const navItems: { page: Page; label: string }[] = [
+    { page: "dashboard", label: "Dashboard" },
+    { page: "recommendations", label: "Recommendations" },
+    { page: "chats", label: "Chats" },
+    { page: "interests", label: "Your interests" },
+    { page: "preferences", label: "Partner preferences" },
+    { page: "profile", label: "Profile" },
+];
+
+function Header({
+    title,
+    user,
+    activePage,
+    onPageChange,
+    onLogout,
+    onLoginClick,
+}: HeaderProps) {
     return (
         <header className="app-header">
             <div className="header-title-group">
@@ -19,6 +37,25 @@ function Header({ title, user, onLogout, onLoginClick }: HeaderProps) {
                         : "Please sign in to continue."}
                 </p>
             </div>
+
+            {user && (
+                <nav className="header-nav">
+                    {navItems.map((item) => (
+                        <button
+                            key={item.page}
+                            className={
+                                activePage === item.page
+                                    ? "header-nav-button header-nav-button-active"
+                                    : "header-nav-button"
+                            }
+                            type="button"
+                            onClick={() => onPageChange(item.page)}
+                        >
+                            {item.label}
+                        </button>
+                    ))}
+                </nav>
+            )}
 
             <div className="header-actions">
                 {user ? (
