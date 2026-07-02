@@ -1,0 +1,65 @@
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS profiles (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+    display_name VARCHAR(100),
+    age INTEGER,
+    city VARCHAR(100),
+    gender VARCHAR(50),
+    profile_picture_url TEXT,
+    about_me TEXT,
+    is_complete BOOLEAN DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS interests (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    category VARCHAR(100)
+);
+
+CREATE TABLE IF NOT EXISTS user_interests (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    interest_id INTEGER NOT NULL REFERENCES interests(id) ON DELETE CASCADE,
+    importance INTEGER NOT NULL CHECK (importance BETWEEN 1 AND 5),
+    interest_type VARCHAR(20) NOT NULL DEFAULT 'own',
+    created_at TIMESTAMP DEFAULT NOW(),
+    UNIQUE (user_id, interest_id, interest_type),
+    CHECK (interest_type IN ('own', 'wanted'))
+);
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_constraint
+        WHERE conname = 'interests_name_unique'
+    ) THEN
+        ALTER TABLE interests
+        ADD CONSTRAINT interests_name_unique UNIQUE (name);
+    END IF;
+END $$;
+
+INSERT INTO interests (name, category)
+VALUES
+    ('Walking', 'Lifestyle'),
+    ('Cooking', 'Lifestyle'),
+    ('Gaming', 'Entertainment'),
+    ('Board games', 'Entertainment'),
+    ('Movies', 'Entertainment'),
+    ('Music', 'Entertainment'),
+    ('Programming', 'Technology'),
+    ('Computers', 'Technology'),
+    ('Art', 'Creative'),
+    ('Drawing', 'Creative'),
+    ('Sports', 'Active'),
+    ('Fitness', 'Active'),
+    ('Travel', 'Lifestyle'),
+    ('Reading', 'Lifestyle')
+ON CONFLICT (name) DO NOTHING;
