@@ -242,3 +242,50 @@ router.post("/accept/:userId", authMiddleware, async (req, res) => {
         });
     }
 });
+
+// Delete authorized user connection
+router.delete("/:userId", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetUserId = Number(req.params.userId);
+
+        if (Number.isNaN(targetUserId)) {
+            return res.status(400).json({
+                message: "Invalid user id",
+            });
+        }
+
+        if (currentUserId === targetUserId) {
+            return res.status(400).json({
+                message: "You cannot disconnect yourself",
+            });
+        }
+
+        const userOneId = Math.min(currentUserId, targetUserId);
+        const userTwoId = Math.max(currentUserId, targetUserId);
+
+        const result = await pool.query(
+            `DELETE FROM connected_pairs
+             WHERE user_one_id = $1
+             AND user_two_id = $2
+             RETURNING *`,
+            [userOneId, userTwoId],
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Connection not found",
+            });
+        }
+
+        return res.status(200).json({
+            message: `${targetUserId} disconnected`,
+            connection: result.rows[0],
+        });
+    } catch (error) {
+        console.error("Failed to disconnect users:", error);
+        return res.status(500).json({
+            message: "Failed to disconnect users",
+        });
+    }
+});
