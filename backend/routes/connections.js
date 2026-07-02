@@ -76,9 +76,47 @@ router.post("/:targetId", authMiddleware, async (req, res) => {
             message: "Request add successfully",
         });
     } catch (error) {
-         console.error("Failed to add request:", error);
+        console.error("Failed to add request:", error);
         return res.status(500).json({
             message: "Failed to add request:",
+        });
+    }
+});
+
+// Delete request by id
+router.delete("/:requestId", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetRequestId = Number(req.params.requestId);
+
+        if (Number.isNaN(targetRequestId)) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        const result = await pool.query(
+            `DELETE FROM connection_requests
+            WHERE id = $1
+                AND (sender_id = $2 or receiver_id = $2)
+            RETURNING *`,
+            [targetRequestId, currentUserId],
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Request not found",
+            });
+        }
+
+        return res.json({
+            targetRequestId: result.rows[0],
+            message: "Request deleted",
+        });
+    } catch (error) {
+        console.error("Failed to delete request:", error);
+        return res.status(500).json({
+            message: "Failed to delete request:",
         });
     }
 });
