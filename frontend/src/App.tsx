@@ -25,42 +25,44 @@ function App() {
     const [activePage, setActivePage] = useState<Page>("dashboard");
 
     useEffect(() => {
-        async function checkAuth() {
-            try {
-                const response = await fetch(`${API_URL}/auth/me`, {
-                    credentials: "include",
-                });
-
-                const data = await response.json();
-
-                if (!response.ok || !data.user) {
-                    setCurrentUser(null);
-                    setProfile(null);
-                    return;
-                }
-
-                setCurrentUser(data.user);
-
-                const profileResponse = await fetch(`${API_URL}/profile`, {
-                    credentials: "include",
-                });
-
-                const profileData = await profileResponse.json();
-
-                if (profileResponse.ok) {
-                    setProfile(profileData.profile);
-                }
-            } catch (error) {
-                console.error("Auth check failed:", error);
-                setCurrentUser(null);
-                setProfile(null);
-            } finally {
-                setIsLoading(false);
-            }
-        }
-
         checkAuth();
     }, []);
+
+    async function checkAuth() {
+        try {
+            const response = await fetch(`${API_URL}/auth/me`, {
+                credentials: "include",
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.user) {
+                setCurrentUser(null);
+                setProfile(null);
+                return;
+            }
+
+            setCurrentUser(data.user);
+
+            const profileResponse = await fetch(`${API_URL}/profile`, {
+                credentials: "include",
+            });
+
+            const profileData = await profileResponse.json();
+
+            if (profileResponse.ok) {
+                setProfile(profileData.profile);
+            } else {
+                setProfile(null);
+            }
+        } catch (error) {
+            console.error("Auth check failed:", error);
+            setCurrentUser(null);
+            setProfile(null);
+        } finally {
+            setIsLoading(false);
+        }
+    }
 
     function handleLogout() {
         setCurrentUser(null);
@@ -139,8 +141,8 @@ function App() {
 
                         <AuthForms
                             onLogin={(user) => {
-                                setCurrentUser(user);
                                 setIsAuthModalOpen(false);
+                                checkAuth();
                             }}
                         />
                     </div>
