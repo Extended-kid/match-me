@@ -1,0 +1,83 @@
+import express from "express";
+import { authMiddleware } from "../middleware/auth.js";
+import pool from "../config/db.js";
+import { areUsersConnected } from "../utils/connections.js";
+
+const router = express.Router();
+
+// Get all chats IDs for authorized user
+router.get("/", authMiddleware, async (req, res) => {
+    try {
+        const userId = req.user.id;
+
+        const chats = await pool.query(
+            `SELECT id, user_one_id, user_two_id, created_at
+            FROM chats
+            WHERE user_one_id = $1 OR user_two_id = $1
+            ORDER BY created_at DESC`,
+            [userId],
+        );
+
+        return res.json({ chats: chats.rows });
+    } catch (error) {
+        console.error("Failed to load chats:", error);
+        return res.status(500).json({
+            message: "Failed to load chats",
+        });
+    }
+});
+
+// Create new chat with target user for authorized user
+router.post("/:userId", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetUsertId = Number(req.params.userId);
+
+        if (Number.isNaN(targetUserId)) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        const isConnected = await areUsersConnected(
+            currentUserId,
+            targetUsertId,
+        );
+
+        if (!isConnected) {
+            return res.status(403).json({
+                message: "You can create chat only with connected users",
+            });
+        }
+
+        const userOneId = Math.min(currentUserId, targetUserId);
+        const userTwoId = Math.max(currentUserId, targetUserId);
+
+        const chat = await pool.query(
+            `INSERT INTO chats (
+                user_one_id,
+                user_two_id
+            )
+            VALUES ($1, $2)
+            ON CONFLICT (user_one_id, user_two_id) DO NOTHING
+            RETURNING *`,
+            [userOneId, userTwoId],
+        );
+
+        if (chat.rows.length === 0) {
+            return res.status(409).json({
+                message: "Chat already exists",
+            });
+        }
+
+        return res.status(201).json({
+            message: "Chat successfully created",
+            chat: chat.rows[0],
+        });
+    } catch (error) {
+        console.error("Failed to create chat:", error);
+        return res.status(500).json({
+            message: "Failed to create chat",
+        });
+    }
+});

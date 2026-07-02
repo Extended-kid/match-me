@@ -7,8 +7,24 @@ export async function getIncomingRequestUserIds(currentUserId) {
          FROM connection_requests
          WHERE receiver_id = $1
          AND declined = false`,
-        [currentUserId]
+        [currentUserId],
     );
 
     return requests.rows.map((row) => row.sender_id);
+}
+
+// Helper function for checking if users are connected
+async function areUsersConnected(userAId, userBId) {
+    const userOneId = Math.min(userAId, userBId);
+    const userTwoId = Math.max(userAId, userBId);
+
+    const result = await pool.query(
+        `SELECT id
+         FROM connected_pairs
+         WHERE user_one_id = $1
+         AND user_two_id = $2`,
+        [userOneId, userTwoId],
+    );
+
+    return result.rows.length > 0;
 }
