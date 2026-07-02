@@ -1,0 +1,84 @@
+import express from "express";
+import pool from "../config/db.js";
+import { authMiddleware } from "../middleware/auth.js";
+
+const router = express.Router();
+
+// Get all sented requests for authorized user
+router.get("/sent", authMiddleware, async (req, res) => {
+    try {
+        const userId = req.user.id;
+
+        const requests = await pool.query(
+            `SELECT *
+            FROM connection_requests
+            WHERE sender_id = $1`,
+            [userId],
+        );
+
+        return res.json(requests.rows);
+    } catch (error) {
+        console.error("GET SENT CONNECTION REQUESTS ERROR:", error);
+        return res.status(500).json({ message: "Server error" });
+    }
+});
+
+// Get all incoming request for authorized user
+router.get("/incoming", authMiddleware, async (req, res) => {
+    try {
+        const userId = req.user.id;
+
+        const requests = await pool.query(
+            `SELECT *
+            FROM connection_requests
+            WHERE receiver_id = $1`,
+            [userId],
+        );
+
+        return res.json(requests.rows);
+    } catch (error) {
+        console.error("GET INCOMING CONNECTION REQUESTS ERROR:", error);
+        return res.status(500).json({ message: "Server error" });
+    }
+});
+
+// Post new request from authorized user
+router.post("/:targetId", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetUserId = Number(req.params.targetId);
+
+        if (Number.isNaN(targetUserId)) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        if (currestUserId === targetUserId) {
+            return res.status(404).json({
+                message: "You cannot request yourself",
+            });
+        }
+
+        await pool.query(
+            `INSERT INTO connection_requests (
+                sender_id,
+                receiver_id,
+                declined
+            )
+            VALUES ($1, $2, $3)
+            ON CONFLICT (sender_id,
+                receiver_id) DO NOTHING`,
+            [currentUserId, targetUserId, false],
+        );
+
+        return res.status(201).json({
+            message: "Request add successfully",
+        });
+    } catch (error) {
+         console.error("Failed to add request:", error);
+        return res.status(500).json({
+            message: "Failed to add request:",
+        });
+    }
+});
