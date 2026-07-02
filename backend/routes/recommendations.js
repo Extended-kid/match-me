@@ -4,6 +4,7 @@ import {
     getRecommendedUserIds,
     isUserRecommended,
 } from "../utils/recommendations.js";
+import pool from "../config/db.js";
 
 const router = express.Router();
 
@@ -70,6 +71,52 @@ router.post("/:userId/dismiss", authMiddleware, async (req, res) => {
         console.error("Failed to dismiss user:", error);
         return res.status(500).json({
             message: "Failed to dismiss user:",
+        });
+    }
+});
+
+// Get all dissmised users for specific user
+router.get("/:userId/dismissed", authMiddleware, async (req, res) => {
+    try {
+        const userId = Number(req.params.userId);
+
+        if (Number.isNaN(userId)) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        const resultFromUserTwo = await pool.query(
+            `SELECT user_two_id
+        FROM dismissed_pairs
+        WHERE user_one_id = $1
+        `,
+            [userId],
+        );
+
+        const resultFormUserOne = await pool.query(
+            `SELECT user_one_id
+        FROM dismissed_pairs
+        WHERE user_two_id = $1
+        `,
+            [userId],
+        );
+
+        const userIdsFromUserTwo = resultFromUserTwo.rows.map(
+            (row) => row.user_two_id,
+        );
+
+        const userIdsFromUserOne = resultFromUserOne.rows.map(
+            (row) => row.user_one_id,
+        );
+
+        const userIds = [...userIdsFromUserTwo, ...userIdsFromUserOne];
+
+        return res.json({ userIds });
+    } catch (error) {
+        console.error("Failed to load dismissed users:", error);
+        return res.status(500).json({
+            message: "Failed to load dismissed users",
         });
     }
 });
