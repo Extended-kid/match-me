@@ -36,7 +36,7 @@ router.post("/", async (req, res) => {
             : null;
 
         await pool.query(
-            `INSERT INTo interests (
+            `INSERT INTO interests (
                 name,
                 category
             )
