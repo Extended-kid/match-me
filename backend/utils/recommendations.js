@@ -1,23 +1,29 @@
-import pool from "../config/db.js"
+import pool from "../config/db.js";
 
 // Helper function for getting recommended user IDs
 export async function getRecommendedUserIds(currentUserId) {
     const result = await pool.query(
         `SELECT
-            other_user_interests.user_id,
-            SUM(my_preferences.importance + other_user_interests.importance) AS score
-        FROM user_interests AS my_preferences
-        JOIN user_interests AS other_user_interests
-            ON other_user_interests.interest_id = my_preferences.interest_id
+            other.user_id,
+            SUM(me.importance + other.importance) AS score
+        FROM user_interests AS me
+        JOIN user_interests AS other
+            ON other.interest_id = me.interest_id
         JOIN profiles
-            ON profiles.user_id = other_user_interests.user_id
-        WHERE my_preferences.user_id = $1
-          AND my_preferences.interest_type = 'wanted'
-          AND other_user_interests.interest_type = 'own'
-          AND other_user_interests.user_id != $1
-          AND profiles.is_complete = true
-        GROUP BY other_user_interests.user_id
-        ORDER BY score DESC, other_user_interests.user_id ASC
+            ON profiles.user_id = other.user_id
+        WHERE me.user_id = $1
+            AND me.interest_type = 'wanted'
+            AND other.interest_type = 'own'
+            AND other.user_id != $1
+            AND profiles.is_complete = true
+            AND NOT EXISTS (
+                SELECT 1
+                FROM dismissed_pairs AS dismissed
+                WHERE dismissed.user_one_id = LEAST($1, other.user_id)
+                AND dismissed.user_two_id = GREATEST($1, other.user_id)
+            )
+        GROUP BY other.user_id
+        ORDER BY score DESC, other.user_id ASC
         LIMIT 10`,
         [currentUserId],
     );
