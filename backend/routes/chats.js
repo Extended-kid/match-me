@@ -1,0 +1,194 @@
+import express from "express";
+import { authMiddleware } from "../middleware/auth.js";
+import pool from "../config/db.js";
+import { areUsersConnected } from "../utils/connections.js";
+import { getChatUsers } from "../utils/chat.js";
+
+const router = express.Router();
+
+// Get all chats IDs for authorized user
+router.get("/", authMiddleware, async (req, res) => {
+    try {
+        const userId = req.user.id;
+
+        const chats = await pool.query(
+            `SELECT id, user_one_id, user_two_id, created_at
+            FROM chats
+            WHERE user_one_id = $1 OR user_two_id = $1
+            ORDER BY created_at DESC`,
+            [userId],
+        );
+
+        return res.json({ chats: chats.rows });
+    } catch (error) {
+        console.error("Failed to load chats:", error);
+        return res.status(500).json({
+            message: "Failed to load chats",
+        });
+    }
+});
+
+// Create new chat with target user for authorized user
+router.post("/:userId", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetUsertId = Number(req.params.userId);
+
+        if (Number.isNaN(targetUserId)) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        const isConnected = await areUsersConnected(
+            currentUserId,
+            targetUsertId,
+        );
+
+        if (!isConnected) {
+            return res.status(403).json({
+                message: "You can create chat only with connected users",
+            });
+        }
+
+        const userOneId = Math.min(currentUserId, targetUserId);
+        const userTwoId = Math.max(currentUserId, targetUserId);
+
+        const chat = await pool.query(
+            `INSERT INTO chats (
+                user_one_id,
+                user_two_id
+            )
+            VALUES ($1, $2)
+            ON CONFLICT (user_one_id, user_two_id) DO NOTHING
+            RETURNING *`,
+            [userOneId, userTwoId],
+        );
+
+        if (chat.rows.length === 0) {
+            return res.status(409).json({
+                message: "Chat already exists",
+            });
+        }
+
+        return res.status(201).json({
+            message: "Chat successfully created",
+            chat: chat.rows[0],
+        });
+    } catch (error) {
+        console.error("Failed to create chat:", error);
+        return res.status(500).json({
+            message: "Failed to create chat",
+        });
+    }
+});
+
+// Get messages from chat with pagination
+router.get("/:chatId/messages", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetChatId = Number(req.params.chatId);
+
+        const limit = Math.min(Number(req.query.limit) || 10, 50);
+        const offset = Number(req.query.offset) || 0;
+
+        if (Number.isNaN(targetChatId)) {
+            return res.status(400).json({
+                message: "Invalid chat id",
+            });
+        }
+
+        const chatUsers = await getChatUsers(targetChatId);
+
+        if (!chatUsers) {
+            return res.status(404).json({
+                message: "Chat not found",
+            });
+        }
+
+        if (
+            chatUsers.user_one_id !== currentUserId &&
+            chatUsers.user_two_id !== currentUserId
+        ) {
+            return res.status(403).json({
+                message: "You do not have access to this chat",
+            });
+        }
+
+        const messages = await pool.query(
+            `SELECT *
+             FROM messages
+             WHERE chat_id = $1
+             ORDER BY created_at DESC
+             LIMIT $2 OFFSET $3`,
+            [targetChatId, limit, offset],
+        );
+
+        return res.json({ messages: messages.rows });
+    } catch (error) {
+        console.error("Failed to load messages:", error);
+        return res.status(500).json({
+            message: "Failed to load messages",
+        });
+    }
+});
+
+// Send a message in chat
+router.post("/:chatId/messages", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetChatId = Number(req.params.chatId);
+
+        const { messageText } = req.body;
+
+        if (Number.isNaN(targetChatId)) {
+            return res.status(400).json({
+                message: "Invalid chat id",
+            });
+        }
+
+        if (!messageText || messageText.trim() === "") {
+            return res.status(400).json({
+                message: "Message text is required",
+            });
+        }
+
+        const chatUsers = await getChatUsers(targetChatId);
+
+        if (!chatUsers) {
+            return res.status(404).json({
+                message: "Chat not found",
+            });
+        }
+
+        if (
+            chatUsers.user_one_id !== currentUserId &&
+            chatUsers.user_two_id !== currentUserId
+        ) {
+            return res.status(403).json({
+                message: "You do not have access to this chat",
+            });
+        }
+
+        const message = await pool.query(
+            `INSERT INTO messages (
+                chat_id,
+                sender_id,
+                text
+            )
+            VALUES ($1, $2, $3)
+            RETURNING *`,
+            [targetChatId, currentUserId, messageText.trim()],
+        );
+
+        return res.status(201).json({
+            chatMessage: message.rows[0],
+            message: "Message successfully added",
+        });
+    } catch (error) {
+        console.error("Failed to send a message:", error);
+        return res.status(500).json({
+            message: "Failed to send a message",
+        });
+    }
+});
