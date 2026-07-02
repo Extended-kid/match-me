@@ -5,8 +5,6 @@ import { isUserRecommended } from "../utils/recommendations.js";
 
 const router = express.Router();
 
-
-
 // Get public user info by id
 router.get("/:userId", authMiddleware, async (req, res) => {
     try {
