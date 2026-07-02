@@ -43,6 +43,16 @@ CREATE TABLE IF NOT EXISTS dismissed_pairs (
     CHECK (user_one_id < user_two_id)
 );
 
+CREATE TABLE user_dismiss_actions (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    dismissed_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TIMESTAMP DEFAULT NOW(),
+
+    UNIQUE(user_id, dismissed_user_id),
+    CHECK(user_id != dismissed_user_id)
+);
+
 DO $$
 BEGIN
     IF NOT EXISTS (
