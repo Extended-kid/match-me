@@ -1,7 +1,7 @@
 import express from "express";
 import pool from "../config/db.js";
 import { authMiddleware } from "../middleware/auth.js";
-import { Connection } from "pg";
+import { getIncomingRequestUserIds } from "../utils/connections.js";
 
 const router = express.Router();
 
@@ -29,14 +29,9 @@ router.get("/incoming", authMiddleware, async (req, res) => {
     try {
         const userId = req.user.id;
 
-        const requests = await pool.query(
-            `SELECT *
-            FROM connection_requests
-            WHERE receiver_id = $1`,
-            [userId],
-        );
+        const userIds = await getIncomingRequestUserIds(userId);
 
-        return res.json(requests.rows);
+        return res.json({ userIds });
     } catch (error) {
         console.error("GET INCOMING CONNECTION REQUESTS ERROR:", error);
         return res.status(500).json({ message: "Server error" });
@@ -44,7 +39,7 @@ router.get("/incoming", authMiddleware, async (req, res) => {
 });
 
 // Post new request from authorized user
-router.post("/:targetId", authMiddleware, async (req, res) => {
+router.post("/request/:targetId", authMiddleware, async (req, res) => {
     try {
         const currentUserId = req.user.id;
         const targetUserId = Number(req.params.targetId);
@@ -55,7 +50,7 @@ router.post("/:targetId", authMiddleware, async (req, res) => {
             });
         }
 
-        if (currestUserId === targetUserId) {
+        if (currentUserId === targetUserId) {
             return res.status(404).json({
                 message: "You cannot request yourself",
             });
@@ -186,6 +181,64 @@ router.get("/", authMiddleware, async (req, res) => {
         console.error("Failed to get connection:", error);
         return res.status(500).json({
             message: "Failed to get connection",
+        });
+    }
+});
+
+// Add authorized user connection
+router.post("/accept/:userId", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetUserId = Number(req.params.userId);
+
+        if (Number.isNaN(targetUserId)) {
+            return res.status(400).json({
+                message: "Invalid user id",
+            });
+        }
+
+        if (currentUserId === targetUserId) {
+            return res.status(400).json({
+                message: "You cannot connect to yourself",
+            });
+        }
+
+        const incomingRequestUserIds =
+            await getIncomingRequestUserIds(currentUserId);
+
+        if (!incomingRequestUserIds.includes(targetUserId)) {
+            return res.status(404).json({
+                message: "Request not found",
+            });
+        }
+
+        const userOneId = Math.min(currentUserId, targetUserId);
+        const userTwoId = Math.max(currentUserId, targetUserId);
+
+        await pool.query(
+            `INSERT INTO connected_pairs (
+                user_one_id,
+                user_two_id
+            )
+            VALUES ($1, $2)
+            ON CONFLICT (user_one_id, user_two_id) DO NOTHING`,
+            [userOneId, userTwoId],
+        );
+
+        await pool.query(
+            `DELETE FROM connection_requests
+             WHERE sender_id = $1
+             AND receiver_id = $2`,
+            [targetUserId, currentUserId],
+        );
+
+        return res.status(201).json({
+            message: `${targetUserId} connected`,
+        });
+    } catch (error) {
+        console.error("Failed to connect users:", error);
+        return res.status(500).json({
+            message: "Failed to connect users",
         });
     }
 });
