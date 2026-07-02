@@ -120,3 +120,42 @@ router.delete("/:requestId", authMiddleware, async (req, res) => {
         });
     }
 });
+
+// Decline request
+router.patch("/:requestId", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetRequestId = Number(req.params.requestId);
+
+        if (Number.isNaN(targetRequestId)) {
+            return res.status(400).json({
+                message: "Invalid request id",
+            });
+        }
+
+        const result = await pool.query(
+            `UPDATE connection_requests
+             SET declined = true
+             WHERE id = $1
+             AND receiver_id = $2
+             RETURNING *`,
+            [targetRequestId, currentUserId],
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Request not found",
+            });
+        }
+
+        return res.json({
+            message: "Request declined",
+            request: result.rows[0],
+        });
+    } catch (error) {
+        console.error("Failed to decline request:", error);
+        return res.status(500).json({
+            message: "Failed to decline request",
+        });
+    }
+});
