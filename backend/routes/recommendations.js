@@ -1,3 +1,9 @@
+import express from "express";
+import pool from "../config/db.js";
+import { authMiddleware } from "../middleware/auth.js";
+
+const router = express.Router();
+
 router.get("/", authMiddleware, async (req, res) => {
     try {
         const result = await pool.query(
@@ -26,3 +32,5 @@ router.get("/", authMiddleware, async (req, res) => {
         });
     }
 });
+
+export default router;
