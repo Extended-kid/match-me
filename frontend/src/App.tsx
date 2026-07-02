@@ -13,7 +13,7 @@ import ProfilePage from "./pages/ProfilePage";
 
 import type { User, Profile, Page } from "./types";
 
-// TypeScript may complain about missing type declarations for this side-effect CSS import. 
+// TypeScript may complain about missing type declarations for this side-effect CSS import.
 // @ts-ignore
 import "./App.css";
 

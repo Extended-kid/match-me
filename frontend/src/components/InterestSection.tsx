@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { API_URL } from "../api";
 import type { Interest, UserInterest } from "../types";
 
-// test
 type InterestType = "own" | "wanted";
 
 type InterestSectionProps = {
