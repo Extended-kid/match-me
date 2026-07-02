@@ -1,6 +1,7 @@
 import express from "express";
 import pool from "../config/db.js";
 import { authMiddleware } from "../middleware/auth.js";
+import { Connection } from "pg";
 
 const router = express.Router();
 
@@ -156,6 +157,35 @@ router.patch("/:requestId", authMiddleware, async (req, res) => {
         console.error("Failed to decline request:", error);
         return res.status(500).json({
             message: "Failed to decline request",
+        });
+    }
+});
+
+// Get all user IDs connected with authorized user
+router.get("/", authMiddleware, async (req, res) => {
+    try {
+        const userId = req.user.id;
+
+        const connections = await pool.query(
+            `SELECT user_one_id, user_two_id
+            FROM connected_pairs
+            WHERE user_one_id = $1 OR user_two_id = $1`,
+            [userId],
+        );
+
+        const idList = connections.rows.map((connection) => {
+            if (connection.user_one_id === userId) {
+                return connection.user_two_id;
+            }
+
+            return connection.user_one_id;
+        });
+
+        return res.json({ connectedUsers: idList });
+    } catch (error) {
+        console.error("Failed to get connection:", error);
+        return res.status(500).json({
+            message: "Failed to get connection",
         });
     }
 });

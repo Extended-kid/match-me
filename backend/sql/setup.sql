@@ -43,6 +43,15 @@ CREATE TABLE IF NOT EXISTS dismissed_pairs (
     CHECK (user_one_id < user_two_id)
 );
 
+CREATE TABLE IF NOT EXISTS connected_pairs (
+    id SERIAL PRIMARY KEY,
+    user_one_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    user_two_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TIMESTAMP DEFAULT NOW(),
+    UNIQUE (user_one_id, user_two_id),
+    CHECK (user_one_id < user_two_id)
+);
+
 CREATE TABLE user_dismiss_actions (
     id SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
