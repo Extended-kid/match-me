@@ -2,6 +2,7 @@ import express from "express";
 import { authMiddleware } from "../middleware/auth.js";
 import pool from "../config/db.js";
 import { areUsersConnected } from "../utils/connections.js";
+import { getChatUsers } from "../utils/chat.js";
 
 const router = express.Router();
 
@@ -78,6 +79,56 @@ router.post("/:userId", authMiddleware, async (req, res) => {
         console.error("Failed to create chat:", error);
         return res.status(500).json({
             message: "Failed to create chat",
+        });
+    }
+});
+
+// Get messages from chat with pagination
+router.get("/:chatId/messages", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetChatId = Number(req.params.chatId);
+
+        const limit = Math.min(Number(req.query.limit) || 10, 50);
+        const offset = Number(req.query.offset) || 0;
+
+        if (Number.isNaN(targetChatId)) {
+            return res.status(400).json({
+                message: "Invalid chat id",
+            });
+        }
+
+        const chatUsers = await getChatUsers(targetChatId);
+
+        if (!chatUsers) {
+            return res.status(404).json({
+                message: "Chat not found",
+            });
+        }
+
+        if (
+            chatUsers.user_one_id !== currentUserId &&
+            chatUsers.user_two_id !== currentUserId
+        ) {
+            return res.status(403).json({
+                message: "You do not have access to this chat",
+            });
+        }
+
+        const messages = await pool.query(
+            `SELECT *
+             FROM messages
+             WHERE chat_id = $1
+             ORDER BY created_at DESC
+             LIMIT $2 OFFSET $3`,
+            [targetChatId, limit, offset],
+        );
+
+        return res.json({ messages: messages.rows });
+    } catch (error) {
+        console.error("Failed to load messages:", error);
+        return res.status(500).json({
+            message: "Failed to load messages",
         });
     }
 });
