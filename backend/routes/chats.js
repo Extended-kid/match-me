@@ -132,3 +132,63 @@ router.get("/:chatId/messages", authMiddleware, async (req, res) => {
         });
     }
 });
+
+// Send a message in chat
+router.post("/:chatId/messages", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetChatId = Number(req.params.chatId);
+
+        const { messageText } = req.body;
+
+        if (Number.isNaN(targetChatId)) {
+            return res.status(400).json({
+                message: "Invalid chat id",
+            });
+        }
+
+        if (!messageText || messageText.trim() === "") {
+            return res.status(400).json({
+                message: "Message text is required",
+            });
+        }
+
+        const chatUsers = await getChatUsers(targetChatId);
+
+        if (!chatUsers) {
+            return res.status(404).json({
+                message: "Chat not found",
+            });
+        }
+
+        if (
+            chatUsers.user_one_id !== currentUserId &&
+            chatUsers.user_two_id !== currentUserId
+        ) {
+            return res.status(403).json({
+                message: "You do not have access to this chat",
+            });
+        }
+
+        const message = await pool.query(
+            `INSERT INTO messages (
+                chat_id,
+                sender_id,
+                text
+            )
+            VALUES ($1, $2, $3)
+            RETURNING *`,
+            [targetChatId, currentUserId, messageText.trim()],
+        );
+
+        return res.status(201).json({
+            chatMessage: message.rows[0],
+            message: "Message successfully added",
+        });
+    } catch (error) {
+        console.error("Failed to send a message:", error);
+        return res.status(500).json({
+            message: "Failed to send a message",
+        });
+    }
+});
