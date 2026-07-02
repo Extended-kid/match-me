@@ -34,6 +34,15 @@ CREATE TABLE IF NOT EXISTS user_interests (
     CHECK (interest_type IN ('own', 'wanted'))
 );
 
+CREATE TABLE IF NOT EXISTS dismissed_pairs (
+    id SERIAL PRIMARY KEY,
+    user_one_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    user_two_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TIMESTAMP DEFAULT NOW(),
+    UNIQUE (user_one_id, user_two_id),
+    CHECK (user_one_id < user_two_id)
+);
+
 DO $$
 BEGIN
     IF NOT EXISTS (
