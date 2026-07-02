@@ -39,7 +39,7 @@ router.post("/:userId/dismiss", authMiddleware, async (req, res) => {
             });
         }
 
-        const isRecomended = await isUserRecommended(
+        const isRecommended = await isUserRecommended(
             currentUserId,
             targetUserId,
         );
@@ -64,8 +64,19 @@ router.post("/:userId/dismiss", authMiddleware, async (req, res) => {
             [userOneId, userTwoId],
         );
 
+        await pool.query(
+            `INSERT INTO user_dismiss_actions (
+                user_id,
+                dismissed_user_id
+            )
+            VALUES ($1, $2)
+            ON CONFLICT (user_id, dismissed_user_id) DO NOTHING
+            `,
+            [currentUserId, targetUserId],
+        );
+
         return res.status(201).json({
-            message: `Pairs ${userOneId} and ${userTwoId} created`,
+            message: `${userTwoId} dismissed`,
         });
     } catch (error) {
         console.error("Failed to dismiss user:", error);
@@ -76,43 +87,18 @@ router.post("/:userId/dismiss", authMiddleware, async (req, res) => {
 });
 
 // Get all dissmised users for specific user
-router.get("/:userId/dismissed", authMiddleware, async (req, res) => {
+router.get("/dismissed", authMiddleware, async (req, res) => {
     try {
-        const userId = Number(req.params.userId);
+        const userId = req.user.id;
 
-        if (Number.isNaN(userId)) {
-            return res.status(404).json({
-                message: "User not found",
-            });
-        }
-
-        const resultFromUserTwo = await pool.query(
-            `SELECT user_two_id
-        FROM dismissed_pairs
-        WHERE user_one_id = $1
-        `,
+        const result = await pool.query(
+            `SELECT dismissed_user_id
+        FROM user_dismiss_actions
+        WHERE user_id = $1`,
             [userId],
         );
 
-        const resultFormUserOne = await pool.query(
-            `SELECT user_one_id
-        FROM dismissed_pairs
-        WHERE user_two_id = $1
-        `,
-            [userId],
-        );
-
-        const userIdsFromUserTwo = resultFromUserTwo.rows.map(
-            (row) => row.user_two_id,
-        );
-
-        const userIdsFromUserOne = resultFromUserOne.rows.map(
-            (row) => row.user_one_id,
-        );
-
-        const userIds = [...userIdsFromUserTwo, ...userIdsFromUserOne];
-
-        return res.json({ userIds });
+        return res.json({ dismissedUsers: result.rows });
     } catch (error) {
         console.error("Failed to load dismissed users:", error);
         return res.status(500).json({
