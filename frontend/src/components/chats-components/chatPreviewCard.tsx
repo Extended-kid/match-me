@@ -53,7 +53,11 @@ function ChatPreviewCard({
     }, [receiverUserId]);
     return (
         <section className={className}>
-            <button onClick={() => onOpen(chatId)} type="button">
+            <button
+                className={`${className}-button`}
+                onClick={() => onOpen(chatId)}
+                type="button"
+            >
                 <div className={`${className}-content`}>
                     {profilePictureData.userPictureUrl ? (
                         <img
@@ -79,4 +83,4 @@ function ChatPreviewCard({
     );
 }
 
-export default ChatPreviewCard
+export default ChatPreviewCard;
