@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "./api";
+import { socket } from "./socket";
 
 import Header from "./components/Header";
 import AuthForms from "./components/AuthForms";
@@ -27,6 +28,16 @@ function App() {
     useEffect(() => {
         checkAuth();
     }, []);
+
+    useEffect(() => {
+        if (!currentUser) return;
+
+        socket.connect();
+
+        return () => {
+            socket.disconnect();
+        };
+    }, [currentUser]);
 
     async function checkAuth() {
         try {
@@ -65,6 +76,8 @@ function App() {
     }
 
     function handleLogout() {
+        socket.disconnect();
+
         setCurrentUser(null);
         setProfile(null);
         setActivePage("dashboard");
@@ -142,7 +155,7 @@ function App() {
                         </button>
 
                         <AuthForms
-                            onLogin={(user) => {
+                            onLogin={() => {
                                 setIsAuthModalOpen(false);
                                 checkAuth();
                             }}

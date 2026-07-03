@@ -2,6 +2,9 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
+import http from "http";
+import { Server } from "socket.io";
+
 import authRoutes from "./routes/auth.js";
 import profileRoutes from "./routes/profile.js";
 import userInterestsRoutes from "./routes/userInterests.js";
@@ -32,6 +35,35 @@ app.use("/api/profile", profileRoutes);
 app.use("/api/interests", interestsRoutes);
 app.use("/api/me/interests", userInterestsRoutes);
 app.use("/api/recommendations", recommendations);
+
+const server = http.createServer(app);
+
+const io = new Server(server, {
+    cors: {
+        origin: CLIENT_URL,
+        credentials: true,
+    },
+});
+
+io.on("connection", (socket) => {
+    console.log("Socket connected:", socket.id);
+
+    socket.on("join_chat", (chatId) => {
+        socket.join(`chat_${chatId}`);
+        console.log(`Socket ${socket.id} joined chat_${chatId}`);
+    });
+
+    socket.on("leave_chat", (chatId) => {
+        socket.leave(`chat_${chatId}`);
+        console.log(`Socket ${socket.id} left chat_${chatId}`);
+    });
+
+    socket.on("disconnect", () => {
+        console.log("Socket disconnected:", socket.id);
+    });
+});
+
+app.set("io", io);
 
 const PORT = process.env.PORT || 3000;
 
