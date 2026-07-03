@@ -181,8 +181,14 @@ router.post("/:chatId/messages", authMiddleware, async (req, res) => {
             [targetChatId, currentUserId, messageText.trim()],
         );
 
+        const newMessage = message.rows[0];
+
+        const io = req.app.get("io");
+
+        io.to(`chat_${targetChatId}`).emit("new_message", newMessage);
+
         return res.status(201).json({
-            chatMessage: message.rows[0],
+            chatMessage: newMessage,
             message: "Message successfully added",
         });
     } catch (error) {
