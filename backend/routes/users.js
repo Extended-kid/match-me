@@ -11,9 +11,13 @@ router.get("/:userId", authMiddleware, async (req, res) => {
         const currentUserId = req.user.id;
         const targetUserId = Number(req.params.userId);
 
+        // In development, allow opening any completed profile by id.
+        // This is needed for the temporary profile search before recommendation cards are connected.
+        const isDevelopment = process.env.NODE_ENV === "development";
+
         const canView = await isUserRecommended(currentUserId, targetUserId);
 
-        if (!canView && currentUserId !== targetUserId) {
+        if (!isDevelopment && !canView && currentUserId !== targetUserId) {
             return res.status(404).json({
                 message: "User not found",
             });
@@ -60,9 +64,13 @@ router.get("/:userId/profile", authMiddleware, async (req, res) => {
         const currentUserId = req.user.id;
         const targetUserId = Number(req.params.userId);
 
+        // In development, allow opening any completed profile by id.
+        // This is needed for the temporary profile search before recommendation cards are connected.
+        const isDevelopment = process.env.NODE_ENV === "development";
+
         const canView = await isUserRecommended(currentUserId, targetUserId);
 
-        if (!canView) {
+        if (!isDevelopment && !canView && currentUserId !== targetUserId) {
             return res.status(404).json({
                 message: "User not found",
             });

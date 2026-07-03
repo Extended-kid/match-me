@@ -81,7 +81,9 @@ function App() {
         }
 
         if (!profile?.isComplete) {
-            return <ProfilePage onProfileSaved={setProfile} />;
+            return (
+                <ProfilePage profile={profile} onProfileSaved={setProfile} />
+            );
         }
 
         if (activePage === "dashboard") {
@@ -105,7 +107,9 @@ function App() {
         }
 
         if (activePage === "profile") {
-            return <ProfilePage onProfileSaved={setProfile} />;
+            return (
+                <ProfilePage profile={profile} onProfileSaved={setProfile} />
+            );
         }
 
         return <Dashboard />;

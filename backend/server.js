@@ -7,6 +7,7 @@ import profileRoutes from "./routes/profile.js";
 import userInterestsRoutes from "./routes/userInterests.js";
 import interestsRoutes from "./routes/interests.js";
 import recommendations from "./routes/recommendations.js";
+import usersRoutes from "./routes/users.js";
 
 dotenv.config();
 
@@ -32,6 +33,7 @@ app.use("/api/profile", profileRoutes);
 app.use("/api/interests", interestsRoutes);
 app.use("/api/me/interests", userInterestsRoutes);
 app.use("/api/recommendations", recommendations);
+app.use("/api/users", usersRoutes);
 
 const PORT = process.env.PORT || 3000;
 
