@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../api";
 import type { Interest, UserInterest } from "../types";
+import { createPortal } from "react-dom";
 
 type InterestType = "own" | "wanted";
 
@@ -160,80 +161,87 @@ function InterestSection({
     return (
         <section className="interests-form">
             {/* Modal window for selected interest rating */}
-            {selectedInterest && (
-                <div className="modal-backdrop">
-                    <div className="modal modal-rating">
-                        <header className="modal-header">
-                            <h2>{selectedInterest.name}</h2>
-                            <button
-                                className="modal-close"
-                                type="button"
-                                onClick={() => setSelectedInterest(null)}
-                            >
-                                ×
-                            </button>
-                        </header>
-
-                        <div className="modal-body">
-                            How important is this to you?
-                        </div>
-
-                        <div className="star-container">
-                            <div className="stars-row">
-                                {[1, 2, 3, 4, 5].map((star) => (
-                                    <button
-                                        key={star}
-                                        className={`star-button ${
-                                            star <= (hoverRating ?? rating)
-                                                ? "star-button-active"
-                                                : ""
-                                        }`}
-                                        type="button"
-                                        onClick={() => setRating(star)}
-                                        onMouseEnter={() =>
-                                            setHoverRating(star)
-                                        }
-                                        onMouseLeave={() =>
-                                            setHoverRating(null)
-                                        }
-                                    >
-                                        ★
-                                    </button>
-                                ))}
-                            </div>
-
-                            <div className="rating-hint">
-                                ⭐ 1 = Not important · 5 = Very important
-                            </div>
-
-                            <div className="modal-actions">
+            {selectedInterest &&
+                createPortal(
+                    <div className="modal-backdrop">
+                        <div className="modal modal-rating">
+                            <header className="modal-header">
+                                <h2>{selectedInterest.name}</h2>
                                 <button
-                                    className="modal-rating-close-secondary"
+                                    className="modal-close"
                                     type="button"
                                     onClick={() => setSelectedInterest(null)}
                                 >
-                                    Cancel
+                                    ×
                                 </button>
+                            </header>
 
-                                <button
-                                    className={`rating-submit ${
-                                        rating === 0
-                                            ? "rating-submit-disabled"
-                                            : ""
-                                    }`}
-                                    type="button"
-                                    disabled={rating === 0}
-                                    onClick={() =>
-                                        addInterest(selectedInterest.id, rating)
-                                    }
-                                >
-                                    ➕ {submitText}
-                                </button>
+                            <div className="modal-body">
+                                How important is this to you?
+                            </div>
+
+                            <div className="star-container">
+                                <div className="stars-row">
+                                    {[1, 2, 3, 4, 5].map((star) => (
+                                        <button
+                                            key={star}
+                                            className={`star-button ${
+                                                star <= (hoverRating ?? rating)
+                                                    ? "star-button-active"
+                                                    : ""
+                                            }`}
+                                            type="button"
+                                            onClick={() => setRating(star)}
+                                            onMouseEnter={() =>
+                                                setHoverRating(star)
+                                            }
+                                            onMouseLeave={() =>
+                                                setHoverRating(null)
+                                            }
+                                        >
+                                            ★
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <div className="rating-hint">
+                                    ⭐ 1 = Not important · 5 = Very important
+                                </div>
+
+                                <div className="modal-actions">
+                                    <button
+                                        className="modal-rating-close-secondary"
+                                        type="button"
+                                        onClick={() =>
+                                            setSelectedInterest(null)
+                                        }
+                                    >
+                                        Cancel
+                                    </button>
+
+                                    <button
+                                        className={`rating-submit ${
+                                            rating === 0
+                                                ? "rating-submit-disabled"
+                                                : ""
+                                        }`}
+                                        type="button"
+                                        disabled={rating === 0}
+                                        onClick={() =>
+                                            addInterest(
+                                                selectedInterest.id,
+                                                rating,
+                                            )
+                                        }
+                                    >
+                                        ➕ {submitText}
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-            )}
+                    </div>,
+                    document.body,
+                )}
 
             <h2>{title}</h2>
             <p>{description}</p>

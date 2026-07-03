@@ -116,17 +116,19 @@ function App() {
     }
 
     return (
-        <main className="main">
-            <Header
-                title="Match Me"
-                user={currentUser}
-                activePage={activePage}
-                onPageChange={setActivePage}
-                onLogout={handleLogout}
-                onLoginClick={() => setIsAuthModalOpen(true)}
-            />
+        <>
+            <main className="main">
+                <Header
+                    title="Match Me"
+                    user={currentUser}
+                    activePage={activePage}
+                    onPageChange={setActivePage}
+                    onLogout={handleLogout}
+                    onLoginClick={() => setIsAuthModalOpen(true)}
+                />
 
-            {renderPage()}
+                {renderPage()}
+            </main>
 
             {!currentUser && isAuthModalOpen && (
                 <div className="modal-backdrop">
@@ -148,7 +150,7 @@ function App() {
                     </div>
                 </div>
             )}
-        </main>
+        </>
     );
 }
 
