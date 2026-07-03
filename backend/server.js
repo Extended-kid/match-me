@@ -21,6 +21,8 @@ const allowedOrigins = [
     "http://127.0.0.1:5500",
 ];
 
+const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
+
 app.use(
     cors({
         origin: allowedOrigins,
@@ -37,6 +39,7 @@ app.use("/api/me/interests", userInterestsRoutes);
 app.use("/api/recommendations", recommendations);
 
 const server = http.createServer(app);
+const PORT = process.env.PORT || 3000;
 
 const io = new Server(server, {
     cors: {
@@ -65,9 +68,7 @@ io.on("connection", (socket) => {
 
 app.set("io", io);
 
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
+server.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
 
