@@ -31,11 +31,25 @@ function Header({
         <header className="app-header">
             <div className="header-title-group">
                 <h1 className="title">{title}</h1>
-                <p className="user-info">
-                    {user
-                        ? `Logged in as: ${user.email}`
-                        : "Please sign in to continue."}
-                </p>
+                <div className="user-info-row">
+                    <p className="user-info">
+                        {user
+                            ? `Logged in as: ${user.email}`
+                            : "Please sign in to continue."}
+                    </p>
+
+                    {user ? (
+                        <LogoutButton onLogout={onLogout} />
+                    ) : (
+                        <button
+                            className="header-button"
+                            type="button"
+                            onClick={onLoginClick}
+                        >
+                            Login
+                        </button>
+                    )}
+                </div>
             </div>
 
             {user && (
@@ -56,20 +70,6 @@ function Header({
                     ))}
                 </nav>
             )}
-
-            <div className="header-actions">
-                {user ? (
-                    <LogoutButton onLogout={onLogout} />
-                ) : (
-                    <button
-                        className="header-button"
-                        type="button"
-                        onClick={onLoginClick}
-                    >
-                        Login
-                    </button>
-                )}
-            </div>
         </header>
     );
 }
