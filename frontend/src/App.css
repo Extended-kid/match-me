@@ -1,27 +1,45 @@
 body {
     margin: 0;
-    font-family: 'Roboto', sans-serif;
-    background: linear-gradient(to bottom left, #172f99, #824ba2);
+    font-family: "Roboto", sans-serif;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 255, 255, 0.06) 0%,
+            rgba(0, 0, 0, 0.2) 70%
+        ),
+        linear-gradient(to bottom left, #172f99, #824ba2);
+    color: #f8fafc;
     background-attachment: fixed;
 }
 
 .main {
     max-width: 900px;
-    margin: 0 auto;
+    margin: 24px auto;
     padding: 32px;
+    border-radius: 20px;
+
+    /* Makes work area stand out from empty edges */
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+    backdrop-filter: blur(4px);
 }
 
 .title {
     font-size: 40px;
     margin-bottom: 24px;
-    font-family: 'Lucida Handwriting', cursive;
-    color: rgb(238, 177, 8)
+    font-family: "Lucida Handwriting", cursive;
+    color: rgb(238, 177, 8);
 }
 
 .users-section {
     background: white;
     padding: 24px;
     border-radius: 12px;
+    color: #111827;
 }
 
 .users-list {
@@ -37,6 +55,7 @@ body {
     border-radius: 10px;
     text-align: center;
     background: #fafafa;
+    color: #111827;
 }
 
 .user-avatar {
@@ -66,9 +85,46 @@ body {
 
 .user-info {
     margin: 0;
-    color: #050505;
-    font-size: 0.95rem;
+    color: #e2e8f0;
+    font-size: 1.1rem;
     font-style: italic;
+}
+
+.user-info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.user-info-row > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.user-info-row > div > p {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.user-info-row > div > button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: rgba(236, 10, 10, 0.836);
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.user-info-row > div > button:hover {
+    background-color: rgba(236, 10, 10, 0.936);
+    transform: translateY(-2px);
 }
 
 .header-button {
@@ -130,22 +186,6 @@ body {
     align-items: center;
 }
 
-.header-actions button {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 6px;
-    background-color: rgba(236, 10, 10, 0.836);
-    color: #ffffff;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    position: relative;
-}
-
-.header-actions button:hover {
-    background-color: rgba(236, 10, 10, 0.936);
-    transform: translateY(-2px);
-}
 /* =========================
    Modal
    ========================= */
@@ -169,6 +209,7 @@ body {
     background: white;
     border-radius: 16px;
     padding: 24px;
+    color: #111827;
 }
 
 .modal-header {
@@ -198,6 +239,7 @@ body {
    ========================= */
 .interest-category {
     margin-bottom: 14px;
+    color: #111827;
 }
 
 .category-button {
@@ -474,7 +516,11 @@ body {
 }
 
 .modal-actions button:last-child {
-    background: rgb(2, 175, 2);
+    background: linear-gradient(
+        135deg,
+        rgba(3, 82, 253, 0.9),
+        rgba(59, 130, 246, 0.9)
+    );
     color: #ffffff;
     box-shadow: 0 4px 12px rgba(23, 61, 1, 0.37);
 }
@@ -491,6 +537,7 @@ body {
     padding: 24px;
     border-radius: 16px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    color: #111827;
 }
 
 .profile-form input,
