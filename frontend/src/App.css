@@ -645,36 +645,36 @@ body {
    Recommendations Page
    ========================= */
 
-   .recommendations-page {
-display: grid;
-gap: 14px;
+.recommendations-page {
+    display: grid;
+    gap: 14px;
 }
 
 .lookup-form {
-display: flex;
-gap: 10px;
-flex-wrap: wrap;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .lookup-form input {
-min-width: 220px;
-padding: 10px 14px;
-border: 1px solid #e5e7eb;
-border-radius: 8px;
-font-size: 16px;
+    min-width: 220px;
+    padding: 10px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 16px;
 }
 
 .lookup-form button {
-padding: 10px 16px;
-border: none;
-border-radius: 8px;
-background: linear-gradient(135deg, #2563eb, #3b82f6);
-color: white;
-font-weight: 600;
-cursor: pointer;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .lookup-message {
-font-weight: 600;
-color: #f8fafc;
+    font-weight: 600;
+    color: #f8fafc;
 }
