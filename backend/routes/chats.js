@@ -41,12 +41,18 @@ router.get("/chat/:chatId", authMiddleware, async (req, res) => {
         }
 
         const chat = await pool.query(
-            `SELECT user_one_id, user_two_id
+            `SELECT id, user_one_id, user_two_id, created_at
             FROM chats
             WHERE id = $1
             AND (user_one_id = $2 OR user_two_id = $2)`,
             [targetChatId, userId],
         );
+
+        if (chat.rows.length === 0) {
+            return res.status(404).json({
+                message: "Chat not found",
+            });
+        }
 
         return res.json(chat.rows[0]);
     } catch (error) {
@@ -227,3 +233,5 @@ router.post("/:chatId/messages", authMiddleware, async (req, res) => {
         });
     }
 });
+
+export default router;
