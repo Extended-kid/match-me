@@ -28,6 +28,35 @@ router.get("/", authMiddleware, async (req, res) => {
     }
 });
 
+// Get chat by his id
+router.get("/chat/:chatId", authMiddleware, async (req, res) => {
+    try {
+        const userId = req.user.id;
+        const targetChatId = Number(req.params.chatId);
+
+        if (Number.isNaN(targetChatId)) {
+            return res.status(404).json({
+                message: "Chat not found",
+            });
+        }
+
+        const chat = await pool.query(
+            `SELECT user_one_id, user_two_id
+            FROM chats
+            WHERE id = $1
+            AND (user_one_id = $2 OR user_two_id = $2)`,
+            [targetChatId, userId],
+        );
+
+        return res.json(chat.rows[0]);
+    } catch (error) {
+        console.error("Failed to laod chat:", error);
+        return res.status(500).json({
+            message: "Failed to load chat",
+        });
+    }
+});
+
 // Create new chat with target user for authorized user
 router.post("/:userId", authMiddleware, async (req, res) => {
     try {
