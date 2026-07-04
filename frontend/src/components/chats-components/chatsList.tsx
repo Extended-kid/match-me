@@ -1,0 +1,135 @@
+import { useEffect, useState } from "react";
+import { API_URL } from "../../api";
+import ChatPreviewCard from "./chatPreviewCard";
+import type { Chat } from "../../types";
+
+type ChatData = {
+    chatId: number;
+    receiverUserId: number;
+    lastMessage: string;
+    lastMessageTime: string;
+};
+
+type Chats = {
+    chats: ChatData[];
+};
+
+type ChatsListProps = {
+    currentUserId: number;
+};
+
+function ChatsList({ currentUserId }: ChatsListProps) {
+    const [chats, setChats] = useState<Chats>({
+        chats: [],
+    });
+
+    const classname: string = "chats-list";
+
+    async function handleOpen(chatId: number) {
+        // Implement the logic to open the chat with the given chatId
+        console.log(`Opening chat with ID: ${chatId}`);
+    }
+
+    async function loadChatData(chatId: number) {
+        try {
+            const response = await fetch(`${API_URL}/${chatId}`, {
+                credentials: "include",
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                return;
+            }
+
+            return data.chat;
+        } catch (error) {
+            console.error("Failed to load chat data:", error);
+        }
+    }
+
+    async function loadLastMessageData(chatId: number) {
+        try {
+            const params = new URLSearchParams({ limit: "1" });
+            const response = await fetch(
+                `${API_URL}/${chatId}/messages?${params}`,
+                {
+                    credentials: "include",
+                },
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                return;
+            }
+
+            return data.messages[0];
+        } catch (error) {
+            console.error("Failed to load chat data:", error);
+        }
+    }
+
+    async function loadChats(currentUserId: number) {
+        try {
+            const response = await fetch(`${API_URL}/chats`, {
+                credentials: "include",
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                return;
+            }
+
+            // If user have no chats
+            if (data.chats.length === 0) {
+                return;
+            }
+
+            const loadedChats = await Promise.all(
+                data.chats.map(async (chat: Chat) => {
+                    const chatData = await loadChatData(chat.id);
+                    const lastMessageData = await loadLastMessageData(chat.id);
+
+                    const receiverUserId =
+                        chatData?.user_one_id === currentUserId
+                            ? chatData.user_two_id
+                            : chatData.user_one_id;
+
+                    return {
+                        chatId: chat.id,
+                        receiverUserId: receiverUserId,
+                        lastMessage: lastMessageData?.message_text ?? null,
+                        lastMessageTime: lastMessageData?.created_at ?? null,
+                    };
+                }),
+            );
+
+            setChats({ chats: loadedChats });
+        } catch (error) {
+            console.error("Failed to load chats:", error);
+        }
+    }
+
+    useEffect(() => {
+        loadChats(currentUserId);
+    }, [currentUserId]);
+
+    return (
+        <section className={classname}>
+            <div className={`${classname}-content`}>
+                {chats.chats.map((chat) => (
+                    <ChatPreviewCard
+                        key={chat.chatId}
+                        chatId={chat.chatId}
+                        receiverUserId={chat.receiverUserId}
+                        lastMessage={chat.lastMessage}
+                        lastMessageTime={chat.lastMessageTime}
+                        onOpen={() => handleOpen(chat.chatId)}
+                    />
+                ))}
+            </div>
+        </section>
+    );
+}
