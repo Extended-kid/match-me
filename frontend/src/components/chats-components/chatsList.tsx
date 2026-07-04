@@ -6,8 +6,8 @@ import type { Chat } from "../../types";
 type ChatData = {
     chatId: number;
     receiverUserId: number;
-    lastMessage: string;
-    lastMessageTime: string;
+    lastMessage: string | null;
+    lastMessageTime: string | null;
 };
 
 type Chats = {
@@ -32,17 +32,17 @@ function ChatsList({ currentUserId }: ChatsListProps) {
 
     async function loadChatData(chatId: number) {
         try {
-            const response = await fetch(`${API_URL}/${chatId}`, {
+            const response = await fetch(`${API_URL}/chats/chat/${chatId}`, {
                 credentials: "include",
             });
-
-            const data = await response.json();
 
             if (!response.ok) {
                 return;
             }
 
-            return data.chat;
+            const data = await response.json();
+
+            return data;
         } catch (error) {
             console.error("Failed to load chat data:", error);
         }
@@ -50,19 +50,27 @@ function ChatsList({ currentUserId }: ChatsListProps) {
 
     async function loadLastMessageData(chatId: number) {
         try {
+            const url = `${API_URL}/chats/chat/${chatId}`;
+            console.log("currentUserId:", currentUserId);
+            console.log("Loading chat data from:", url);
+
             const params = new URLSearchParams({ limit: "1" });
             const response = await fetch(
-                `${API_URL}/${chatId}/messages?${params}`,
+                `${API_URL}/chats/${chatId}/messages?${params}`,
                 {
                     credentials: "include",
                 },
             );
 
-            const data = await response.json();
+            console.log("Message data response status:", response.status);
 
             if (!response.ok) {
                 return;
             }
+
+            const data = await response.json();
+
+            console.log("Message data response:", data);
 
             return data.messages[0];
         } catch (error) {
@@ -100,7 +108,7 @@ function ChatsList({ currentUserId }: ChatsListProps) {
                     return {
                         chatId: chat.id,
                         receiverUserId: receiverUserId,
-                        lastMessage: lastMessageData?.message_text ?? null,
+                        lastMessage: lastMessageData?.text ?? null,
                         lastMessageTime: lastMessageData?.created_at ?? null,
                     };
                 }),
@@ -133,3 +141,5 @@ function ChatsList({ currentUserId }: ChatsListProps) {
         </section>
     );
 }
+
+export default ChatsList;

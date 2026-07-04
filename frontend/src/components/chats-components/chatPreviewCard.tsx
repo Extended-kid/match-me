@@ -9,8 +9,8 @@ type ProfilePictureData = {
 type ChatPreviewCardProps = {
     chatId: number;
     receiverUserId: number;
-    lastMessage: string;
-    lastMessageTime: string;
+    lastMessage: string | null;
+    lastMessageTime: string | null;
     onOpen: (chatId: number) => void;
 };
 
@@ -34,11 +34,11 @@ function ChatPreviewCard({
                 credentials: "include",
             });
 
-            const data = await response.json();
-
             if (!response.ok) {
                 return;
             }
+
+            const data = await response.json();
 
             setProfilePictureData({
                 userName: data.profile.displayName || "?",
