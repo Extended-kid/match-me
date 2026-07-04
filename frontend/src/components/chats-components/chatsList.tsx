@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../../api";
-import ChatPreviewCard from "./chatPreviewCard";
+import ChatPreviewCard from "./СhatPreviewCard";
 import type { Chat } from "../../types";
 
 type ChatData = {

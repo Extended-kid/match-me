@@ -1,5 +1,5 @@
 // ChatsPage.tsx placeholder component
-import ChatsList from "../components/chats-components/chatsList";
+import ChatsList from "../components/chats-components/ChatsList";
 function ChatsPage() {
     return (
         <section>
