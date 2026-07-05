@@ -36,6 +36,20 @@ export type Chat = {
     created_at: string;
 };
 
+export type ChatUserData = {
+    userId: number;
+    userName: string;
+    userPictureUrl: string | null;
+    lastSeen?: string;
+};
+
+export type Message = {
+    id: number;
+    chat_id: number;
+    sender_id: number;
+    text: string;
+    created_at: string;
+};
 export type InterestType = "own" | "wanted";
 
 //Todo [KAN-4]: Add more types as needed for the application, such as for messages, matches, etc.
