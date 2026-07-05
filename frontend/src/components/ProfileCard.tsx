@@ -1,6 +1,6 @@
 import { Profile } from "../types";
 
-export default function ProfileCard({
+function ProfileCard({
     profile,
     setIsEditing,
     display,
@@ -47,3 +47,5 @@ export default function ProfileCard({
         </div>
     );
 }
+
+export default ProfileCard;
