@@ -62,6 +62,7 @@ function MessagesList({
 
             const response = await fetch(
                 `${API_URL}/chats/${chatId}/messages?limit=${numberOfMessagesToLoad + 1}&offset=${offset}`,
+                { credentials: "include" },
             );
 
             if (!response.ok) {
@@ -137,3 +138,5 @@ function MessagesList({
         </section>
     );
 }
+
+export default MessagesList;

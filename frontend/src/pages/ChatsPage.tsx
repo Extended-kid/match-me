@@ -1,10 +1,25 @@
 // ChatsPage.tsx placeholder component
 import ChatsList from "../components/chats-components/ChatsList";
+import MessagesList from "../components/chats-components/MessagesList";
+import { ChatUserData } from "../types";
+
+const user5: ChatUserData = {
+    userId: 5,
+    userName: "Ilja",
+    userPictureUrl: null,
+};
+
+const user4: ChatUserData = {
+    userId: 4,
+    userName: "Rasmus",
+    userPictureUrl: null,
+};
+
 function ChatsPage() {
     return (
         <section>
             <h2>Chats</h2>
-            <ChatsList currentUserId={5}/>
+            <MessagesList chatId={1} currentUser={user5} receiverUser={user4} />
         </section>
     );
 }

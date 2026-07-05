@@ -594,3 +594,19 @@ body {
     font-weight: bold;
     margin-top: 12px;
 }
+
+/* =========================
+   Chat Category
+   ========================= */
+.messages-list {
+    height: 70vh;
+}
+
+.messages-list-body {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.chat-message-avatar {
+    height: 40px;
+}
