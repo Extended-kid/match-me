@@ -4,7 +4,7 @@ type RecommendationCardProps = {
     imageUrl: string | null;
     name: string | null;
     age: number | null;
-    interests: string[];
+    interests: { name: string; importance: number }[];
 };
 
 function RecommendationCard({ index, onClick, imageUrl, name, age, interests }: RecommendationCardProps) {
@@ -24,7 +24,9 @@ function RecommendationCard({ index, onClick, imageUrl, name, age, interests }: 
 
             <div className="rec-card-interests">
                 {interests.map((interest) => (
-                    <span key={interest} className="rec-card-tag">{interest}</span>
+                    <span key={interest.name} className="rec-card-tag">
+                        {interest.name} {"★".repeat(interest.importance)}{"☆".repeat(5 - interest.importance)}
+                    </span>
                 ))}
             </div>
         </div>

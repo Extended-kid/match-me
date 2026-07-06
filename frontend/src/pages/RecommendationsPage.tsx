@@ -15,6 +15,7 @@ function RecommendationsPage() {
     const [profile, setProfile] = useState<Profile | null>(null);
     const [message, setMessage] = useState("");
     const [page, setPage] = useState(0);
+    const [profileInterests, setProfileInterests] = useState<{ name: string; importance: number }[]>([]);
 
     const TOTAL_RECS = 9; // however many you have
     const CARDS_PER_PAGE = 3;
@@ -24,6 +25,7 @@ function RecommendationsPage() {
         event.preventDefault();
         setMessage("");
         setProfile(null);
+        setProfileInterests([]);
 
         const parsedId = Number(lookupId);
         if (!Number.isInteger(parsedId) || parsedId <= 0) {
@@ -55,6 +57,22 @@ function RecommendationsPage() {
                 aboutMe: data.profile.aboutMe,
                 isComplete: data.profile.isComplete,
             });
+
+            const interestsResponse = await fetch(
+    `${API_URL}/me/interests?type=own`,
+    { credentials: "include" },
+);
+const interestsData = await interestsResponse.json();
+setProfileInterests(
+    interestsResponse.ok
+        ? interestsData.interests
+              .filter((i: { interest_type: string }) => i.interest_type === "own")
+              .map((i: { name: string; importance: number }) => ({
+                  name: i.name,
+                  importance: i.importance,
+              }))
+        : []
+);
         } catch (error) {
             console.error("Failed to fetch profile:", error);
             setMessage("Request failed. Check console.");
@@ -100,6 +118,7 @@ function RecommendationsPage() {
                               <ProfileCard
                                   profile={profile}
                                   display={display}
+                                  interests={profileInterests}
                               />
                           </div>
                       </div>,
@@ -124,19 +143,21 @@ function RecommendationsPage() {
     imageUrl={null}
     name={`User ${index + 1}`}
     age={18}
-    interests={["Music", "Travel"]} 
-    onClick={() =>
-        setProfile({ // setProfile refires previous segment (profile ? createportal...), so no need for another display func :)
+    interests={[{ name: "Music", importance: 3 }, { name: "Travel", importance: 4 }]}
+    onClick={() => {
+        setProfileInterests([{ name: "Music", importance: 3 }, { name: "Travel", importance: 4 }]);
+        setProfile({ // setProfile refires previous segment (profile ? createportal...), so no need for another display func :-)
             id: index + 1,
             email: "",
             name: `User ${index + 1}`,
-            age: null,
+            age: 18,
             city: null,
             gender: null,
             profilePictureUrl: null,
             aboutMe: null,
             isComplete: false,
         })
+    }
     }
 />
                         ) : null;
