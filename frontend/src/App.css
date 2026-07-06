@@ -285,7 +285,7 @@ body {
     margin: 0;
 
     border-radius: 999px;
-border: 1px solid rgba(37, 99, 235, 0.35);
+    border: 1px solid rgba(37, 99, 235, 0.35);
 
     background: linear-gradient(
         90deg,
@@ -293,7 +293,6 @@ border: 1px solid rgba(37, 99, 235, 0.35);
         rgba(99, 102, 241, 1) 50%,
         rgba(37, 99, 235, 1) 100%
     );
-    
 
     cursor: pointer;
 }

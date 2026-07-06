@@ -15,7 +15,9 @@ function RecommendationsPage() {
     const [profile, setProfile] = useState<Profile | null>(null);
     const [message, setMessage] = useState("");
     const [page, setPage] = useState(0);
-    const [profileInterests, setProfileInterests] = useState<{ name: string; importance: number }[]>([]);
+    const [profileInterests, setProfileInterests] = useState<
+        { name: string; importance: number }[]
+    >([]);
 
     const TOTAL_RECS = 9; // however many you have
     const CARDS_PER_PAGE = 3;
@@ -59,20 +61,23 @@ function RecommendationsPage() {
             });
 
             const interestsResponse = await fetch(
-    `${API_URL}/me/interests?type=own`,
-    { credentials: "include" },
-);
-const interestsData = await interestsResponse.json();
-setProfileInterests(
-    interestsResponse.ok
-        ? interestsData.interests
-              .filter((i: { interest_type: string }) => i.interest_type === "own")
-              .map((i: { name: string; importance: number }) => ({
-                  name: i.name,
-                  importance: i.importance,
-              }))
-        : []
-);
+                `${API_URL}/me/interests?type=own`,
+                { credentials: "include" },
+            );
+            const interestsData = await interestsResponse.json();
+            setProfileInterests(
+                interestsResponse.ok
+                    ? interestsData.interests
+                          .filter(
+                              (i: { interest_type: string }) =>
+                                  i.interest_type === "own",
+                          )
+                          .map((i: { name: string; importance: number }) => ({
+                              name: i.name,
+                              importance: i.importance,
+                          }))
+                    : [],
+            );
         } catch (error) {
             console.error("Failed to fetch profile:", error);
             setMessage("Request failed. Check console.");
@@ -138,28 +143,34 @@ setProfileInterests(
                         const index = page * CARDS_PER_PAGE + i;
                         return index < TOTAL_RECS ? (
                             <RecommendationCard
-    key={index}
-    index={index}
-    imageUrl={null}
-    name={`User ${index + 1}`}
-    age={18}
-    interests={[{ name: "Music", importance: 3 }, { name: "Travel", importance: 4 }]}
-    onClick={() => {
-        setProfileInterests([{ name: "Music", importance: 3 }, { name: "Travel", importance: 4 }]);
-        setProfile({ // setProfile refires previous segment (profile ? createportal...), so no need for another display func :-)
-            id: index + 1,
-            email: "",
-            name: `User ${index + 1}`,
-            age: 18,
-            city: null,
-            gender: null,
-            profilePictureUrl: null,
-            aboutMe: null,
-            isComplete: false,
-        })
-    }
-    }
-/>
+                                key={index}
+                                index={index}
+                                imageUrl={null}
+                                name={`User ${index + 1}`}
+                                age={18}
+                                interests={[
+                                    { name: "Music", importance: 3 },
+                                    { name: "Travel", importance: 4 },
+                                ]}
+                                onClick={() => {
+                                    setProfileInterests([
+                                        { name: "Music", importance: 3 },
+                                        { name: "Travel", importance: 4 },
+                                    ]);
+                                    setProfile({
+                                        // setProfile refires previous segment (profile ? createportal...), so no need for another display func :-)
+                                        id: index + 1,
+                                        email: "",
+                                        name: `User ${index + 1}`,
+                                        age: 18,
+                                        city: null,
+                                        gender: null,
+                                        profilePictureUrl: null,
+                                        aboutMe: null,
+                                        isComplete: false,
+                                    });
+                                }}
+                            />
                         ) : null;
                     })}
                 </div>
