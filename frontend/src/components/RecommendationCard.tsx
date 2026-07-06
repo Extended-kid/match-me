@@ -1,47 +1,72 @@
+import { useEffect, useState } from "react";
+import { API_URL } from "../api";
+import type { Profile } from "../types";
+
 type RecommendationCardProps = {
-    index: number;
-    onClick: () => void;
-    imageUrl: string | null;
-    name: string | null;
-    age: number | null;
-    interests: { name: string; importance: number }[];
+    userId: number;
+    onClick: (
+        profile: Profile,
+        interests: { name: string; importance: number }[],
+    ) => void;
 };
 
-function RecommendationCard({
-    index,
-    onClick,
-    imageUrl,
-    name,
-    age,
-    interests,
-}: RecommendationCardProps) {
+function RecommendationCard({ userId, onClick }: RecommendationCardProps) {
+    const [profile, setProfile] = useState<Profile | null>(null);
+    const [interests, setInterests] = useState<
+        { name: string; importance: number }[]
+    >([]);
+
+    useEffect(() => {
+        async function load() {
+            const [profileRes, interestsRes] = await Promise.all([
+                fetch(`${API_URL}/users/${userId}/profile`, {
+                    credentials: "include",
+                }),
+                fetch(`${API_URL}/users/${userId}/interests`, {
+                    credentials: "include",
+                }),
+            ]);
+            if (profileRes.ok) {
+                const data = await profileRes.json();
+                setProfile({
+                    id: data.profile.userId,
+                    email: data.profile.email ?? "",
+                    name: data.profile.displayName,
+                    age: data.profile.age,
+                    city: data.profile.city,
+                    gender: data.profile.gender,
+                    profilePictureUrl: data.profile.profilePictureUrl,
+                    aboutMe: data.profile.aboutMe,
+                    isComplete: data.profile.isComplete,
+                });
+            }
+            if (interestsRes.ok) {
+                const data = await interestsRes.json();
+                setInterests(data.interests);
+            }
+        }
+        load();
+    }, [userId]);
+
+    if (!profile) return <div className="recommendation-card">Loading...</div>;
+
     return (
         <div
             className="recommendation-card"
-            onClick={onClick}
+            onClick={() => onClick(profile, interests)}
             style={{ cursor: "pointer" }}
         >
-            {imageUrl ? (
-                <img
-                    className="rec-card-avatar"
-                    src={imageUrl}
-                    alt={name ?? "User"}
-                />
-            ) : (
-                <div className="rec-card-avatar rec-card-avatar-placeholder">
-                    {name?.charAt(0).toUpperCase() ?? "?"}
-                </div>
-            )}
-
+            <div className="rec-card-avatar rec-card-avatar-placeholder">
+                {profile.name?.charAt(0).toUpperCase() ?? "?"}
+            </div>
             <p className="rec-card-name-age">
-                {name ?? "Unknown"}, {age != null ? age : "?"}
+                {profile.name ?? "Unknown"}, {profile.age ?? "?"}
             </p>
-
             <div className="rec-card-interests">
-                {interests.map((interest) => (
-                    <span key={interest.name} className="rec-card-tag">
-                        {interest.name} {"★".repeat(interest.importance)}
-                        {"☆".repeat(5 - interest.importance)}
+                {interests.map((i) => (
+                    <span key={i.name} className="rec-card-tag">
+                        {i.name} {"★".repeat(i.importance)}
+                        {"☆".repeat(5 - i.importance)}
                     </span>
                 ))}
             </div>

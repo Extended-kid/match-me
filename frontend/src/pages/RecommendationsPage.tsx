@@ -1,5 +1,5 @@
 // RecommendationsPage.tsx placeholder component
-import { SyntheticEvent, useState } from "react";
+import { SyntheticEvent, useEffect, useState } from "react";
 import { API_URL } from "../api";
 import ProfileCard from "../components/ProfileCard";
 import type { Profile } from "../types";
@@ -18,10 +18,27 @@ function RecommendationsPage() {
     const [profileInterests, setProfileInterests] = useState<
         { name: string; importance: number }[]
     >([]);
+    const [recommendedIds, setRecommendedIds] = useState<number[]>([]);
 
-    const TOTAL_RECS = 9; // however many you have
     const CARDS_PER_PAGE = 3;
-    const totalPages = Math.ceil(TOTAL_RECS / CARDS_PER_PAGE);
+    const totalPages = Math.ceil(recommendedIds.length / CARDS_PER_PAGE);
+
+    useEffect(() => {
+        async function loadRecommendations() {
+            try {
+                const response = await fetch(`${API_URL}/recommendations`, {
+                    credentials: "include",
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    setRecommendedIds(data.userIds);
+                }
+            } catch (error) {
+                console.error("Failed to fetch recommendations:", error);
+            }
+        }
+        loadRecommendations();
+    }, []);
 
     async function handleLookup(event: SyntheticEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -139,40 +156,21 @@ function RecommendationsPage() {
                     ‹
                 </button>
                 <div className="rec-cards-container">
-                    {Array.from({ length: CARDS_PER_PAGE }, (_, i) => {
-                        const index = page * CARDS_PER_PAGE + i;
-                        return index < TOTAL_RECS ? (
+                    {recommendedIds
+                        .slice(
+                            page * CARDS_PER_PAGE,
+                            page * CARDS_PER_PAGE + CARDS_PER_PAGE,
+                        )
+                        .map((userId) => (
                             <RecommendationCard
-                                key={index}
-                                index={index}
-                                imageUrl={null}
-                                name={`User ${index + 1}`}
-                                age={18}
-                                interests={[
-                                    { name: "Music", importance: 3 },
-                                    { name: "Travel", importance: 4 },
-                                ]}
-                                onClick={() => {
-                                    setProfileInterests([
-                                        { name: "Music", importance: 3 },
-                                        { name: "Travel", importance: 4 },
-                                    ]);
-                                    setProfile({
-                                        // setProfile refires previous segment (profile ? createportal...), so no need for another display func :-)
-                                        id: index + 1,
-                                        email: "",
-                                        name: `User ${index + 1}`,
-                                        age: 18,
-                                        city: null,
-                                        gender: null,
-                                        profilePictureUrl: null,
-                                        aboutMe: null,
-                                        isComplete: false,
-                                    });
+                                key={userId}
+                                userId={userId}
+                                onClick={(fetchedProfile, fetchedInterests) => {
+                                    setProfile(fetchedProfile);
+                                    setProfileInterests(fetchedInterests);
                                 }}
                             />
-                        ) : null;
-                    })}
+                        ))}
                 </div>
                 <button
                     className="carousel-arrow"
