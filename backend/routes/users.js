@@ -11,9 +11,13 @@ router.get("/:userId", authMiddleware, async (req, res) => {
         const currentUserId = req.user.id;
         const targetUserId = Number(req.params.userId);
 
+        // In development, allow opening any completed profile by id.
+        // This is needed for the temporary profile search before recommendation cards are connected.
+        const isDevelopment = process.env.NODE_ENV === "development";
+
         const canView = await isUserRecommended(currentUserId, targetUserId);
 
-        if (!canView && currentUserId !== targetUserId) {
+        if (!isDevelopment && !canView && currentUserId !== targetUserId) {
             return res.status(404).json({
                 message: "User not found",
             });
@@ -60,9 +64,13 @@ router.get("/:userId/profile", authMiddleware, async (req, res) => {
         const currentUserId = req.user.id;
         const targetUserId = Number(req.params.userId);
 
+        // In development, allow opening any completed profile by id.
+        // This is needed for the temporary profile search before recommendation cards are connected.
+        const isDevelopment = process.env.NODE_ENV === "development";
+
         const canView = await isUserRecommended(currentUserId, targetUserId);
 
-        if (!canView) {
+        if (!isDevelopment && !canView && currentUserId !== targetUserId) {
             return res.status(404).json({
                 message: "User not found",
             });
@@ -98,6 +106,25 @@ router.get("/:userId/profile", authMiddleware, async (req, res) => {
         return res.status(500).json({
             message: "Failed to load user profile",
         });
+    }
+});
+
+// Get user interests by user id
+router.get("/:userId/interests", authMiddleware, async (req, res) => {
+    try {
+        const targetUserId = Number(req.params.userId);
+        const result = await pool.query(
+            `SELECT interests.name, user_interests.importance
+             FROM user_interests
+             JOIN interests ON interests.id = user_interests.interest_id
+             WHERE user_interests.user_id = $1
+               AND user_interests.interest_type = 'own'
+             ORDER BY user_interests.importance DESC`,
+            [targetUserId],
+        );
+        return res.json({ interests: result.rows });
+    } catch (error) {
+        return res.status(500).json({ message: "Failed to load interests" });
     }
 });
 

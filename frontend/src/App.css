@@ -234,6 +234,14 @@ body {
         border-radius 0.5s ease;
 }
 
+.modal .profile-summary {
+    width: 100%;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
 /* =========================
    Not Cringe :)))
    ========================= */
@@ -277,13 +285,13 @@ body {
     margin: 0;
 
     border-radius: 999px;
-    border: 1px solid rgba(42, 123, 155, 0.35);
+    border: 1px solid rgba(37, 99, 235, 0.35);
 
     background: linear-gradient(
         90deg,
-        rgba(42, 123, 155, 1) 0%,
-        rgba(87, 199, 133, 1) 50%,
-        rgba(42, 123, 155, 1) 100%
+        rgba(37, 99, 235, 1) 0%,
+        rgba(99, 102, 241, 1) 50%,
+        rgba(37, 99, 235, 1) 100%
     );
 
     cursor: pointer;
@@ -295,9 +303,9 @@ body {
 
     background: linear-gradient(
         90deg,
-        rgba(87, 199, 133, 1) 0%,
-        rgba(9, 52, 61, 1) 50%,
-        rgba(87, 199, 133, 1) 100%
+        rgba(219, 234, 254, 1) 0%,
+        rgb(155, 155, 155) 50%,
+        rgba(219, 234, 254, 1) 100%
     );
 
     background-size: 200% 100%;
@@ -609,4 +617,172 @@ body {
 
 .chat-message-avatar {
     height: 40px;
+}
+/*
+   Profile Page
+   ========================= */
+
+.profile-summary {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    color: #111827;
+    display: grid;
+    gap: 10px;
+    width: 50%;
+}
+
+.profile-summary button {
+    width: fit-content;
+    margin-top: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-avatar {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #2563eb;
+    justify-self: center;
+    margin-bottom: 6px;
+}
+
+.profile-avatar-placeholder {
+    display: grid;
+    place-items: center;
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* =========================
+   Recommendations Page
+   ========================= */
+
+.recommendations-page {
+    display: grid;
+    gap: 14px;
+}
+
+.lookup-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.lookup-form input {
+    min-width: 220px;
+    padding: 10px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.lookup-form button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lookup-message {
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.recommendation-cards-container {
+    display: flex;
+    gap: 40px;
+    flex: 1;
+}
+
+.recommendation-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    color: #111827;
+    width: 25%;
+    height: 350px;
+}
+
+.recommendation-carousel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 50px;
+}
+
+.carousel-arrow {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.2s;
+}
+
+.carousel-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.recommendation-card-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 12px;
+}
+
+.recommendation-card-avatar-placeholder {
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.recommendation-card-name-age {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.recommendation-card-interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.recommendation-card-tag {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
 }
