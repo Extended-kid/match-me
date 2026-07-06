@@ -4,10 +4,12 @@ function ProfileCard({
     profile,
     setIsEditing,
     display,
+    interests,
 }: {
     profile: Profile;
     setIsEditing?: (isEditing: boolean) => void;
     display: (value: string | number | null | undefined) => string | number;
+    interests?: { name: string; importance: number }[];
 }) {
     return (
         <div className="profile-summary">
@@ -38,7 +40,20 @@ function ProfileCard({
             <p>
                 <strong>About me:</strong> {display(profile.aboutMe)}
             </p>
-
+            {interests && interests.length > 0 && (
+                <div>
+                    <strong>Interests:</strong>
+                    <div className="rec-card-interests">
+                        {interests.map((interest) => (
+                            <span key={interest.name} className="rec-card-tag">
+                                {interest.name}{" "}
+                                {"★".repeat(interest.importance)}
+                                {"☆".repeat(5 - interest.importance)}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            )}
             {setIsEditing && (
                 <button type="button" onClick={() => setIsEditing(true)}>
                     Edit profile
