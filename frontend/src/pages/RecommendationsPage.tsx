@@ -108,27 +108,47 @@ function RecommendationsPage() {
                 : null}
             <div className="rec-carousel">
                 <button
-        className="carousel-arrow"
-        onClick={() => setPage((p) => p - 1)}
-        disabled={page === 0}
-    >
-        ‹
-    </button>
-            <div className="rec-cards-container">
-                {Array.from({ length: CARDS_PER_PAGE }, (_, i) => {
-            const index = page * CARDS_PER_PAGE + i;
-            return index < TOTAL_RECS ? (
-                <RecommendationCard key={index} index={index} />
-            ) : null;
-        })}
-            </div>
-            <button
-        className="carousel-arrow"
-        onClick={() => setPage((p) => p + 1)}
-        disabled={page >= totalPages - 1}
-    >
-        ›
-    </button>
+                    className="carousel-arrow"
+                    onClick={() => setPage((p) => p - 1)}
+                    disabled={page === 0}
+                >
+                    ‹
+                </button>
+                <div className="rec-cards-container">
+                    {Array.from({ length: CARDS_PER_PAGE }, (_, i) => {
+                        const index = page * CARDS_PER_PAGE + i;
+                        return index < TOTAL_RECS ? (
+                            <RecommendationCard
+    key={index}
+    index={index}
+    imageUrl={null}
+    name={`User ${index + 1}`}
+    age={18}
+    interests={["Music", "Travel"]} 
+    onClick={() =>
+        setProfile({ // setProfile refires previous segment (profile ? createportal...), so no need for another display func :)
+            id: index + 1,
+            email: "",
+            name: `User ${index + 1}`,
+            age: null,
+            city: null,
+            gender: null,
+            profilePictureUrl: null,
+            aboutMe: null,
+            isComplete: false,
+        })
+    }
+/>
+                        ) : null;
+                    })}
+                </div>
+                <button
+                    className="carousel-arrow"
+                    onClick={() => setPage((p) => p + 1)}
+                    disabled={page >= totalPages - 1}
+                >
+                    ›
+                </button>
             </div>
         </section>
     );

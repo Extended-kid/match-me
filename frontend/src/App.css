@@ -728,3 +728,46 @@ body {
     opacity: 0.3;
     cursor: not-allowed;
 }
+
+.rec-card-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 12px;
+}
+
+.rec-card-avatar-placeholder {
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rec-card-name-age {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.rec-card-interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.rec-card-tag {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
