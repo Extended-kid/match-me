@@ -4,6 +4,7 @@ import { API_URL } from "../api";
 import ProfileCard from "../components/ProfileCard";
 import type { Profile } from "../types";
 import { createPortal } from "react-dom";
+import RecommendationCard from "../components/RecommendationCard";
 
 function display(value: string | number | null | undefined) {
     return value ?? "Not provided";
@@ -13,6 +14,11 @@ function RecommendationsPage() {
     const [lookupId, setLookupId] = useState("");
     const [profile, setProfile] = useState<Profile | null>(null);
     const [message, setMessage] = useState("");
+    const [page, setPage] = useState(0);
+
+    const TOTAL_RECS = 9; // however many you have
+    const CARDS_PER_PAGE = 3;
+    const totalPages = Math.ceil(TOTAL_RECS / CARDS_PER_PAGE);
 
     async function handleLookup(event: SyntheticEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -41,7 +47,7 @@ function RecommendationsPage() {
             setProfile({
                 id: data.profile.userId,
                 email: data.profile.email ?? "",
-                name: data.profile.displayName, // <-- this is the key fix
+                name: data.profile.displayName,
                 age: data.profile.age,
                 city: data.profile.city,
                 gender: data.profile.gender,
@@ -100,6 +106,30 @@ function RecommendationsPage() {
                       document.body,
                   )
                 : null}
+            <div className="rec-carousel">
+                <button
+        className="carousel-arrow"
+        onClick={() => setPage((p) => p - 1)}
+        disabled={page === 0}
+    >
+        ‹
+    </button>
+            <div className="rec-cards-container">
+                {Array.from({ length: CARDS_PER_PAGE }, (_, i) => {
+            const index = page * CARDS_PER_PAGE + i;
+            return index < TOTAL_RECS ? (
+                <RecommendationCard key={index} index={index} />
+            ) : null;
+        })}
+            </div>
+            <button
+        className="carousel-arrow"
+        onClick={() => setPage((p) => p + 1)}
+        disabled={page >= totalPages - 1}
+    >
+        ›
+    </button>
+            </div>
         </section>
     );
 }
