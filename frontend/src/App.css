@@ -687,7 +687,7 @@ body {
     color: #f8fafc;
 }
 
-.rec-cards-container {
+.recommendation-cards-container {
     display: flex;
     gap: 40px;
     flex: 1;
@@ -703,7 +703,7 @@ body {
     height: 350px;
 }
 
-.rec-carousel {
+.recommendation-carousel {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -729,7 +729,7 @@ body {
     cursor: not-allowed;
 }
 
-.rec-card-avatar {
+.recommendation-card-avatar {
     width: 80px;
     height: 80px;
     border-radius: 50%;
@@ -738,7 +738,7 @@ body {
     margin: 0 auto 12px;
 }
 
-.rec-card-avatar-placeholder {
+.recommendation-card-avatar-placeholder {
     background: #dbeafe;
     color: #1e3a8a;
     font-size: 2rem;
@@ -748,7 +748,7 @@ body {
     justify-content: center;
 }
 
-.rec-card-name-age {
+.recommendation-card-name-age {
     display: flex;
     align-items: baseline;
     gap: 8px;
@@ -757,13 +757,13 @@ body {
     font-size: 1.1rem;
 }
 
-.rec-card-interests {
+.recommendation-card-interests {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
 }
 
-.rec-card-tag {
+.recommendation-card-tag {
     background: #eff6ff;
     color: #1d4ed8;
     padding: 4px 10px;

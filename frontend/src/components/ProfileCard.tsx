@@ -43,9 +43,9 @@ function ProfileCard({
             {interests && interests.length > 0 && (
                 <div>
                     <strong>Interests:</strong>
-                    <div className="rec-card-interests">
+                    <div className="recommendation-card-interests">
                         {interests.map((interest) => (
-                            <span key={interest.name} className="rec-card-tag">
+                            <span key={interest.name} className="recommendation-card-tag">
                                 {interest.name}{" "}
                                 {"★".repeat(interest.importance)}
                                 {"☆".repeat(5 - interest.importance)}

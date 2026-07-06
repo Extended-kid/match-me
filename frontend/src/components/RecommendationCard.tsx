@@ -56,15 +56,15 @@ function RecommendationCard({ userId, onClick }: RecommendationCardProps) {
             onClick={() => onClick(profile, interests)}
             style={{ cursor: "pointer" }}
         >
-            <div className="rec-card-avatar rec-card-avatar-placeholder">
+            <div className="recommendation-card-avatar recommendation-card-avatar-placeholder">
                 {profile.name?.charAt(0).toUpperCase() ?? "?"}
             </div>
-            <p className="rec-card-name-age">
+            <p className="recommendation-card-name-age">
                 {profile.name ?? "Unknown"}, {profile.age ?? "?"}
             </p>
-            <div className="rec-card-interests">
+            <div className="recommendation-card-interests">
                 {interests.map((i) => (
-                    <span key={i.name} className="rec-card-tag">
+                    <span key={i.name} className="recommendation-card-tag">
                         {i.name} {"★".repeat(i.importance)}
                         {"☆".repeat(5 - i.importance)}
                     </span>

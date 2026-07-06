@@ -147,7 +147,7 @@ function RecommendationsPage() {
                       document.body,
                   )
                 : null}
-            <div className="rec-carousel">
+            <div className="recommendation-carousel">
                 <button
                     className="carousel-arrow"
                     onClick={() => setPage((p) => p - 1)}
@@ -155,7 +155,7 @@ function RecommendationsPage() {
                 >
                     ‹
                 </button>
-                <div className="rec-cards-container">
+                <div className="recommendation-cards-container">
                     {recommendedIds
                         .slice(
                             page * CARDS_PER_PAGE,
