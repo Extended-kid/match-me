@@ -17,10 +17,6 @@ const user4: ChatUserData = {
     userPictureUrl: null,
 };
 
-function doNothing(message: Message) {
-    console.log(message);
-}
-
 function ChatsPage() {
     return (
         <section>
