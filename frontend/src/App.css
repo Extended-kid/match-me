@@ -604,6 +604,21 @@ body {
 }
 
 /* =========================
+   Chat Category
+   ========================= */
+.messages-list {
+    height: 70vh;
+}
+
+.messages-list-body {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.chat-message-avatar {
+    height: 40px;
+}
+/*
    Profile Page
    ========================= */
 

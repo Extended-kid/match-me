@@ -14,7 +14,7 @@ export async function getIncomingRequestUserIds(currentUserId) {
 }
 
 // Helper function for checking if users are connected
-async function areUsersConnected(userAId, userBId) {
+export async function areUsersConnected(userAId, userBId) {
     const userOneId = Math.min(userAId, userBId);
     const userTwoId = Math.max(userAId, userBId);
 
