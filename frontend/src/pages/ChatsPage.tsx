@@ -1,9 +1,7 @@
 // ChatsPage.tsx placeholder component
 import ChatsList from "../components/chats-components/ChatsList";
-import MessagesList from "../components/chats-components/MessagesList";
 import { ChatUserData, Message } from "../types";
-import ChatInput from "../components/chats-components/ChatInput";
-import OpenChat from "../components/chats-components/OpenChat";
+import OpenedChat from "../components/chats-components/OpenedChat";
 
 const user5: ChatUserData = {
     userId: 5,
@@ -12,7 +10,7 @@ const user5: ChatUserData = {
 };
 
 const user4: ChatUserData = {
-    userId: 4,
+    userId: 6,
     userName: "Rasmus",
     userPictureUrl: null,
 };
@@ -21,7 +19,7 @@ function ChatsPage() {
     return (
         <section>
             <h2>Chats</h2>
-            <OpenChat chatId={1} currentUser={user5} receiverUser={user4} />
+            <OpenedChat chatId={2} currentUser={user5} receiverUser={user4} />
         </section>
     );
 }

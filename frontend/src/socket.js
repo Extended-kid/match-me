@@ -1,7 +1,7 @@
 import { io } from "socket.io-client";
-import { API_URL } from "./api";
+import { SERVER_URL } from "./api";
 
-export const socket = io(API_URL, {
+export const socket = io(SERVER_URL, {
     withCredentials: true,
     autoConnect: false,
 });

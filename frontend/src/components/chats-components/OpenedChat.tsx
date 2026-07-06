@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../../api";
+import { socket } from "../../socket";
 
 import MessagesList from "./MessagesList";
 import type { MessageData } from "./MessagesList";
@@ -102,15 +103,37 @@ function OpenChat({ chatId, currentUser, receiverUser }: OpenChatProps) {
     function handleNewMessage(message: Message) {
         const newMessageData = convertMessageToMessageData(message);
 
-        setLoadedMessages((prevMessages) =>
-            prepareMessagesForDisplay([...prevMessages, newMessageData]),
-        );
+        setLoadedMessages((prevMessages) => {
+            const alreadyExists = prevMessages.some(
+                (oldMessage) => oldMessage.id === newMessageData.id,
+            );
 
-        setOffsetPosition((prevOffset) => prevOffset + 1);
+            if (alreadyExists) {
+                return prevMessages;
+            }
+
+            return prepareMessagesForDisplay([...prevMessages, newMessageData]);
+        });
+
         setScrollToBottomTrigger((prev) => prev + 1);
     }
+    useEffect(() => {
+        socket.emit("join_chat", chatId);
+
+        function handleSocketMessage(message: Message) {
+            handleNewMessage(message);
+        }
+
+        socket.on("new_message", handleSocketMessage);
+
+        return () => {
+            socket.emit("leave_chat", chatId);
+            socket.off("new_message", handleSocketMessage);
+        };
+    }, [chatId]);
 
     useEffect(() => {
+        socket.emit("join_chat", chatId);
         setLoadedMessages([]);
         setOffsetPosition(0);
         setHasMore(true);
