@@ -300,26 +300,12 @@ body {
 .interest-button > span {
     font-size: 16px;
     font-weight: 700;
-
-    background: linear-gradient(
-        90deg,
-        rgba(219, 234, 254, 1) 0%,
-        rgb(155, 155, 155) 50%,
-        rgba(219, 234, 254, 1) 100%
-    );
-
-    background-size: 200% 100%;
-    background-position: 0% 50%;
-
-    background-clip: text;
-    -webkit-background-clip: text;
-
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    color: white;
+    transition: filter 0.2s ease;
 }
 
-.interest-button:hover > span {
-    animation: textGradientMove 1.8s linear infinite;
+.interest-button:hover {
+    filter: brightness(0.8);
 }
 
 @keyframes textGradientMove {
