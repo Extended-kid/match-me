@@ -601,8 +601,49 @@ body {
     overflow-y: auto;
 }
 
-.chat-message-avatar {
+.chat-message {
+    margin-bottom: 12px;
+}
+
+.chat-message-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.chat-message-content .chat-message-avatar {
+    width: 40px;
     height: 40px;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.chat-message-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.chat-message-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.chat-message-name {
+    font-size: 0.9rem;
+}
+
+.chat-message-time {
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+.chat-message-text {
+    margin: 0;
+    font-size: 0.95rem;
+    word-break: break-word;
 }
 /*
    Profile Page
