@@ -15,6 +15,17 @@ export type Profile = {
     isComplete: boolean | null;
 };
 
+export type ProfileResponse = {
+    userId: number;
+    displayName: string;
+    age: number | null;
+    city: string | null;
+    gender: string | null;
+    profilePictureUrl: string | null;
+    aboutMe: string | null;
+    isComplete: boolean;
+};
+
 export type Interest = {
     id: number;
     name: string;

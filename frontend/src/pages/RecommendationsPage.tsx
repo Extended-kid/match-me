@@ -29,8 +29,12 @@ function RecommendationsPage() {
                 const response = await fetch(`${API_URL}/recommendations`, {
                     credentials: "include",
                 });
+
+                const data = await response.json();
+
+                console.log("recommendations response:", data);
+
                 if (response.ok) {
-                    const data = await response.json();
                     setRecommendedIds(data.userIds);
                 }
             } catch (error) {

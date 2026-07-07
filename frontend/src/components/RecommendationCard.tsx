@@ -1,49 +1,57 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../api";
-import type { Profile } from "../types";
+import type { Profile, UserInterest } from "../types";
+import { mapProfileResponseToProfile } from "../utils/mappers";
 
 type RecommendationCardProps = {
     userId: number;
-    onClick: (
-        profile: Profile,
-        interests: { name: string; importance: number }[],
-    ) => void;
+    onClick: (profile: Profile, interests: UserInterest[]) => void;
 };
 
 function RecommendationCard({ userId, onClick }: RecommendationCardProps) {
     const [profile, setProfile] = useState<Profile | null>(null);
-    const [interests, setInterests] = useState<
-        { name: string; importance: number }[]
-    >([]);
+    const [interests, setInterests] = useState<UserInterest[]>([]);
 
     useEffect(() => {
         async function load() {
-            const [profileRes, interestsRes] = await Promise.all([
-                fetch(`${API_URL}/users/${userId}/profile`, {
-                    credentials: "include",
-                }),
-                fetch(`${API_URL}/users/${userId}/interests`, {
-                    credentials: "include",
-                }),
-            ]);
-            if (profileRes.ok) {
-                const data = await profileRes.json();
-                setProfile({
-                    id: data.profile.userId,
-                    email: data.profile.email ?? "",
-                    name: data.profile.displayName,
-                    age: data.profile.age,
-                    city: data.profile.city,
-                    gender: data.profile.gender,
-                    profilePictureUrl: data.profile.profilePictureUrl,
-                    aboutMe: data.profile.aboutMe,
-                    isComplete: data.profile.isComplete,
-                });
-            }
-            if (interestsRes.ok) {
-                const data = await interestsRes.json();
+            try {
+                const response = await fetch(
+                    `${API_URL}/recommendations/${userId}/card`,
+                    {
+                        credentials: "include",
+                    },
+                );
+
+                const data = await response.json();
+
+                console.log("card data:", data);
+
+                if (!response.ok) {
+                    return;
+                }
+
+                setProfile(mapProfileResponseToProfile(data.profile));
                 setInterests(data.interests);
+            } catch (error) {
+                console.error("Failed to load recommendation card:", error);
             }
+            const response = await fetch(
+                `${API_URL}/recommendations/${userId}/card`,
+                {
+                    credentials: "include",
+                },
+            );
+
+            const data = await response.json();
+
+            console.log("card data:", data);
+
+            if (!response.ok) {
+                return;
+            }
+
+            setProfile(mapProfileResponseToProfile(data.profile));
+            setInterests(data.interests);
         }
         load();
     }, [userId]);
@@ -63,10 +71,13 @@ function RecommendationCard({ userId, onClick }: RecommendationCardProps) {
                 {profile.name ?? "Unknown"}, {profile.age ?? "?"}
             </p>
             <div className="recommendation-card-interests">
-                {interests.map((i) => (
-                    <span key={i.name} className="recommendation-card-tag">
-                        {i.name} {"★".repeat(i.importance)}
-                        {"☆".repeat(5 - i.importance)}
+                {interests.map((interest) => (
+                    <span
+                        key={interest.name}
+                        className="recommendation-card-tag"
+                    >
+                        {interest.name} {"★".repeat(interest.importance)}
+                        {"☆".repeat(5 - interest.importance)}
                     </span>
                 ))}
             </div>
