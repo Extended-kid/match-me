@@ -2,7 +2,7 @@ import express from "express";
 import pool from "../config/db.js";
 import { authMiddleware } from "../middleware/auth.js";
 import { isUserRecommended } from "../utils/recommendations.js";
-
+import { getUserInterestsById, getUserProfileById } from "../utils/user.js";
 const router = express.Router();
 
 // Get public user info by id
@@ -76,21 +76,7 @@ router.get("/:userId/profile", authMiddleware, async (req, res) => {
             });
         }
 
-        const result = await pool.query(
-            `SELECT
-                user_id AS "userId",
-                display_name AS "displayName",
-                age,
-                city,
-                gender,
-                profile_picture_url AS "profilePictureUrl",
-                about_me AS "aboutMe",
-                is_complete AS "isComplete"
-            FROM profiles
-            WHERE user_id = $1
-              AND is_complete = true`,
-            [targetUserId],
-        );
+        const result = await getUserProfileById(targetUserId);
 
         if (result.rows.length === 0) {
             return res.status(404).json({
@@ -112,16 +98,17 @@ router.get("/:userId/profile", authMiddleware, async (req, res) => {
 // Get user interests by user id
 router.get("/:userId/interests", authMiddleware, async (req, res) => {
     try {
+        const currentUserId = req.user.id;
         const targetUserId = Number(req.params.userId);
-        const result = await pool.query(
-            `SELECT interests.name, user_interests.importance
-             FROM user_interests
-             JOIN interests ON interests.id = user_interests.interest_id
-             WHERE user_interests.user_id = $1
-               AND user_interests.interest_type = 'own'
-             ORDER BY user_interests.importance DESC`,
-            [targetUserId],
-        );
+
+        const canView = await isUserRecommended(currentUserId, targetUserId);
+
+        if (!canView && currentUserId !== targetUserId) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+        const result = await getUserInterestsById(targetUserId);
         return res.json({ interests: result.rows });
     } catch (error) {
         return res.status(500).json({ message: "Failed to load interests" });
