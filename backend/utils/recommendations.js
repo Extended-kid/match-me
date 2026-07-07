@@ -31,8 +31,6 @@ export async function getRecommendedUserIds(currentUserId) {
     return result.rows.map((row) => row.user_id);
 }
 
-
-
 // Helper function to check if a user can view another user's profile
 export async function isUserRecommended(currentUserId, targetUserId) {
     // For now: user can view profile only if target user is recommended.

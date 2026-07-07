@@ -15,14 +15,14 @@ export async function getUserProfileById(userId) {
             FROM profiles
             WHERE user_id = $1
               AND is_complete = true`,
-            [userId],
-        );
+        [userId],
+    );
 }
 
 // Helper function to get user interests by ID
 export async function getUserInterestsById(userId) {
     return pool.query(
-            `SELECT 
+        `SELECT 
                 interests.name, 
                 user_interests.importance
             FROM user_interests
@@ -31,6 +31,6 @@ export async function getUserInterestsById(userId) {
             WHERE user_interests.user_id = $1
                AND user_interests.interest_type = 'own'
             ORDER BY user_interests.importance DESC`,
-            [userId],
-        );
+        [userId],
+    );
 }
