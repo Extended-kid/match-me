@@ -2,9 +2,17 @@
 import { SyntheticEvent, useEffect, useState } from "react";
 import { API_URL } from "../api";
 import RecommendationCard from "../components/RecommendationCard";
+import { useModal } from "../context/ModalProvider";
 import UserProfileModal from "../components/UserProfileModal";
 
+function display(value: string | number | null | undefined) {
+    return value ?? "Not provided";
+}
+
 function RecommendationsPage() {
+    // Temperary
+    const { openProfileModal } = useModal();
+
     const [lookupId, setLookupId] = useState("");
     const [message, setMessage] = useState("");
     const [page, setPage] = useState(0);
@@ -50,6 +58,9 @@ function RecommendationsPage() {
 
     return (
         <section className="recommendations-page">
+            <button type="button" onClick={() => openProfileModal(5)}>
+                Open profile
+            </button>
             <h2>Recommendations</h2>
 
             <form className="lookup-form" onSubmit={handleLookup}>
@@ -96,7 +107,7 @@ function RecommendationsPage() {
                 </button>
             </div>
 
-            {selectedUserId !== null && (
+            {selectedUserId !== null && (  
                 <UserProfileModal
                     userId={selectedUserId}
                     onClose={() => setSelectedUserId(null)}
