@@ -1,24 +1,15 @@
 // RecommendationsPage.tsx placeholder component
 import { SyntheticEvent, useEffect, useState } from "react";
 import { API_URL } from "../api";
-import ProfileCard from "../components/ProfileCard";
-import type { Profile } from "../types";
-import { createPortal } from "react-dom";
 import RecommendationCard from "../components/RecommendationCard";
-
-function display(value: string | number | null | undefined) {
-    return value ?? "Not provided";
-}
+import UserProfileModal from "../components/UserProfileModal";
 
 function RecommendationsPage() {
     const [lookupId, setLookupId] = useState("");
-    const [profile, setProfile] = useState<Profile | null>(null);
     const [message, setMessage] = useState("");
     const [page, setPage] = useState(0);
-    const [profileInterests, setProfileInterests] = useState<
-        { name: string; importance: number }[]
-    >([]);
     const [recommendedIds, setRecommendedIds] = useState<number[]>([]);
+    const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
 
     const CARDS_PER_PAGE = 3;
     const totalPages = Math.ceil(recommendedIds.length / CARDS_PER_PAGE);
@@ -47,8 +38,6 @@ function RecommendationsPage() {
     async function handleLookup(event: SyntheticEvent<HTMLFormElement>) {
         event.preventDefault();
         setMessage("");
-        setProfile(null);
-        setProfileInterests([]);
 
         const parsedId = Number(lookupId);
         if (!Number.isInteger(parsedId) || parsedId <= 0) {
@@ -56,53 +45,7 @@ function RecommendationsPage() {
             return;
         }
 
-        try {
-            const response = await fetch(
-                `${API_URL}/users/${parsedId}/profile`,
-                { credentials: "include" },
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                setMessage(data.message || "Profile not found");
-                return;
-            }
-
-            setProfile({
-                id: data.profile.userId,
-                email: data.profile.email ?? "",
-                name: data.profile.displayName,
-                age: data.profile.age,
-                city: data.profile.city,
-                gender: data.profile.gender,
-                profilePictureUrl: data.profile.profilePictureUrl,
-                aboutMe: data.profile.aboutMe,
-                isComplete: data.profile.isComplete,
-            });
-
-            const interestsResponse = await fetch(
-                `${API_URL}/me/interests?type=own`,
-                { credentials: "include" },
-            );
-            const interestsData = await interestsResponse.json();
-            setProfileInterests(
-                interestsResponse.ok
-                    ? interestsData.interests
-                          .filter(
-                              (i: { interest_type: string }) =>
-                                  i.interest_type === "own",
-                          )
-                          .map((i: { name: string; importance: number }) => ({
-                              name: i.name,
-                              importance: i.importance,
-                          }))
-                    : [],
-            );
-        } catch (error) {
-            console.error("Failed to fetch profile:", error);
-            setMessage("Request failed. Check console.");
-        }
+        setSelectedUserId(parsedId);
     }
 
     return (
@@ -122,35 +65,6 @@ function RecommendationsPage() {
 
             {message ? <p className="lookup-message">{message}</p> : null}
 
-            {profile
-                ? createPortal(
-                      <div
-                          className="modal-backdrop"
-                          onClick={() => setProfile(null)}
-                      >
-                          <div
-                              className="modal"
-                              onClick={(e) => e.stopPropagation()}
-                          >
-                              <header className="modal-header">
-                                  <h3>Profile</h3>
-                                  <button
-                                      className="modal-close"
-                                      onClick={() => setProfile(null)}
-                                  >
-                                      ✕
-                                  </button>
-                              </header>
-                              <ProfileCard
-                                  profile={profile}
-                                  display={display}
-                                  interests={profileInterests}
-                              />
-                          </div>
-                      </div>,
-                      document.body,
-                  )
-                : null}
             <div className="recommendation-carousel">
                 <button
                     className="carousel-arrow"
@@ -169,10 +83,7 @@ function RecommendationsPage() {
                             <RecommendationCard
                                 key={userId}
                                 userId={userId}
-                                onClick={(fetchedProfile, fetchedInterests) => {
-                                    setProfile(fetchedProfile);
-                                    setProfileInterests(fetchedInterests);
-                                }}
+                                onClick={() => setSelectedUserId(userId)}
                             />
                         ))}
                 </div>
@@ -184,6 +95,13 @@ function RecommendationsPage() {
                     ›
                 </button>
             </div>
+
+            {selectedUserId !== null && (
+                <UserProfileModal
+                    userId={selectedUserId}
+                    onClose={() => setSelectedUserId(null)}
+                />
+            )}
         </section>
     );
 }

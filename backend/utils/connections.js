@@ -13,6 +13,19 @@ export async function getIncomingRequestUserIds(currentUserId) {
     return requests.rows.map((row) => row.sender_id);
 }
 
+// Helper function for getting outgoing request receiver IDs
+export async function getOutgoingRequestUserIds(currentUserId) {
+    const requests = await pool.query(
+        `SELECT receiver_id
+         FROM connection_requests
+         WHERE sender_id = $1
+         AND declined = false`,
+        [currentUserId],
+    );
+
+    return requests.rows.map((row) => row.receiver_id);
+}
+
 // Helper function for checking if users are connected
 export async function areUsersConnected(userAId, userBId) {
     const userOneId = Math.min(userAId, userBId);
