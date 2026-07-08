@@ -5,12 +5,16 @@ import ProfileCard from "../components/ProfileCard";
 import type { Profile } from "../types";
 import { createPortal } from "react-dom";
 import RecommendationCard from "../components/RecommendationCard";
+import { useModal } from "../context/ModalProvider";
 
 function display(value: string | number | null | undefined) {
     return value ?? "Not provided";
 }
 
 function RecommendationsPage() {
+    // Temperary
+    const { openProfileModal } = useModal();
+
     const [lookupId, setLookupId] = useState("");
     const [profile, setProfile] = useState<Profile | null>(null);
     const [message, setMessage] = useState("");
@@ -107,6 +111,9 @@ function RecommendationsPage() {
 
     return (
         <section className="recommendations-page">
+            <button type="button" onClick={() => openProfileModal(5)}>
+                Open profile
+            </button>
             <h2>Recommendations</h2>
 
             <form className="lookup-form" onSubmit={handleLookup}>
