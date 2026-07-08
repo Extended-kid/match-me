@@ -9,7 +9,7 @@ function ConnectionList({connectedUserIds}: ConnectionListProps) {
     return (
         <div className="connection-list">
             {connectedUserIds.map((userId) => (
-                <ConnectedUserPreview />
+                <ConnectedUserPreview userId={userId} />
             ))}
         </div>
     )
