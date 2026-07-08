@@ -4,6 +4,8 @@ import { API_URL } from "../api";
 function ConnectionPage() {
     const [connectedUserIds, setConnectedUserIds] = useState<number[]>([]);
 
+    const className = "connection-page"
+
     async function loadConnectedUserIds() {
         try {
             const response = await fetch(`${API_URL}/connections`, {
@@ -41,4 +43,10 @@ function ConnectionPage() {
             }
         }
     },[]);
+
+    return (
+        <section className={`${className}`}>
+            
+        </section>
+    )
 }
