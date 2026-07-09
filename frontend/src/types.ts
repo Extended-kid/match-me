@@ -70,4 +70,5 @@ export type Page =
     | "chats"
     | "interests"
     | "preferences"
-    | "profile";
+    | "profile"
+    | "test";
