@@ -1,4 +1,9 @@
 import pool from "../config/db.js";
+import {
+    areUsersConnected,
+    getIncomingRequestUserIds,
+    getOutgoingRequestUserIds,
+} from "./connections.js";
 
 // Helper function for getting recommended user IDs
 export async function getRecommendedUserIds(currentUserId) {
@@ -31,9 +36,7 @@ export async function getRecommendedUserIds(currentUserId) {
     return result.rows.map((row) => row.user_id);
 }
 
-
-
-// Helper function to check if a user can view another user's profile
+// Helper function to check if a user can view another user's profile (kind of deprecated)
 export async function isUserRecommended(currentUserId, targetUserId) {
     // For now: user can view profile only if target user is recommended.
     // Later: recommended OR requested OR connected.
@@ -45,4 +48,26 @@ export async function isUserRecommended(currentUserId, targetUserId) {
     const recommendedUserIds = await getRecommendedUserIds(currentUserId);
 
     return recommendedUserIds.includes(targetUserId);
+}
+
+// Helper function to check if a user can view another user's profile
+export async function canViewProfile(currentUserId, targetUserId) {
+    if (currentUserId === targetUserId) {
+        return true;
+    }
+
+    const [recommendedIds, connected, incomingIds, outgoingIds] =
+        await Promise.all([
+            getRecommendedUserIds(currentUserId),
+            areUsersConnected(currentUserId, targetUserId),
+            getIncomingRequestUserIds(currentUserId),
+            getOutgoingRequestUserIds(currentUserId),
+        ]);
+
+    return (
+        recommendedIds.includes(targetUserId) ||
+        connected ||
+        incomingIds.includes(targetUserId) ||
+        outgoingIds.includes(targetUserId)
+    );
 }
