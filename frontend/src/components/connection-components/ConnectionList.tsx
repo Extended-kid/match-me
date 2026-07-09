@@ -1,16 +1,17 @@
-import ConnectedUserPreview from "./ConnectedUserPreview"
+import ConnectedUserPreview from "./ConnectedUserPreview";
 
 type ConnectionListProps = {
-    connectedUserIds: number[]
-}
+    connectedUserIds: number[];
+};
 
-
-function ConnectionList({connectedUserIds}: ConnectionListProps) {
+function ConnectionList({ connectedUserIds }: ConnectionListProps) {
     return (
         <div className="connection-list">
             {connectedUserIds.map((userId) => (
-                <ConnectedUserPreview userId={userId} />
+                <ConnectedUserPreview key={userId} userId={userId} />
             ))}
         </div>
-    )
+    );
 }
+
+export default ConnectionList;

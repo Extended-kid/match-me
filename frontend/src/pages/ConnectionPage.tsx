@@ -1,28 +1,11 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../api";
+import ConnectionList from "../components/connection-components/ConnectionList";
 
 function ConnectionPage() {
     const [connectedUserIds, setConnectedUserIds] = useState<number[]>([]);
 
-    const className = "connection-page"
-
-    async function loadConnectedUserIds() {
-        try {
-            const response = await fetch(`${API_URL}/connections`, {
-                credentials: "include",
-            });
-
-            if (!response.ok) {
-                return;
-            }
-
-            const data = await response.json();
-
-            setConnectedUserIds(data.connectedUsers);
-        } catch (error) {
-            console.error("Failed to get connection:", error);
-        }
-    }
+    const className = "connection-page";
 
     useEffect(() => {
         async function loadConnectedUserIds() {
@@ -42,11 +25,16 @@ function ConnectionPage() {
                 console.error("Failed to get connection:", error);
             }
         }
-    },[]);
+
+        loadConnectedUserIds();
+    }, []);
 
     return (
-        <section className={`${className}`}>
-            
+        <section className={className}>
+            <p>Connected ids: {connectedUserIds.join(", ") || "none"}</p>
+            <ConnectionList connectedUserIds={connectedUserIds} />
         </section>
-    )
+    );
 }
+
+export default ConnectionPage;

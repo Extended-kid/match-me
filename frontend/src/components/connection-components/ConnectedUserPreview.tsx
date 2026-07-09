@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../../api";
-import { Profile } from "../../types";
+import type { Profile } from "../../types";
+import { mapProfileResponseToProfile } from "../../utils/mappers";
 import ProfileAvatar from "../ProfileAvatar";
 
 type ConnectedUserPreviewProps = {
@@ -21,15 +22,19 @@ function ConnectedUserPreview({ userId }: ConnectedUserPreviewProps) {
                     },
                 );
 
+                const data = await response.json();
+
+                console.log("connected user profile data:", data);
+
                 if (!response.ok) {
                     console.error(
                         `Failed to fetch profile for user ID ${userId}`,
+                        data,
                     );
                     return;
                 }
 
-                const profile: Profile = await response.json();
-                setProfile(profile);
+                setProfile(mapProfileResponseToProfile(data.profile));
             } catch (error) {
                 console.error(
                     `Error fetching profile for user ID ${userId}:`,
@@ -54,7 +59,6 @@ function ConnectedUserPreview({ userId }: ConnectedUserPreviewProps) {
                     {profile?.name ?? "Loading..."}
                 </span>
 
-                {/* In future add state isOnline and className depending on this state */}
                 <div className={`${className}-status`}></div>
             </div>
         </div>
