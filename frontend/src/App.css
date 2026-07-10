@@ -735,16 +735,6 @@ body {
     flex: 1;
 }
 
-.recommendation-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    color: #111827;
-    width: 25%;
-    height: 350px;
-}
-
 .recommendation-carousel {
     display: flex;
     align-items: center;
@@ -771,17 +761,47 @@ body {
     cursor: not-allowed;
 }
 
+.recommendation-card {
+    background: linear-gradient(160deg, #ffffff 0%, #f0f6ff 100%);
+    padding: 24px 20px;
+    border-radius: 18px;
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.04),
+        0 12px 28px rgba(37, 99, 235, 0.12);
+    color: #111827;
+    width: 25%;
+    height: 350px;
+    border: 1px solid rgba(37, 99, 235, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 8px 12px rgba(0, 0, 0, 0.06),
+        0 20px 40px rgba(37, 99, 235, 0.2);
+}
+
 .recommendation-card-avatar {
     width: 80px;
     height: 80px;
     border-radius: 50%;
     object-fit: cover;
     display: block;
-    margin: 0 auto 12px;
+    margin: 0 auto 14px;
+    border: 3px solid #2563eb;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
 }
 
 .recommendation-card-avatar-placeholder {
-    background: #dbeafe;
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
     color: #1e3a8a;
     font-size: 2rem;
     font-weight: 700;
@@ -793,23 +813,39 @@ body {
 .recommendation-card-name-age {
     display: flex;
     align-items: baseline;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 6px;
+    margin-bottom: 14px;
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
+    color: #1e3a8a;
 }
 
 .recommendation-card-interests {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    justify-content: center;
 }
 
 .recommendation-card-tag {
-    background: #eff6ff;
+    background: linear-gradient(
+        135deg,
+        rgba(37, 99, 235, 0.1),
+        rgba(99, 102, 241, 0.1)
+    );
     color: #1d4ed8;
-    padding: 4px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
     font-size: 0.78rem;
-    font-weight: 500;
+    font-weight: 600;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    transition: background 0.2s ease;
+}
+
+.recommendation-card:hover .recommendation-card-tag {
+    background: linear-gradient(
+        135deg,
+        rgba(37, 99, 235, 0.18),
+        rgba(99, 102, 241, 0.18)
+    );
 }
