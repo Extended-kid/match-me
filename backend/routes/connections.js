@@ -117,7 +117,7 @@ router.delete("/request/:requestId", authMiddleware, async (req, res) => {
 });
 
 // Decline request
-router.patch("/:requestId", authMiddleware, async (req, res) => {
+router.patch("/request/:requestId", authMiddleware, async (req, res) => {
     try {
         const currentUserId = req.user.id;
         const targetRequestId = Number(req.params.requestId);

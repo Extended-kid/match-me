@@ -17,7 +17,7 @@ function SentRequestsList() {
                     return;
                 }
 
-                const data = await response.json();     
+                const data = await response.json();
 
                 setRequests(data.requests ?? []);
             } catch (error) {
@@ -28,6 +28,12 @@ function SentRequestsList() {
         loadRequests();
     }, []);
 
+    function handleRequestDeleted(requestId: number) {
+        setRequests((prevRequests) =>
+            prevRequests.filter((request) => request.id !== requestId),
+        );
+    }
+
     return (
         <section className="sent-requests-list">
             <h3>Sent requests</h3>
@@ -36,7 +42,11 @@ function SentRequestsList() {
                 <p>No sent requests</p>
             ) : (
                 requests.map((request) => (
-                    <SentRequestPreview key={request.id} request={request} />
+                    <SentRequestPreview
+                        key={request.id}
+                        request={request}
+                        onRequestDeleted={handleRequestDeleted}
+                    />
                 ))
             )}
         </section>

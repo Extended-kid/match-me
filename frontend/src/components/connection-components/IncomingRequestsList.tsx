@@ -3,7 +3,7 @@ import { API_URL } from "../../api";
 import { ConnectionRequest } from "../../types";
 import IncomingRequestPreview from "./IncomingRequestPreview";
 
-function IncomingRequstsList() {
+function IncomingRequestsList() {
     const [requests, setRequests] = useState<ConnectionRequest[]>([]);
 
     useEffect(() => {
@@ -29,6 +29,13 @@ function IncomingRequstsList() {
         }
         loadRequestIds();
     }, []);
+
+    function handleRequestHandled(requestId: number) {
+        setRequests((prevRequests) =>
+            prevRequests.filter((request) => request.id !== requestId),
+        );
+    }
+
     return (
         <section className="incoming-requests-list">
             <h3>Incoming requests</h3>
@@ -40,6 +47,7 @@ function IncomingRequstsList() {
                     <IncomingRequestPreview
                         key={request.id}
                         request={request}
+                        onRequestHandled={handleRequestHandled}
                     />
                 ))
             )}
@@ -47,4 +55,4 @@ function IncomingRequstsList() {
     );
 }
 
-export default IncomingRequstsList;
+export default IncomingRequestsList;
