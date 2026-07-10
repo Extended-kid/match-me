@@ -1,7 +1,11 @@
 import express from "express";
 import pool from "../config/db.js";
 import { authMiddleware } from "../middleware/auth.js";
-import { getIncomingRequestUserIds } from "../utils/connections.js";
+import {
+    getIncomingRequestUserIds,
+    getIncomingRequests,
+    getOutgoingRequests,
+} from "../utils/connections.js";
 
 const router = express.Router();
 
@@ -10,14 +14,9 @@ router.get("/sent", authMiddleware, async (req, res) => {
     try {
         const userId = req.user.id;
 
-        const requests = await pool.query(
-            `SELECT *
-            FROM connection_requests
-            WHERE sender_id = $1`,
-            [userId],
-        );
+        const requests = await getOutgoingRequests(userId);
 
-        return res.json(requests.rows);
+        return res.json({ requests });
     } catch (error) {
         console.error("GET SENT CONNECTION REQUESTS ERROR:", error);
         return res.status(500).json({ message: "Server error" });
@@ -29,9 +28,9 @@ router.get("/incoming", authMiddleware, async (req, res) => {
     try {
         const userId = req.user.id;
 
-        const userIds = await getIncomingRequestUserIds(userId);
+        const requests = await getIncomingRequests(userId);
 
-        return res.json({ userIds });
+        return res.json({ requests });
     } catch (error) {
         console.error("GET INCOMING CONNECTION REQUESTS ERROR:", error);
         return res.status(500).json({ message: "Server error" });
@@ -80,7 +79,7 @@ router.post("/request/:targetId", authMiddleware, async (req, res) => {
 });
 
 // Delete request by id
-router.delete("/:requestId", authMiddleware, async (req, res) => {
+router.delete("/request/:requestId", authMiddleware, async (req, res) => {
     try {
         const currentUserId = req.user.id;
         const targetRequestId = Number(req.params.requestId);

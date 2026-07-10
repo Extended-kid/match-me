@@ -41,3 +41,34 @@ export async function areUsersConnected(userAId, userBId) {
 
     return result.rows.length > 0;
 }
+
+// Helper function for getting incoming requests for UI
+export async function getIncomingRequests(currentUserId) {
+    const requests = await pool.query(
+        `SELECT
+            id,
+            sender_id AS "userId",
+            declined
+         FROM connection_requests
+         WHERE receiver_id = $1
+           AND declined = false`,
+        [currentUserId],
+    );
+
+    return requests.rows;
+}
+
+// Helper function for getting outgoing requests for UI
+export async function getOutgoingRequests(currentUserId) {
+    const requests = await pool.query(
+        `SELECT
+            id,
+            receiver_id AS "userId",
+            declined
+         FROM connection_requests
+         WHERE sender_id = $1`,
+        [currentUserId],
+    );
+
+    return requests.rows;
+}

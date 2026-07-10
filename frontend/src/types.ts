@@ -63,6 +63,12 @@ export type Message = {
 };
 export type InterestType = "own" | "wanted";
 
+export type ConnectionRequest = {
+    id: number;
+    userId: number;
+    declined: boolean;
+};
+
 //Todo [KAN-4]: Add more types as needed for the application, such as for messages, matches, etc.
 export type Page =
     | "dashboard"
