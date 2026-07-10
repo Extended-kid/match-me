@@ -1,40 +1,60 @@
-import { useEffect, useState } from "react";
-import { API_URL } from "../api";
+import { useState } from "react";
 import ConnectionList from "../components/connection-components/ConnectionList";
+import IncomingRequestsList from "../components/connection-components/IncomingRequestsList";
+import SentRequestsList from "../components/connection-components/SentRequestsList";
 
-function ConnectionPage() {
-    const [connectedUserIds, setConnectedUserIds] = useState<number[]>([]);
+type ConnectionsTab = "friends" | "incoming" | "sent";
 
-    const className = "connection-page";
-
-    useEffect(() => {
-        async function loadConnectedUserIds() {
-            try {
-                const response = await fetch(`${API_URL}/connections`, {
-                    credentials: "include",
-                });
-
-                if (!response.ok) {
-                    return;
-                }
-
-                const data = await response.json();
-
-                setConnectedUserIds(data.connectedUsers);
-            } catch (error) {
-                console.error("Failed to get connection:", error);
-            }
-        }
-
-        loadConnectedUserIds();
-    }, []);
+function ConnectionsPage() {
+    const [activeTab, setActiveTab] = useState<ConnectionsTab>("friends");
 
     return (
-        <section className={className}>
-            <p>Connected ids: {connectedUserIds.join(", ") || "none"}</p>
-            <ConnectionList connectedUserIds={connectedUserIds} />
+        <section className="connections-page">
+            <h2>Friends</h2>
+
+            <nav className="connections-tabs">
+                <button
+                    type="button"
+                    className={
+                        activeTab === "friends"
+                            ? "connections-tab connections-tab-active"
+                            : "connections-tab"
+                    }
+                    onClick={() => setActiveTab("friends")}
+                >
+                    Friends
+                </button>
+
+                <button
+                    type="button"
+                    className={
+                        activeTab === "incoming"
+                            ? "connections-tab connections-tab-active"
+                            : "connections-tab"
+                    }
+                    onClick={() => setActiveTab("incoming")}
+                >
+                    Incoming requests
+                </button>
+
+                <button
+                    type="button"
+                    className={
+                        activeTab === "sent"
+                            ? "connections-tab connections-tab-active"
+                            : "connections-tab"
+                    }
+                    onClick={() => setActiveTab("sent")}
+                >
+                    Sent requests
+                </button>
+            </nav>
+
+            {activeTab === "friends" && <ConnectionList />}
+            {activeTab === "incoming" && <IncomingRequestsList />}
+            {activeTab === "sent" && <SentRequestsList />}
         </section>
     );
 }
 
-export default ConnectionPage;
+export default ConnectionsPage;

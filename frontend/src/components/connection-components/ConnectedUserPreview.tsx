@@ -3,6 +3,7 @@ import { API_URL } from "../../api";
 import type { Profile } from "../../types";
 import { mapProfileResponseToProfile } from "../../utils/mappers";
 import ProfileAvatar from "../ProfileAvatar";
+import { useModal } from "../../context/ModalProvider";
 
 type ConnectedUserPreviewProps = {
     userId: number;
@@ -11,6 +12,7 @@ type ConnectedUserPreviewProps = {
 function ConnectedUserPreview({ userId }: ConnectedUserPreviewProps) {
     const className = "connected-user-preview";
     const [profile, setProfile] = useState<Profile | null>(null);
+    const { openProfileModal } = useModal();
 
     useEffect(() => {
         async function loadUserProfile() {
@@ -24,13 +26,7 @@ function ConnectedUserPreview({ userId }: ConnectedUserPreviewProps) {
 
                 const data = await response.json();
 
-                console.log("connected user profile data:", data);
-
                 if (!response.ok) {
-                    console.error(
-                        `Failed to fetch profile for user ID ${userId}`,
-                        data,
-                    );
                     return;
                 }
 
@@ -47,7 +43,11 @@ function ConnectedUserPreview({ userId }: ConnectedUserPreviewProps) {
     }, [userId]);
 
     return (
-        <div className={className}>
+        <button
+            className={className}
+            type="button"
+            onClick={() => openProfileModal(userId)}
+        >
             <div className={`${className}-content`}>
                 <ProfileAvatar
                     userName={profile?.name ?? "?"}
@@ -61,7 +61,7 @@ function ConnectedUserPreview({ userId }: ConnectedUserPreviewProps) {
 
                 <div className={`${className}-status`}></div>
             </div>
-        </div>
+        </button>
     );
 }
 

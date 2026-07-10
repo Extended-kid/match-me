@@ -44,8 +44,10 @@ function ModalProvider({ children }: ModalProviderProps) {
             {children}
 
             {activeModal.type === "profile" && (
-                <UserProfileModal userId={activeModal.userId}
-                onClose={closeModal}/>
+                <UserProfileModal
+                    userId={activeModal.userId}
+                    onClose={closeModal}
+                />
             )}
         </ModalContext.Provider>
     );
