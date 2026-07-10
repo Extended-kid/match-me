@@ -3,6 +3,7 @@ import { API_URL } from "../api";
 import type { Profile, UserInterest } from "../types";
 import { mapProfileResponseToProfile } from "../utils/mappers";
 import ProfileCard from "./ProfileCard";
+import { createPortal } from "react-dom";
 
 type UserProfileModalProps = {
     userId: number;
@@ -47,12 +48,13 @@ function UserProfileModal({ userId, onClose }: UserProfileModalProps) {
         load();
     }, [userId]);
 
-    return (
-        <div className="modal-overlay" onClick={onClose}>
+    return createPortal(
+        <div className="modal-backdrop" onClick={onClose}>
             <div className="modal" onClick={(e) => e.stopPropagation()}>
                 <button className="modal-close" type="button" onClick={onClose}>
                     ✕
                 </button>
+
                 {loading && <p>Loading...</p>}
                 {error && <p>{error}</p>}
                 {profile && (
@@ -63,7 +65,8 @@ function UserProfileModal({ userId, onClose }: UserProfileModalProps) {
                     />
                 )}
             </div>
-        </div>
+        </div>,
+        document.body,
     );
 }
 

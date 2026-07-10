@@ -1,0 +1,106 @@
+import { useEffect, useState } from "react";
+import { API_URL } from "../../api";
+import type { ConnectionRequest, Profile } from "../../types";
+import { mapProfileResponseToProfile } from "../../utils/mappers";
+import ProfileAvatar from "../ProfileAvatar";
+
+type IncomingRequestPreviewProps = {
+    request: ConnectionRequest;
+    onRequestHandled: (requestId: number) => void;
+};
+
+function IncomingRequestPreview({
+    request,
+    onRequestHandled,
+}: IncomingRequestPreviewProps) {
+    const className = "incoming-request-preview";
+    const [profile, setProfile] = useState<Profile | null>(null);
+
+    useEffect(() => {
+        async function loadUserProfile() {
+            try {
+                const response = await fetch(
+                    `${API_URL}/users/${request.userId}/profile`,
+                    { credentials: "include" },
+                );
+
+                if (!response.ok) {
+                    return;
+                }
+
+                const data = await response.json();
+
+                setProfile(mapProfileResponseToProfile(data.profile));
+            } catch (error) {
+                console.error("Failed to load request user profile:", error);
+            }
+        }
+
+        loadUserProfile();
+    }, [request.userId]);
+
+    async function handleAcceptRequest() {
+        try {
+            const response = await fetch(
+                `${API_URL}/connections/accept/${request.userId}`,
+                {
+                    method: "POST",
+                    credentials: "include",
+                },
+            );
+
+            if (!response.ok) {
+                return;
+            }
+
+            onRequestHandled(request.id);
+        } catch (error) {
+            console.error("Failed to accept request:", error);
+        }
+    }
+
+    async function handleDeclineRequest() {
+        try {
+            const response = await fetch(
+                `${API_URL}/connections/request/${request.id}`,
+                {
+                    method: "PATCH",
+                    credentials: "include",
+                },
+            );
+
+            if (!response.ok) {
+                return;
+            }
+
+            onRequestHandled(request.id);
+        } catch (error) {
+            console.error("Failed to decline request:", error);
+        }
+    }
+
+    return (
+        <div className={className}>
+            <div className={`${className}-content`}>
+                <ProfileAvatar
+                    userName={profile?.name ?? "?"}
+                    userPictureUrl={profile?.profilePictureUrl ?? null}
+                    className={`${className}-avatar`}
+                />
+
+                <span className={`${className}-name`}>
+                    {profile?.name ?? "Loading..."}
+                </span>
+
+                <button type="button" onClick={handleAcceptRequest}>
+                    Accept
+                </button>
+                <button type="button" onClick={handleDeclineRequest}>
+                    Decline
+                </button>
+            </div>
+        </div>
+    );
+}
+
+export default IncomingRequestPreview;

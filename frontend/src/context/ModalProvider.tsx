@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react";
+import UserProfileModal from "../components/UserProfileModal";
 
 type ActiveModal =
     | {
@@ -43,12 +44,10 @@ function ModalProvider({ children }: ModalProviderProps) {
             {children}
 
             {activeModal.type === "profile" && (
-                <div>
-                    Profile modal for user {activeModal.userId}
-                    <button type="button" onClick={closeModal}>
-                        Close
-                    </button>
-                </div>
+                <UserProfileModal
+                    userId={activeModal.userId}
+                    onClose={closeModal}
+                />
             )}
         </ModalContext.Provider>
     );

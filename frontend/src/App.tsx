@@ -11,6 +11,7 @@ import ChatsPage from "./pages/ChatsPage";
 import InterestsPage from "./pages/InterestsPage";
 import PartnerPreferencesPage from "./pages/PartnerPreferencesPage";
 import ProfilePage from "./pages/ProfilePage";
+import TestPage from "./pages/TestPage";
 
 import type { User, Profile, Page } from "./types";
 
@@ -123,6 +124,10 @@ function App() {
             return (
                 <ProfilePage profile={profile} onProfileSaved={setProfile} />
             );
+        }
+
+        if (activePage === "test") {
+            return <TestPage />;
         }
 
         return <Dashboard />;
