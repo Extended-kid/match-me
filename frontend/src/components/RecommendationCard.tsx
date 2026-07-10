@@ -16,7 +16,7 @@ function RecommendationCard({ userId, onClick }: RecommendationCardProps) {
         async function load() {
             try {
                 const response = await fetch(
-                    `${API_URL}/recommendations/${userId}/card`,
+                    `${API_URL}/users/${userId}/card`,
                     {
                         credentials: "include",
                     },
@@ -35,23 +35,6 @@ function RecommendationCard({ userId, onClick }: RecommendationCardProps) {
             } catch (error) {
                 console.error("Failed to load recommendation card:", error);
             }
-            const response = await fetch(
-                `${API_URL}/recommendations/${userId}/card`,
-                {
-                    credentials: "include",
-                },
-            );
-
-            const data = await response.json();
-
-            console.log("card data:", data);
-
-            if (!response.ok) {
-                return;
-            }
-
-            setProfile(mapProfileResponseToProfile(data.profile));
-            setInterests(data.interests);
         }
         load();
     }, [userId]);

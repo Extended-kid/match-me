@@ -107,7 +107,7 @@ function RecommendationsPage() {
                 </button>
             </div>
 
-            {selectedUserId !== null && (  
+            {selectedUserId !== null && (
                 <UserProfileModal
                     userId={selectedUserId}
                     onClose={() => setSelectedUserId(null)}
