@@ -52,6 +52,16 @@ CREATE TABLE IF NOT EXISTS connected_pairs (
     CHECK (user_one_id < user_two_id)
 );
 
+CREATE TABLE IF NOT EXISTS connection_requests (
+    id SERIAL PRIMARY KEY,
+    sender_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    receiver_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    declined BOOLEAN DEFAULT false,
+    created_at TIMESTAMP DEFAULT NOW(),
+    UNIQUE (sender_id, receiver_id),
+    CHECK (sender_id != receiver_id)
+);
+
 CREATE TABLE IF NOT EXISTS chats (
     id SERIAL PRIMARY KEY,
     user_one_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -97,7 +107,7 @@ VALUES
     ('Walking 🚶🏿', 'Lifestyle'),
     ('Cooking 🍳', 'Lifestyle'),
     ('Gaming 🎮', 'Entertainment'),
-    ('Board games 🎲', 'Entertainment'),
+    ('Board Games 🎲', 'Entertainment'),
     ('Movies 🎬', 'Entertainment'),
     ('Music 🎵', 'Entertainment'),
     ('Programming 👾', 'Technology'),
