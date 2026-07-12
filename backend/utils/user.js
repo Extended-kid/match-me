@@ -1,6 +1,6 @@
 import pool from "../config/db.js";
 import {
-    getOutgoingRequestUserIds,
+    getIncomingRequestUserIds,
     getOutgoingRequestUserIds,
     areUsersConnected,
 } from "./connections.js";

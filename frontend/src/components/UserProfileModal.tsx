@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../api";
-import type { Profile, UserInterest } from "../types";
+import type { Profile, RelationshipStatus, UserInterest } from "../types";
 import { mapProfileResponseToProfile } from "../utils/mappers";
 import ProfileCard from "./ProfileCard";
 import { createPortal } from "react-dom";
@@ -17,6 +17,7 @@ function display(value: string | number | null | undefined) {
 function UserProfileModal({ userId, onClose }: UserProfileModalProps) {
     const [profile, setProfile] = useState<Profile | null>(null);
     const [interests, setInterests] = useState<UserInterest[]>([]);
+    const [relationshipStatus, setRelationshipStatus] =  useState<RelationshipStatus>("none")
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
@@ -39,6 +40,7 @@ function UserProfileModal({ userId, onClose }: UserProfileModalProps) {
 
                 setProfile(mapProfileResponseToProfile(data.profile));
                 setInterests(data.interests);
+                setRelationshipStatus(data.relationshipStatus)
             } catch {
                 setError("Failed to load profile");
             } finally {
@@ -62,6 +64,7 @@ function UserProfileModal({ userId, onClose }: UserProfileModalProps) {
                         profile={profile}
                         display={display}
                         interests={interests}
+                        relationshipStatus={relationshipStatus}
                     />
                 )}
             </div>
