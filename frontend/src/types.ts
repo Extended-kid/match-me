@@ -78,3 +78,18 @@ export type Page =
     | "preferences"
     | "profile"
     | "test";
+
+export type RelationshipStatus =
+    | "own"
+    | "recommended"
+    | "request_sent"
+    | "request_received"
+    | "connected"
+    | "none";
+
+export type UserProfileCardData = {
+    profile: ProfileResponse;
+    interests: UserInterest[];
+    relationshipStatus: RelationshipStatus;
+    requestId: number | null;
+};

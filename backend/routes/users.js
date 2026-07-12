@@ -2,7 +2,12 @@ import express from "express";
 import pool from "../config/db.js";
 import { authMiddleware } from "../middleware/auth.js";
 import { canViewProfile } from "../utils/recommendations.js";
-import { getUserInterestsById, getUserProfileById } from "../utils/user.js";
+import {
+    getUserInterestsById,
+    getUserProfileById,
+    getUserRelationshipById,
+} from "../utils/user.js";
+import { getRequestIdByUserIds } from "../utils/connections.js";
 const router = express.Router();
 
 // Get public user info by id
@@ -146,9 +151,26 @@ router.get("/:userId/card", authMiddleware, async (req, res) => {
             });
         }
 
+        const relationshipStatus = await getUserRelationshipById(
+            currentUserId,
+            targetUserId,
+        );
+
+        let requestId = null;
+
+        //If a request between users
+        if (["request_sent", "request_received"].includes(relationshipStatus)) {
+            requestId = await getRequestIdByUserIds(
+                currentUserId,
+                targetUserId,
+            );
+        }
+
         return res.json({
             profile: profileResult.rows[0],
             interests: interestsResult.rows,
+            relationshipStatus: relationshipStatus,
+            requestId: requestId,
         });
     } catch (error) {
         console.error("Failed to fetch recommendation card:", error);
