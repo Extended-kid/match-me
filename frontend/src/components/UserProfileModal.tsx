@@ -17,7 +17,9 @@ function display(value: string | number | null | undefined) {
 function UserProfileModal({ userId, onClose }: UserProfileModalProps) {
     const [profile, setProfile] = useState<Profile | null>(null);
     const [interests, setInterests] = useState<UserInterest[]>([]);
-    const [relationshipStatus, setRelationshipStatus] =  useState<RelationshipStatus>("none")
+    const [relationshipStatus, setRelationshipStatus] =
+        useState<RelationshipStatus>("none");
+    const [requestId, setRequestId] = useState<number | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
@@ -40,7 +42,8 @@ function UserProfileModal({ userId, onClose }: UserProfileModalProps) {
 
                 setProfile(mapProfileResponseToProfile(data.profile));
                 setInterests(data.interests);
-                setRelationshipStatus(data.relationshipStatus)
+                setRelationshipStatus(data.relationshipStatus);
+                setRequestId(data.requestId);
             } catch {
                 setError("Failed to load profile");
             } finally {
@@ -65,6 +68,7 @@ function UserProfileModal({ userId, onClose }: UserProfileModalProps) {
                         display={display}
                         interests={interests}
                         relationshipStatus={relationshipStatus}
+                        requestId={requestId}
                     />
                 )}
             </div>

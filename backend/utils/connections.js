@@ -72,3 +72,23 @@ export async function getOutgoingRequests(currentUserId) {
 
     return requests.rows;
 }
+
+export async function getRequestIdByUserIds(userAId, userBId) {
+    const request = await pool.query(
+        `SELECT id
+         FROM connection_requests
+         WHERE (
+            sender_id = $1 AND receiver_id = $2
+         ) OR (
+            sender_id = $2 AND receiver_id = $1
+         )
+         LIMIT 1`,
+        [userAId, userBId],
+    );
+
+    if (request.rows.length === 0) {
+        return null;
+    }
+
+    return request.rows[0].id;
+}

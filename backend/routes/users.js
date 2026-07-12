@@ -7,6 +7,7 @@ import {
     getUserProfileById,
     getUserRelationshipById,
 } from "../utils/user.js";
+import { getRequestIdByUserIds } from "../utils/connections.js";
 const router = express.Router();
 
 // Get public user info by id
@@ -155,12 +156,21 @@ router.get("/:userId/card", authMiddleware, async (req, res) => {
             targetUserId,
         );
 
-        //If Status woth request need to get request Id (need to implement)
+        let requestId = null;
+
+        //If a request between users
+        if (["request_sent", "request_received"].includes(relationshipStatus)) {
+            requestId = await getRequestIdByUserIds(
+                currentUserId,
+                targetUserId,
+            );
+        }
 
         return res.json({
             profile: profileResult.rows[0],
             interests: interestsResult.rows,
             relationshipStatus: relationshipStatus,
+            requestId: requestId,
         });
     } catch (error) {
         console.error("Failed to fetch recommendation card:", error);
