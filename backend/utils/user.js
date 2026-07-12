@@ -1,4 +1,10 @@
 import pool from "../config/db.js";
+import {
+    getOutgoingRequestUserIds,
+    getOutgoingRequestUserIds,
+    areUsersConnected,
+} from "./connections.js";
+import { getRecommendedUserIds } from "./recommendations.js";
 
 // Helper function to get user profile by ID
 export async function getUserProfileById(userId) {
@@ -33,4 +39,29 @@ export async function getUserInterestsById(userId) {
             ORDER BY user_interests.importance DESC`,
         [userId],
     );
+}
+
+// Helper function to get user relationship status by ID
+export async function getUserRelationshipById(ownUserId, targetUserId) {
+    if (targetUserId === ownUserId) return "own";
+
+    if (await areUsersConnected(ownUserId, targetUserId)) return "connected";
+
+    const outgoingRequestUserIds = await getOutgoingRequestUserIds(ownUserId);
+    const incomingRequestUserIds = await getIncomingRequestUserIds(ownUserId);
+
+    if (outgoingRequestUserIds.includes(targetUserId)) {
+        return "request_sent";
+    }
+    if (incomingRequestUserIds.includes(targetUserId)) {
+        return "request_received";
+    }
+
+    const recommendedUserIds = await getRecommendedUserIds(ownUserId);
+
+    if (recommendedUserIds.includes(targetUserId)) {
+        return "recommended";
+    }
+
+    return "none";
 }
