@@ -17,7 +17,7 @@ const navItems: { page: Page; label: string }[] = [
     { page: "interests", label: "Your interests" },
     { page: "preferences", label: "Partner preferences" },
     { page: "profile", label: "Profile" },
-    { page: "test", label: "Test"},
+    { page: "test", label: "Test" },
 ];
 
 function Header({
@@ -52,7 +52,6 @@ function Header({
                     )}
                 </div>
             </div>
-
             {user && (
                 <nav className="header-nav">
                     {navItems.map((item) => (
