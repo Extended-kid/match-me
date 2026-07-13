@@ -5,22 +5,14 @@ import * as profileActions from "../api/profileActions";
 type ProfileCardProps = {
     profile: Profile;
     setIsEditing?: (isEditing: boolean) => void;
-    display: (
-        value: string | number | null | undefined,
-    ) => string | number;
+    display: (value: string | number | null | undefined) => string | number;
     interests?: { name: string; importance: number }[];
     relationshipStatus?: RelationshipStatus;
     requestId?: number;
 };
 
 type ProfileActionId =
-    | "edit"
-    | "connect"
-    | "cancel"
-    | "accept"
-    | "decline"
-    | "message"
-    | "remove";
+    "edit" | "connect" | "cancel" | "accept" | "decline" | "message" | "remove";
 
 type ProfileAction = {
     id: ProfileActionId;
@@ -220,10 +212,8 @@ function ProfileCard({
                 />
             ) : (
                 <div className="profile-avatar profile-avatar-placeholder">
-                    {display(profile.name)
-                        .toString()
-                        .charAt(0)
-                        .toUpperCase() || "?"}
+                    {display(profile.name).toString().charAt(0).toUpperCase() ||
+                        "?"}
                 </div>
             )}
 
@@ -272,10 +262,7 @@ function ProfileCard({
 
             {/* Kept temporarily for existing ProfileCard usages. */}
             {setIsEditing && (
-                <button
-                    type="button"
-                    onClick={() => setIsEditing(true)}
-                >
+                <button type="button" onClick={() => setIsEditing(true)}>
                     Edit profile
                 </button>
             )}

@@ -97,6 +97,16 @@ CLIENT_URL=http://localhost:5173
 
 Do not commit `.env`.
 
+## Add generic users to app
+
+To see recommendations for generic users, run this command from the backend folder:
+
+```bash
+node sql/seed.js
+```
+
+This will add 100 users with randomly generated names and interests to your app.
+
 ## More project details
 
 Detailed project status, database tables, API endpoints and next tasks are in:
