@@ -15,7 +15,11 @@ function display(value: string | number | null | undefined) {
     return value ?? "Not provided";
 }
 
-function UserProfileModal({ userId, onClose, onMessage }: UserProfileModalProps) {
+function UserProfileModal({
+    userId,
+    onClose,
+    onMessage,
+}: UserProfileModalProps) {
     const [profile, setProfile] = useState<Profile | null>(null);
     const [interests, setInterests] = useState<UserInterest[]>([]);
     const [relationshipStatus, setRelationshipStatus] =
@@ -71,9 +75,9 @@ function UserProfileModal({ userId, onClose, onMessage }: UserProfileModalProps)
                         relationshipStatus={relationshipStatus}
                         requestId={requestId}
                         onMessage={(chatId) => {
-        onMessage?.(chatId);
-        onClose();
-    }}
+                            onMessage?.(chatId);
+                            onClose();
+                        }}
                     />
                 )}
             </div>

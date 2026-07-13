@@ -34,7 +34,7 @@ function ProfileCard({
     interests,
     relationshipStatus,
     requestId,
-    onMessage
+    onMessage,
 }: ProfileCardProps) {
     const statusConfig: Record<RelationshipStatus, CurrentStatusConfig> = {
         own: {
@@ -154,9 +154,9 @@ function ProfileCard({
         },
 
         message: async () => {
-    const { chatId } = await profileActions.getOrCreateChat(profile.id);
-    onMessage?.(chatId);
-},
+            const { chatId } = await profileActions.getOrCreateChat(profile.id);
+            onMessage?.(chatId);
+        },
 
         remove: async () => {
             await profileActions.deleteUserFromConnections(profile.id);

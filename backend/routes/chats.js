@@ -101,15 +101,15 @@ router.post("/:userId", authMiddleware, async (req, res) => {
         );
 
         if (chat.rows.length === 0) {
-    const existing = await pool.query(
-        `SELECT * FROM chats WHERE user_one_id = $1 AND user_two_id = $2`,
-        [userOneId, userTwoId],
-    );
-    return res.status(200).json({
-        message: "Chat already exists",
-        chat: existing.rows[0],
-    });
-}
+            const existing = await pool.query(
+                `SELECT * FROM chats WHERE user_one_id = $1 AND user_two_id = $2`,
+                [userOneId, userTwoId],
+            );
+            return res.status(200).json({
+                message: "Chat already exists",
+                chat: existing.rows[0],
+            });
+        }
 
         return res.status(201).json({
             message: "Chat successfully created",
@@ -237,6 +237,42 @@ router.post("/:chatId/messages", authMiddleware, async (req, res) => {
             message: "Failed to send a message",
         });
     }
+});
+
+// get chat users
+router.get("/:chatId/users", authMiddleware, async (req, res) => {
+    const currentUserId = req.user.id;
+    const chatId = Number(req.params.chatId);
+
+    const chat = await pool.query(
+        `SELECT c.user_one_id, c.user_two_id, 
+                p1.display_name AS user_one_name,
+                p2.display_name AS user_two_name
+         FROM chats c
+         JOIN profiles p1 ON p1.user_id = c.user_one_id
+         JOIN profiles p2 ON p2.user_id = c.user_two_id
+         WHERE c.id = $1 AND (c.user_one_id = $2 OR c.user_two_id = $2)`,
+        [chatId, currentUserId],
+    );
+
+    if (chat.rows.length === 0)
+        return res.status(404).json({ message: "Chat not found" });
+
+    const { user_one_id, user_two_id, user_one_name, user_two_name } =
+        chat.rows[0];
+
+    return res.json({
+        currentUser: {
+            userId: currentUserId,
+            userName:
+                currentUserId === user_one_id ? user_one_name : user_two_name,
+        },
+        receiverUser: {
+            userId: currentUserId === user_one_id ? user_two_id : user_one_id,
+            userName:
+                currentUserId === user_one_id ? user_two_name : user_one_name,
+        },
+    });
 });
 
 export default router;

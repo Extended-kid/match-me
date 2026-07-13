@@ -112,7 +112,9 @@ export async function deleteUserFromConnections(userId: number) {
     }
 }
 
-export async function getOrCreateChat(userId: number): Promise<{chatId: number}> {
+export async function getOrCreateChat(
+    userId: number,
+): Promise<{ chatId: number }> {
     const response = await fetch(`${API_URL}/chats/${userId}`, {
         method: "POST",
         credentials: "include",

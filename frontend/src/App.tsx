@@ -28,10 +28,10 @@ function App() {
     const [activePage, setActivePage] = useState<Page>("dashboard");
     const [openChatId, setOpenChatId] = useState<number | null>(null);
 
-function handleOpenChat(chatId: number) {
-    setOpenChatId(chatId);
-    setActivePage("chats");
-}
+    function handleOpenChat(chatId: number) {
+        setOpenChatId(chatId);
+        setActivePage("chats");
+    }
 
     useEffect(() => {
         checkAuth();
@@ -117,7 +117,7 @@ function handleOpenChat(chatId: number) {
         }
 
         if (activePage === "chats") {
-            return <ChatsPage openChatId={openChatId} currentUser={currentUser}/>;
+            return <ChatsPage openChatId={openChatId} />;
         }
 
         if (activePage === "interests") {
@@ -157,7 +157,7 @@ function handleOpenChat(chatId: number) {
                     onLoginClick={() => setIsAuthModalOpen(true)}
                 />
                 <ModalProvider onMessage={handleOpenChat}>
-                {renderPage()}
+                    {renderPage()}
                 </ModalProvider>
             </main>
 
