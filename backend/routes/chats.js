@@ -67,7 +67,7 @@ router.get("/chat/:chatId", authMiddleware, async (req, res) => {
 router.post("/:userId", authMiddleware, async (req, res) => {
     try {
         const currentUserId = req.user.id;
-        const targetUsertId = Number(req.params.userId);
+        const targetUserId = Number(req.params.userId);
 
         if (Number.isNaN(targetUserId)) {
             return res.status(404).json({
@@ -77,7 +77,7 @@ router.post("/:userId", authMiddleware, async (req, res) => {
 
         const isConnected = await areUsersConnected(
             currentUserId,
-            targetUsertId,
+            targetUserId,
         );
 
         if (!isConnected) {
@@ -101,10 +101,15 @@ router.post("/:userId", authMiddleware, async (req, res) => {
         );
 
         if (chat.rows.length === 0) {
-            return res.status(409).json({
-                message: "Chat already exists",
-            });
-        }
+    const existing = await pool.query(
+        `SELECT * FROM chats WHERE user_one_id = $1 AND user_two_id = $2`,
+        [userOneId, userTwoId],
+    );
+    return res.status(200).json({
+        message: "Chat already exists",
+        chat: existing.rows[0],
+    });
+}
 
         return res.status(201).json({
             message: "Chat successfully created",

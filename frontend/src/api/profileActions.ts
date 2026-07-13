@@ -106,8 +106,18 @@ export async function deleteUserFromConnections(userId: number) {
         return response.json();
     } catch (error) {
         console.error(
-            `Error deliting from connections user ID ${userId}:`,
+            `Error deleting from connections user ID ${userId}:`,
             error,
         );
     }
+}
+
+export async function getOrCreateChat(userId: number): Promise<{chatId: number}> {
+    const response = await fetch(`${API_URL}/chats/${userId}`, {
+        method: "POST",
+        credentials: "include",
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error("Failed to create chat");
+    return { chatId: data.chat.id };
 }
