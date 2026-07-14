@@ -17,7 +17,8 @@ router.get("/", authMiddleware, async (req, res) => {
                 profiles.gender,
                 profiles.profile_picture_url AS "profilePictureUrl",
                 profiles.about_me AS "aboutMe",
-                profiles.is_complete AS "isComplete"
+                profiles.is_complete AS "isComplete",
+                profiles.preferred_genders AS "preferredGenders"
             FROM users
             LEFT JOIN profiles ON profiles.user_id = users.id
             WHERE users.id = $1`,
@@ -38,8 +39,15 @@ router.get("/", authMiddleware, async (req, res) => {
 // Update current user profile
 router.put("/", authMiddleware, async (req, res) => {
     try {
-        const { name, age, city, profilePictureUrl, aboutMe, gender } =
-            req.body || {};
+        const {
+            name,
+            age,
+            city,
+            profilePictureUrl,
+            aboutMe,
+            gender,
+            preferredGenders,
+        } = req.body || {};
         const ageNumber = Number(age);
 
         if (!name || !age || !city || !gender || Number.isNaN(ageNumber)) {
@@ -55,9 +63,10 @@ router.put("/", authMiddleware, async (req, res) => {
                 gender,
                 profile_picture_url,
                 about_me,
-                is_complete
+                is_complete,
+                preferred_genders
              )
-             VALUES ($1, $2, $3, $4, $5, $6, $7, true)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, true, $8)
              ON CONFLICT (user_id) DO UPDATE SET
                 display_name = EXCLUDED.display_name,
                 age = EXCLUDED.age,
@@ -65,7 +74,8 @@ router.put("/", authMiddleware, async (req, res) => {
                 gender = EXCLUDED.gender,
                 profile_picture_url = EXCLUDED.profile_picture_url,
                 about_me = EXCLUDED.about_me,
-                is_complete = true`,
+                is_complete = true,
+                preferred_genders = EXCLUDED.preferred_genders`,
             [
                 req.user.id,
                 name,
@@ -74,6 +84,7 @@ router.put("/", authMiddleware, async (req, res) => {
                 gender ?? null,
                 profilePictureUrl ?? null,
                 aboutMe ?? null,
+                preferredGenders ?? [],
             ],
         );
 
@@ -87,7 +98,8 @@ router.put("/", authMiddleware, async (req, res) => {
                 profiles.gender AS "gender",
                 profiles.profile_picture_url AS "profilePictureUrl",
                 profiles.about_me AS "aboutMe",
-                profiles.is_complete AS "isComplete"
+                profiles.is_complete AS "isComplete",
+                profiles.preferred_genders AS "preferredGenders"
             FROM users
             LEFT JOIN profiles ON profiles.user_id = users.id
             WHERE users.id = $1`,

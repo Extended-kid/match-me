@@ -11,5 +11,6 @@ export function mapProfileResponseToProfile(profile: ProfileResponse): Profile {
         profilePictureUrl: profile.profilePictureUrl,
         aboutMe: profile.aboutMe,
         isComplete: profile.isComplete,
+        preferredGenders: profile.preferredGenders || [],
     };
 }
