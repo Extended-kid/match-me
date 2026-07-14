@@ -2,7 +2,7 @@
 
 ## Current status
 
-Match Me is an interest-based matching app.
+Match Me is an interest-based matching app where users create profiles, add interests, discover recommendations, send connection requests, and chat with accepted connections.
 
 Users fill in two interest lists:
 
@@ -92,7 +92,13 @@ Still needs work:
 ### Connections
 
 Implemented:
-- basic connection logic
+- connection requests
+- accept request
+- decline request
+- cancel sent request
+- remove connection
+- relationship status detection
+- relationship actions integrated into profile modal
 - only connected users can create/access chat
 
 Still needs work:
@@ -114,6 +120,7 @@ Implemented:
 - frontend chat list
 - frontend open chat view
 - chat input component
+- open chat from profile (Start Chat flow)
 
 Still needs work:
 - preserve scroll position when loading older messages
@@ -298,6 +305,8 @@ Main frontend areas:
 - open chat view
 - messages list
 - chat input
+- profile modal
+- reusable ProfileCard
 
 Important shared types:
 - `Profile`
@@ -305,6 +314,7 @@ Important shared types:
 - `UserInterest`
 - `Message`
 - `Chat`
+- `RelationshipStatus`
 
 Important helpers:
 - `mapProfileResponseToProfile`
@@ -313,17 +323,13 @@ Important helpers:
 
 ### Recommendations
 
-- add connect button to recommendation cards
-- add dismiss button to recommendation cards
 - show better empty state
-- improve card design
 - maybe show matched interests only instead of all own interests
 
 ### Connections
 
 - polish request/accept/reject flow
 - show pending requests clearly
-- show accepted connections
 - prevent duplicate requests
 
 ### Chat
@@ -338,6 +344,7 @@ Important helpers:
 - remove temporary console logs
 - remove old temporary profile lookup if no longer needed
 - remove unused imports
+- remove temporary compatibility code from ProfileCard
 - run Prettier before commits
 - clean CSS
 
