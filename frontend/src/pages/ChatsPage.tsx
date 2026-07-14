@@ -1,25 +1,43 @@
 // ChatsPage.tsx placeholder component
 import ChatsList from "../components/chats-components/ChatsList";
-import { ChatUserData, Message } from "../types";
+import { ChatUserData, Message, User } from "../types";
 import OpenedChat from "../components/chats-components/OpenedChat";
+import { useEffect, useState } from "react";
+import { API_URL } from "../api";
 
-const user5: ChatUserData = {
-    userId: 2,
-    userName: "Ilja",
-    userPictureUrl: null,
+type ChatsPageProps = {
+    openChatId?: number | null;
 };
 
-const user4: ChatUserData = {
-    userId: 1,
-    userName: "Rasmus",
-    userPictureUrl: null,
-};
+function ChatsPage({ openChatId }: ChatsPageProps) {
+    const [chatUsers, setChatUsers] = useState<{
+        currentUser: ChatUserData;
+        receiverUser: ChatUserData;
+    } | null>(null);
 
-function ChatsPage() {
+    useEffect(() => {
+        if (!openChatId) return;
+
+        async function loadChat() {
+            const res = await fetch(`${API_URL}/chats/${openChatId}/users`, {
+                credentials: "include",
+            });
+            const data = await res.json();
+            setChatUsers(data);
+        }
+        loadChat();
+    }, [openChatId]);
+
     return (
         <section>
             <h2>Chats</h2>
-            <OpenedChat chatId={1} currentUser={user5} receiverUser={user4} />
+            {openChatId && chatUsers && (
+                <OpenedChat
+                    chatId={openChatId}
+                    currentUser={chatUsers.currentUser}
+                    receiverUser={chatUsers.receiverUser}
+                />
+            )}
         </section>
     );
 }

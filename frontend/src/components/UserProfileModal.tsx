@@ -8,13 +8,18 @@ import { createPortal } from "react-dom";
 type UserProfileModalProps = {
     userId: number;
     onClose: () => void;
+    onMessage?: (chatId: number) => void;
 };
 
 function display(value: string | number | null | undefined) {
     return value ?? "Not provided";
 }
 
-function UserProfileModal({ userId, onClose }: UserProfileModalProps) {
+function UserProfileModal({
+    userId,
+    onClose,
+    onMessage,
+}: UserProfileModalProps) {
     const [profile, setProfile] = useState<Profile | null>(null);
     const [interests, setInterests] = useState<UserInterest[]>([]);
     const [relationshipStatus, setRelationshipStatus] =
@@ -69,6 +74,10 @@ function UserProfileModal({ userId, onClose }: UserProfileModalProps) {
                         interests={interests}
                         relationshipStatus={relationshipStatus}
                         requestId={requestId}
+                        onMessage={(chatId) => {
+                            onMessage?.(chatId);
+                            onClose();
+                        }}
                     />
                 )}
             </div>
