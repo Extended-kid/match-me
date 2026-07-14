@@ -27,6 +27,12 @@ export async function getRecommendedUserIds(currentUserId) {
                 WHERE dismissed.user_one_id = LEAST($1, other.user_id)
                 AND dismissed.user_two_id = GREATEST($1, other.user_id)
             )
+            AND (
+                (SELECT array_length(preferred_genders, 1) FROM profiles AS cp WHERE cp.user_id = $1) IS NULL
+                OR profiles.gender = ANY(
+                    ARRAY(SELECT unnest(preferred_genders) FROM profiles AS cp WHERE cp.user_id = $1)
+                )
+            )
         GROUP BY other.user_id
         ORDER BY score DESC, other.user_id ASC
         LIMIT 10`,

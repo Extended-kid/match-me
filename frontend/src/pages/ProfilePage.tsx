@@ -2,6 +2,7 @@ import ProfileForm from "../components/ProfileForm";
 import type { Profile } from "../types";
 import React from "react";
 import ProfileCard from "../components/ProfileCard";
+import { API_URL } from "../api";
 
 type ProfilePageProps = {
     profile: Profile | null;
@@ -14,8 +15,45 @@ function display(value: string | number | null | undefined) {
 
 function ProfilePage({ profile, onProfileSaved }: ProfilePageProps) {
     const [isEditing, setIsEditing] = React.useState(false);
+    const [preferredGenders, setPreferredGenders] = React.useState<string[]>(
+        profile?.preferredGenders ?? [],
+    );
 
     const showSummary = profile && profile.isComplete && !isEditing;
+
+    function toggleGender(gender: string) {
+        setPreferredGenders((prev) =>
+            prev.includes(gender)
+                ? prev.filter((g) => g !== gender)
+                : [...prev, gender],
+        );
+    }
+
+    async function savePreferredGenders(e: React.FormEvent) {
+        e.preventDefault();
+        const response = await fetch(`${API_URL}/profile`, {
+            method: "PUT",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: profile?.name,
+                age: profile?.age,
+                city: profile?.city,
+                gender: profile?.gender,
+                profilePictureUrl: profile?.profilePictureUrl,
+                aboutMe: profile?.aboutMe,
+                preferredGenders,
+            }),
+        });
+        if (response.ok) {
+            const data = await response.json();
+            onProfileSaved(data.profile);
+        }
+    }
+
+    React.useEffect(() => {
+        setPreferredGenders(profile?.preferredGenders ?? []);
+    }, [profile]);
 
     return (
         <section className="profile-section">
@@ -36,6 +74,44 @@ function ProfilePage({ profile, onProfileSaved }: ProfilePageProps) {
                     }}
                 />
             )}
+
+            <h4>Gender Preference</h4>
+            <form onSubmit={savePreferredGenders}>
+                <label>
+                    <input
+                        type="checkbox"
+                        name="gender"
+                        value="Male"
+                        checked={preferredGenders.includes("Male")}
+                        onChange={() => toggleGender("Male")}
+                    />
+                    Male
+                </label>
+                <br />
+                <label>
+                    <input
+                        type="checkbox"
+                        name="gender"
+                        value="Female"
+                        checked={preferredGenders.includes("Female")}
+                        onChange={() => toggleGender("Female")}
+                    />
+                    Female
+                </label>
+                <br />
+                <label>
+                    <input
+                        type="checkbox"
+                        name="gender"
+                        value="Non-binary"
+                        checked={preferredGenders.includes("Non-binary")}
+                        onChange={() => toggleGender("Non-binary")}
+                    />
+                    Non-binary
+                </label>
+                <br />
+                <button type="submit">Save preferences</button>
+            </form>
         </section>
     );
 }

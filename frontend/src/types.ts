@@ -13,6 +13,7 @@ export type Profile = {
     profilePictureUrl: string | null;
     aboutMe: string | null;
     isComplete: boolean | null;
+    preferredGenders: string[];
 };
 
 export type ProfileResponse = {
@@ -24,6 +25,7 @@ export type ProfileResponse = {
     profilePictureUrl: string | null;
     aboutMe: string | null;
     isComplete: boolean;
+    preferredGenders: string[];
 };
 
 export type Interest = {

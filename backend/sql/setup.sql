@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS profiles (
     gender VARCHAR(50),
     profile_picture_url TEXT,
     about_me TEXT,
-    is_complete BOOLEAN DEFAULT false
+    is_complete BOOLEAN DEFAULT false,
+    preferred_genders TEXT[] DEFAULT '{}'
 );
 
 CREATE TABLE IF NOT EXISTS interests (
