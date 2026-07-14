@@ -203,6 +203,7 @@ body {
 }
 
 .modal {
+    position: relative;
     width: 100%;
     max-width: 420px;
 
@@ -220,18 +221,35 @@ body {
 }
 
 .modal-close {
-    width: 30px;
-    height: 30px;
-    margin-left: auto;
-    font-size: large;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10;
+
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
 }
 
 .modal-close:hover {
-    border-radius: 16px;
-    background-color: rgb(236, 91, 91);
-    transition:
-        background-color 0.5s ease,
-        border-radius 0.5s ease;
+    background-color: #f1f5f9;
 }
 
 .modal .profile-summary {
@@ -901,4 +919,187 @@ body {
     height: 10px;
     border-radius: 50%;
     background: #aaa;
+}
+
+/* =========================
+   Profile Card Category
+   ========================= */
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-card-header > .profile-avatar {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 3px solid #e3edfc;
+    flex-shrink: 0;
+}
+
+.profile-card-header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.profile-card-name {
+    font-size: 22px;
+    font-weight: 900;
+    margin-top: 0px;
+    margin-bottom: 8px;
+}
+
+.profile-card-subtitle {
+    margin-bottom: 6px;
+    color: #6a85aa;
+}
+
+.status-badge {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    width: fit-content;
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge-recommended {
+    background: #e3f0ff;
+    color: #1a6bb0;
+}
+
+.status-badge-connected {
+    background: #d9f0d9;
+    color: #1f7a1f;
+}
+
+.status-badge-request-sent {
+    background: #fff3e0;
+    color: #c77a1a;
+}
+
+.status-badge-request-received {
+    background: #f0f7ff;
+    color: #2a6bb0;
+}
+
+.status-badge-none {
+    background: #f0f2f5;
+    color: #6a85aa;
+}
+
+.profile-card-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    margin-bottom: 12px;
+    padding: 16px 0;
+    border-top: 1px solid #eef3fa;
+    border-bottom: 1px solid #eef3fa;
+}
+
+.profile-card-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.profile-card-info-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #8ba0c0;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.profile-card-info-value {
+    font-size: 16px;
+    color: #1a3555;
+    font-weight: 500;
+}
+
+.profile-card-about,
+.profile-card-interests {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.profile-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #8ba0c0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: block
+}
+
+.profile-card-about-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1a3555;
+    background: #f7faff;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid #e8eff9;
+}
+
+.profile-card-interests-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    height: 100;
+}
+
+.profile-card-action-button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.profile-summary .profile-card-action-button{
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 40px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.profile-summary .profile-card-action-button-primary{
+    background: #1a4f8b;
+    color: white;
+}
+
+.profile-summary .profile-card-action-button-primary:hover{
+    background: #0f3d6e;
+}
+
+.profile-summary .profile-card-action-button-secondary{
+    background: white;
+    color: #1a3555;
+    border: 1px solid #d6e4f5;
+}
+
+.profile-summary .profile-card-action-button-secondary:hover{
+    background: rgb(183, 193, 248, 0.25);
+}
+
+.profile-summary .profile-card-action-button-success{
+    background: #1f8b4f;
+    color: white;
+}
+
+.profile-summary .profile-card-action-button-success:hover{
+    background: #1d814a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(31, 139, 79, 0.55);
 }

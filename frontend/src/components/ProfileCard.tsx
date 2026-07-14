@@ -5,32 +5,25 @@ import * as profileActions from "../api/profileActions";
 type ProfileCardProps = {
     profile: Profile;
     setIsEditing?: (isEditing: boolean) => void;
-    display: (
-        value: string | number | null | undefined,
-    ) => string | number;
+    display: (value: string | number | null | undefined) => string | number;
     interests?: { name: string; importance: number }[];
     relationshipStatus?: RelationshipStatus;
-    requestId?: number;
+    requestId?: number | null;
 };
 
 type ProfileActionId =
-    | "edit"
-    | "connect"
-    | "cancel"
-    | "accept"
-    | "decline"
-    | "message"
-    | "remove";
+    "edit" | "connect" | "cancel" | "accept" | "decline" | "message" | "remove";
 
 type ProfileAction = {
     id: ProfileActionId;
     label: string;
-    type: "primary" | "secondary";
+    type: "success" | "primary" | "secondary";
 };
 
 type CurrentStatusConfig = {
     label: string;
     icon: string;
+    className: string;
     actions?: ProfileAction[];
 };
 
@@ -42,10 +35,13 @@ function ProfileCard({
     relationshipStatus,
     requestId,
 }: ProfileCardProps) {
+    const className = "profile-card";
+
     const statusConfig: Record<RelationshipStatus, CurrentStatusConfig> = {
         own: {
             label: "Your profile",
             icon: "👤",
+            className: "own",
             actions: [
                 {
                     id: "edit",
@@ -57,6 +53,7 @@ function ProfileCard({
         recommended: {
             label: "Recommended for you",
             icon: "✨",
+            className: "recommended",
             actions: [
                 {
                     id: "connect",
@@ -68,6 +65,7 @@ function ProfileCard({
         request_sent: {
             label: "Request sent",
             icon: "📤",
+            className: "request-sent",
             actions: [
                 {
                     id: "cancel",
@@ -79,11 +77,12 @@ function ProfileCard({
         request_received: {
             label: "Request received",
             icon: "📥",
+            className: "request-received",
             actions: [
                 {
                     id: "accept",
                     label: "✅ Accept",
-                    type: "primary",
+                    type: "success",
                 },
                 {
                     id: "decline",
@@ -95,6 +94,7 @@ function ProfileCard({
         connected: {
             label: "Connected",
             icon: "💚",
+            className: "connected",
             actions: [
                 {
                     id: "message",
@@ -111,6 +111,7 @@ function ProfileCard({
         none: {
             label: "Not connected",
             icon: "⚪",
+            className: "none",
         },
     };
 
@@ -118,7 +119,6 @@ function ProfileCard({
         RelationshipStatus | undefined
     >(relationshipStatus);
 
-    // Keep the local status in sync when the parent provides a new value.
     useEffect(() => {
         setCurrentRelationshipStatus(relationshipStatus);
     }, [relationshipStatus]);
@@ -127,7 +127,6 @@ function ProfileCard({
         ? statusConfig[currentRelationshipStatus]
         : null;
 
-    // Run the related API action and update the currently displayed status.
     const actionHandlers: Record<ProfileActionId, () => void> = {
         edit: () => console.log("edit"),
 
@@ -137,7 +136,7 @@ function ProfileCard({
         },
 
         cancel: async () => {
-            if (requestId === undefined) {
+            if (requestId == null) {
                 return;
             }
 
@@ -151,7 +150,7 @@ function ProfileCard({
         },
 
         decline: async () => {
-            if (requestId === undefined) {
+            if (requestId == null) {
                 return;
             }
 
@@ -167,26 +166,25 @@ function ProfileCard({
         },
     };
 
-    // Render the badge for the current relationship status.
     function renderStatusBadge() {
         if (!currentStatusConfig) {
             return null;
         }
 
         return (
-            <div className="status-badge">
-                <span className="status-badge-label">
-                    {currentStatusConfig.label}
-                </span>
-
+            <div
+                className={`status-badge status-badge-${currentStatusConfig.className}`}
+            >
                 <span className="status-badge-icon">
                     {currentStatusConfig.icon}
+                </span>
+                <span className="status-badge-label">
+                    {currentStatusConfig.label}
                 </span>
             </div>
         );
     }
 
-    // Render the actions configured for the current relationship status.
     function renderActionButton() {
         if (!currentStatusConfig?.actions) {
             return null;
@@ -195,12 +193,12 @@ function ProfileCard({
         const actions = currentStatusConfig.actions;
 
         return (
-            <div className="profile-card-action-button-container">
+            <div className={`${className}-action-button-container`}>
                 {actions.map((action) => (
                     <button
                         key={action.id}
                         type="button"
-                        className={`profile-card-action-button profile-card-action-button-${action.type}`}
+                        className={`${className}-action-button ${className}-action-button-${action.type}`}
                         onClick={actionHandlers[action.id]}
                     >
                         {action.label}
@@ -212,49 +210,75 @@ function ProfileCard({
 
     return (
         <div className="profile-summary">
-            {profile.profilePictureUrl ? (
-                <img
-                    className="profile-avatar"
-                    src={profile.profilePictureUrl}
-                    alt={`${display(profile.name)} profile`}
-                />
-            ) : (
-                <div className="profile-avatar profile-avatar-placeholder">
-                    {display(profile.name)
-                        .toString()
-                        .charAt(0)
-                        .toUpperCase() || "?"}
+            <div className={`${className}-header`}>
+                {profile.profilePictureUrl ? (
+                    <img
+                        className={`profile-avatar ${className}-image`}
+                        src={profile.profilePictureUrl}
+                        alt={`${display(profile.name)} profile`}
+                    />
+                ) : (
+                    <div
+                        className={`profile-avatar profile-avatar-placeholder ${className}-placeholder`}
+                    >
+                        {display(profile.name)
+                            .toString()
+                            .charAt(0)
+                            .toUpperCase() || "?"}
+                    </div>
+                )}
+
+                <div className={`${className}-header-content`}>
+                    <h2 className={`${className}-name`}>
+                        {display(profile.name)}
+                    </h2>
+                    <span className={`${className}-subtitle`}>
+                        {profile.age != null && `${profile.age} years`}
+                        {profile.age != null && profile.city && " · "}
+                        {profile.city}
+                    </span>
+                    {renderStatusBadge()}
                 </div>
-            )}
-
-            {renderStatusBadge()}
-
-            <p>
-                <strong>Name:</strong> {display(profile.name)}
-            </p>
-
-            <p>
-                <strong>Age:</strong> {display(profile.age)}
-            </p>
-
-            <p>
-                <strong>City:</strong> {display(profile.city)}
-            </p>
-
-            <p>
-                <strong>Gender:</strong> {display(profile.gender)}
-            </p>
-
-            <p>
-                <strong>About me:</strong> {display(profile.aboutMe)}
-            </p>
-
+            </div>
+            <div className={`${className}-info`}>
+                <div className={`${className}-info-item`}>
+                    <span className={`${className}-info-label`}>GENDER</span>
+                    <span className={`${className}-info-value`}>
+                        {display(profile.gender)}
+                    </span>
+                </div>
+                <div className={`${className}-info-item`}>
+                    <span className={`${className}-info-label`}>LOCATION</span>
+                    <span className={`${className}-info-value`}>
+                        {display(profile.city)}
+                    </span>
+                </div>
+                <div className={`${className}-info-item`}>
+                    <span className={`${className}-info-label`}>AGE</span>
+                    <span className={`${className}-info-value`}>
+                        {display(profile.age)}
+                    </span>
+                </div>
+                <div className={`${className}-info-item`}>
+                    <span className={`${className}-info-label`}>
+                        LAST ACTIVE
+                    </span>
+                    <span className={`${className}-info-value`}>
+                        -
+                    </span>
+                </div>
+            </div>
+            <div className={`${className}-about`}>
+                <span className={`${className}-title`}>📝 About me</span>
+                <div className={`${className}-about-text`}>
+                    {display(profile.aboutMe)}
+                </div>
+            </div>
             {interests && interests.length > 0 && (
-                <div>
-                    <strong>Interests:</strong>
-
-                    <div className="recommendation-card-interests">
-                        {interests.map((interest) => (
+                <div className={`${className}-interests`}>
+                    <span className={`${className}-title`}>🏷️ Interests</span>
+                    <div className={`${className}-interests-grid`}>
+                        {interests.slice(0, 5).map((interest) => (
                             <span
                                 key={interest.name}
                                 className="recommendation-card-tag"
@@ -267,15 +291,11 @@ function ProfileCard({
                     </div>
                 </div>
             )}
-
             {renderActionButton()}
 
             {/* Kept temporarily for existing ProfileCard usages. */}
             {setIsEditing && (
-                <button
-                    type="button"
-                    onClick={() => setIsEditing(true)}
-                >
+                <button type="button" onClick={() => setIsEditing(true)}>
                     Edit profile
                 </button>
             )}
