@@ -1,12 +1,9 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
-import ModalProvider from "./context/ModalProvider";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
-        <ModalProvider>
-            <App />
-        </ModalProvider>
+        <App />
     </React.StrictMode>,
 );

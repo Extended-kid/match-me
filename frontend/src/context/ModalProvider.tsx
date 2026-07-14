@@ -13,15 +13,17 @@ type ActiveModal =
 type ModalContextType = {
     openProfileModal: (userId: number) => void;
     closeModal: () => void;
+    onMessage?: (chatId: number) => void;
 };
 
 const ModalContext = createContext<ModalContextType | null>(null);
 
 type ModalProviderProps = {
     children: React.ReactNode;
+    onMessage?: (chatId: number) => void;
 };
 
-function ModalProvider({ children }: ModalProviderProps) {
+function ModalProvider({ children, onMessage }: ModalProviderProps) {
     const [activeModal, setActiveModal] = useState<ActiveModal>({
         type: null,
     });
@@ -47,6 +49,7 @@ function ModalProvider({ children }: ModalProviderProps) {
                 <UserProfileModal
                     userId={activeModal.userId}
                     onClose={closeModal}
+                    onMessage={onMessage}
                 />
             )}
         </ModalContext.Provider>

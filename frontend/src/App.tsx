@@ -5,6 +5,7 @@ import { socket } from "./socket";
 import Header from "./components/Header";
 import AuthForms from "./components/AuthForms";
 import Dashboard from "./components/Dashboard";
+import ModalProvider from "./context/ModalProvider";
 
 import RecommendationsPage from "./pages/RecommendationsPage";
 import ChatsPage from "./pages/ChatsPage";
@@ -25,6 +26,12 @@ function App() {
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
     const [profile, setProfile] = useState<Profile | null>(null);
     const [activePage, setActivePage] = useState<Page>("dashboard");
+    const [openChatId, setOpenChatId] = useState<number | null>(null);
+
+    function handleOpenChat(chatId: number) {
+        setOpenChatId(chatId);
+        setActivePage("chats");
+    }
 
     useEffect(() => {
         checkAuth();
@@ -82,6 +89,7 @@ function App() {
         setCurrentUser(null);
         setProfile(null);
         setActivePage("dashboard");
+        setOpenChatId(null);
     }
 
     function renderPage() {
@@ -109,7 +117,7 @@ function App() {
         }
 
         if (activePage === "chats") {
-            return <ChatsPage />;
+            return <ChatsPage openChatId={openChatId} />;
         }
 
         if (activePage === "interests") {
@@ -148,8 +156,9 @@ function App() {
                     onLogout={handleLogout}
                     onLoginClick={() => setIsAuthModalOpen(true)}
                 />
-
-                {renderPage()}
+                <ModalProvider onMessage={handleOpenChat}>
+                    {renderPage()}
+                </ModalProvider>
             </main>
 
             {!currentUser && isAuthModalOpen && (
