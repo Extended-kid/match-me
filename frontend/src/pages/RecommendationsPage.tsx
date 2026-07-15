@@ -58,9 +58,6 @@ function RecommendationsPage() {
 
     return (
         <section className="recommendations-page">
-            <button type="button" onClick={() => openProfileModal(5)}>
-                Open profile
-            </button>
             <h2>Recommendations</h2>
 
             <form className="lookup-form" onSubmit={handleLookup}>
