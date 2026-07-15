@@ -28,6 +28,7 @@ function ChatPreviewCard({
         });
 
     const className: string = "chat-preview-card";
+    
     async function loadProfilePictureData(userId: number) {
         try {
             const response = await fetch(`${API_URL}/users/${userId}/profile`, {
