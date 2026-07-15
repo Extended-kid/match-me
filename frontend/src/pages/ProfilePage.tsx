@@ -75,6 +75,7 @@ function ProfilePage({ profile, onProfileSaved }: ProfilePageProps) {
                 />
             )}
 
+            <div className="gender-preference-section">
             <h4>Gender Preference</h4>
             <form onSubmit={savePreferredGenders}>
                 <label>
@@ -87,7 +88,6 @@ function ProfilePage({ profile, onProfileSaved }: ProfilePageProps) {
                     />
                     Male
                 </label>
-                <br />
                 <label>
                     <input
                         type="checkbox"
@@ -98,7 +98,6 @@ function ProfilePage({ profile, onProfileSaved }: ProfilePageProps) {
                     />
                     Female
                 </label>
-                <br />
                 <label>
                     <input
                         type="checkbox"
@@ -109,9 +108,9 @@ function ProfilePage({ profile, onProfileSaved }: ProfilePageProps) {
                     />
                     Non-binary
                 </label>
-                <br />
                 <button type="submit">Save preferences</button>
             </form>
+            </div>
         </section>
     );
 }

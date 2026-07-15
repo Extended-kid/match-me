@@ -976,6 +976,69 @@ body {
     font-weight: 700;
 }
 
+.gender-preference-section {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    color: #111827;
+    width: 50%;
+    box-sizing: border-box;
+}
+
+.gender-preference-section h4 {
+    margin: 0 0 16px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #8ba0c0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.gender-preference-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gender-preference-section label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1a3555;
+    cursor: pointer;
+}
+
+.gender-preference-section input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.gender-preference-section button[type="submit"] {
+    margin-top: 8px;
+    width: fit-content;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.gender-preference-section button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5);
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+}
+
 /* =========================
    Recommendations Page
    ========================= */
