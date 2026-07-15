@@ -153,7 +153,9 @@ function App() {
 
     return (
         <>
-            <main className={`main ${activePage === "chats" ? "main-chats" : ""}`}>
+            <main
+                className={`main ${activePage === "chats" ? "main-chats" : ""}`}
+            >
                 <Header
                     title="Match Me"
                     user={currentUser}

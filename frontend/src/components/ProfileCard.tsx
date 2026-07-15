@@ -268,9 +268,7 @@ function ProfileCard({
                     <span className={`${className}-info-label`}>
                         LAST ACTIVE
                     </span>
-                    <span className={`${className}-info-value`}>
-                        -
-                    </span>
+                    <span className={`${className}-info-value`}>-</span>
                 </div>
             </div>
             <div className={`${className}-about`}>

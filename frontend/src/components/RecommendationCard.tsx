@@ -11,7 +11,9 @@ type RecommendationCardProps = {
 function RecommendationCard({ userId, onClick }: RecommendationCardProps) {
     const [profile, setProfile] = useState<Profile | null>(null);
     const [interests, setInterests] = useState<UserInterest[]>([]);
-    const [matchingInterests, setMatchingInterests] = useState<UserInterest[]>([]);
+    const [matchingInterests, setMatchingInterests] = useState<UserInterest[]>(
+        [],
+    );
 
     useEffect(() => {
         async function load() {

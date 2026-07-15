@@ -260,21 +260,33 @@ router.get("/:chatId/users", authMiddleware, async (req, res) => {
     if (chat.rows.length === 0)
         return res.status(404).json({ message: "Chat not found" });
 
-    const { user_one_id, user_two_id, user_one_name, user_two_name, user_one_picture_url, user_two_picture_url } =
-        chat.rows[0];
+    const {
+        user_one_id,
+        user_two_id,
+        user_one_name,
+        user_two_name,
+        user_one_picture_url,
+        user_two_picture_url,
+    } = chat.rows[0];
 
     return res.json({
         currentUser: {
             userId: currentUserId,
             userName:
                 currentUserId === user_one_id ? user_one_name : user_two_name,
-            userPictureUrl: currentUserId === user_one_id ? user_one_picture_url : user_two_picture_url,
+            userPictureUrl:
+                currentUserId === user_one_id
+                    ? user_one_picture_url
+                    : user_two_picture_url,
         },
         receiverUser: {
             userId: currentUserId === user_one_id ? user_two_id : user_one_id,
             userName:
                 currentUserId === user_one_id ? user_two_name : user_one_name,
-            userPictureUrl: currentUserId === user_one_id ? user_two_picture_url : user_one_picture_url,
+            userPictureUrl:
+                currentUserId === user_one_id
+                    ? user_two_picture_url
+                    : user_one_picture_url,
         },
     });
 });
