@@ -136,16 +136,22 @@ function ChatsList({
     return (
         <section className={classname}>
             <div className={`${classname}-content`}>
-                {chats.chats.map((chat) => (
-                    <ChatPreviewCard
-                        key={chat.chatId}
-                        chatId={chat.chatId}
-                        receiverUserId={chat.receiverUserId}
-                        lastMessage={chat.lastMessage}
-                        lastMessageTime={chat.lastMessageTime}
-                        onOpen={() => handleChatSelect(chat.chatId)}
-                    />
-                ))}
+                {chats.chats.length === 0 ? (
+                    <p className={`${classname}-empty`}>
+                        You have no chats yet
+                    </p>
+                ) : (
+                    chats.chats.map((chat) => (
+                        <ChatPreviewCard
+                            key={chat.chatId}
+                            chatId={chat.chatId}
+                            receiverUserId={chat.receiverUserId}
+                            lastMessage={chat.lastMessage}
+                            lastMessageTime={chat.lastMessageTime}
+                            onOpen={() => handleChatSelect(chat.chatId)}
+                        />
+                    ))
+                )}
             </div>
         </section>
     );

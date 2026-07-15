@@ -70,7 +70,6 @@ function Header({
                     ))}
                 </nav>
             )}
-            opened page: {activePage}
         </header>
     );
 }
