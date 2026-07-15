@@ -61,12 +61,12 @@ function ChatPreviewCard({
                 <div className={`${className}-content`}>
                     {profilePictureData.userPictureUrl ? (
                         <img
-                            className="profile-avatar"
+                            className="chat-message-avatar"
                             src={profilePictureData.userPictureUrl}
                             alt={`${profilePictureData.userName} profile`}
                         />
                     ) : (
-                        <div className="profile-avatar profile-avatar-placeholder">
+                        <div className="chat-message-avatar chat-message-avatar-placeholder">
                             {profilePictureData.userName
                                 .toString()
                                 .charAt(0)

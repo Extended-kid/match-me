@@ -117,7 +117,13 @@ function App() {
         }
 
         if (activePage === "chats") {
-            return <ChatsPage openChatId={openChatId} />;
+            return (
+                <ChatsPage
+                    currentUser={currentUser}
+                    openChatId={openChatId}
+                    onOpenChat={setOpenChatId}
+                />
+            );
         }
 
         if (activePage === "interests") {
@@ -147,7 +153,7 @@ function App() {
 
     return (
         <>
-            <main className="main">
+            <main className={`main ${activePage === "chats" ? "main-chats" : ""}`}>
                 <Header
                     title="Match Me"
                     user={currentUser}

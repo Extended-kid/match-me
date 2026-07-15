@@ -31,13 +31,13 @@ function ChatMessage({
                     <>
                         {senderPictureUrl ? (
                             <img
-                                className={`profile-avatar ${className}-avatar`}
+                                className={`${className}-avatar`}
                                 src={senderPictureUrl}
                                 alt={`${senderName} profile`}
                             />
                         ) : (
                             <div
-                                className={`profile-avatar profile-avatar-placeholder ${className}-avatar`}
+                                className={`${className}-avatar ${className}-avatar-placeholder`}
                             >
                                 {senderName
                                     .toString()
