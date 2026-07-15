@@ -16,18 +16,23 @@ type Chats = {
 
 type ChatsListProps = {
     currentUserId: number;
+    openChatId: number | null;
+    onChatSelect: (chatId: number) => void;
 };
 
-function ChatsList({ currentUserId }: ChatsListProps) {
+function ChatsList({
+    currentUserId,
+    openChatId,
+    onChatSelect,
+}: ChatsListProps) {
     const [chats, setChats] = useState<Chats>({
         chats: [],
     });
 
     const classname: string = "chats-list";
 
-    async function handleOpen(chatId: number) {
-        // Implement the logic to open the chat with the given chatId
-        console.log(`Opening chat with ID: ${chatId}`);
+    function handleChatSelect(chatId: number) {
+        onChatSelect(chatId);
     }
 
     async function loadChatData(chatId: number) {
@@ -107,7 +112,7 @@ function ChatsList({ currentUserId }: ChatsListProps) {
 
                     return {
                         chatId: chat.id,
-                        receiverUserId: receiverUserId,
+                        receiverUserId,
                         lastMessage: lastMessageData?.text ?? null,
                         lastMessageTime: lastMessageData?.created_at ?? null,
                     };
@@ -115,6 +120,10 @@ function ChatsList({ currentUserId }: ChatsListProps) {
             );
 
             setChats({ chats: loadedChats });
+
+            if (openChatId === null && loadedChats.length > 0) {
+                onChatSelect(loadedChats[0].chatId);
+            }
         } catch (error) {
             console.error("Failed to load chats:", error);
         }
@@ -122,21 +131,27 @@ function ChatsList({ currentUserId }: ChatsListProps) {
 
     useEffect(() => {
         loadChats(currentUserId);
-    }, [currentUserId]);
+    }, [currentUserId, openChatId]);
 
     return (
         <section className={classname}>
             <div className={`${classname}-content`}>
-                {chats.chats.map((chat) => (
-                    <ChatPreviewCard
-                        key={chat.chatId}
-                        chatId={chat.chatId}
-                        receiverUserId={chat.receiverUserId}
-                        lastMessage={chat.lastMessage}
-                        lastMessageTime={chat.lastMessageTime}
-                        onOpen={() => handleOpen(chat.chatId)}
-                    />
-                ))}
+                {chats.chats.length === 0 ? (
+                    <p className={`${classname}-empty`}>
+                        You have no chats yet
+                    </p>
+                ) : (
+                    chats.chats.map((chat) => (
+                        <ChatPreviewCard
+                            key={chat.chatId}
+                            chatId={chat.chatId}
+                            receiverUserId={chat.receiverUserId}
+                            lastMessage={chat.lastMessage}
+                            lastMessageTime={chat.lastMessageTime}
+                            onOpen={() => handleChatSelect(chat.chatId)}
+                        />
+                    ))
+                )}
             </div>
         </section>
     );

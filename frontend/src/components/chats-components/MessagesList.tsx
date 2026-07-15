@@ -36,12 +36,19 @@ function MessagesList({
         onLoadOlderMessages();
     }
 
-    useEffect(() => {
+    function scrollToBottom() {
         if (!messagesBodyRef.current) return;
-
         messagesBodyRef.current.scrollTop =
             messagesBodyRef.current.scrollHeight;
+    }
+
+    useEffect(() => {
+        scrollToBottom();
     }, [scrollToBottomTrigger]);
+
+    useEffect(() => {
+        scrollToBottom();
+    }, [messages.length]);
 
     return (
         <section className={className}>
