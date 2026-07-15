@@ -145,6 +145,24 @@ router.get("/:userId/card", authMiddleware, async (req, res) => {
 
         const interestsResult = await getUserInterestsById(targetUserId);
 
+        const matchingInterestsResult = await pool.query(
+    `SELECT
+        ui.id,
+        i.name,
+        i.category,
+        ui.importance,
+        ui.interest_type
+    FROM user_interests AS ui
+    JOIN interests AS i ON i.id = ui.interest_id
+    WHERE ui.user_id = $1
+        AND ui.interest_type = 'own'
+        AND ui.interest_id IN (
+            SELECT interest_id FROM user_interests
+            WHERE user_id = $2 AND interest_type = 'wanted'
+        )`,
+    [targetUserId, currentUserId],
+);
+
         if (interestsResult.rows.length === 0) {
             return res.status(404).json({
                 message: "User not found",
@@ -169,8 +187,9 @@ router.get("/:userId/card", authMiddleware, async (req, res) => {
         return res.json({
             profile: profileResult.rows[0],
             interests: interestsResult.rows,
-            relationshipStatus: relationshipStatus,
-            requestId: requestId,
+            matchingInterests: matchingInterestsResult.rows, // filtered — for card
+    relationshipStatus,
+    requestId,
         });
     } catch (error) {
         console.error("Failed to fetch recommendation card:", error);
