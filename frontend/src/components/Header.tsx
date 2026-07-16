@@ -8,6 +8,8 @@ type HeaderProps = {
     onPageChange: (page: Page) => void;
     onLogout: () => void;
     onLoginClick: () => void;
+    hasUnreadMessages: boolean;
+    onReadMessages: () => void;
 };
 
 const navItems: { page: Page; label: string }[] = [
@@ -27,11 +29,22 @@ function Header({
     onPageChange,
     onLogout,
     onLoginClick,
+    hasUnreadMessages,
+    onReadMessages,
 }: HeaderProps) {
+    function handlePageChange(page: Page) {
+        onPageChange(page);
+
+        if (page === "chats") {
+            onReadMessages();
+        }
+    }
+
     return (
         <header className="app-header">
             <div className="header-title-group">
                 <h1 className="title">{title}</h1>
+
                 <div className="user-info-row">
                     <p className="user-info">
                         {user
@@ -52,21 +65,27 @@ function Header({
                     )}
                 </div>
             </div>
+
             {user && (
                 <nav className="header-nav">
                     {navItems.map((item) => (
-                        <button
-                            key={item.page}
-                            className={
-                                activePage === item.page
-                                    ? "header-nav-button header-nav-button-active"
-                                    : "header-nav-button"
-                            }
-                            type="button"
-                            onClick={() => onPageChange(item.page)}
-                        >
-                            {item.label}
-                        </button>
+                        <div key={item.page} className="header-nav-item">
+                            <button
+                                className={
+                                    activePage === item.page
+                                        ? "header-nav-button header-nav-button-active"
+                                        : "header-nav-button"
+                                }
+                                type="button"
+                                onClick={() => handlePageChange(item.page)}
+                            >
+                                {item.label}
+
+                                {item.page === "chats" && hasUnreadMessages && (
+                                    <span className="header-chat-notification" />
+                                )}
+                            </button>
+                        </div>
                     ))}
                 </nav>
             )}
