@@ -1,6 +1,5 @@
-// ChatsPage.tsx placeholder component
 import ChatsList from "../components/chats-components/ChatsList";
-import { ChatUserData, Message, User } from "../types";
+import { ChatUserData, User } from "../types";
 import OpenedChat from "../components/chats-components/OpenedChat";
 import { useEffect, useState } from "react";
 import { API_URL } from "../api";
@@ -11,26 +10,68 @@ type ChatsPageProps = {
     onOpenChat: (chatId: number) => void;
 };
 
+type ChatUsersState = {
+    chatId: number;
+    currentUser: ChatUserData;
+    receiverUser: ChatUserData;
+};
+
 function ChatsPage({ currentUser, openChatId, onOpenChat }: ChatsPageProps) {
-    const [chatUsers, setChatUsers] = useState<{
-        currentUser: ChatUserData;
-        receiverUser: ChatUserData;
-    } | null>(null);
+    const [chatUsers, setChatUsers] = useState<ChatUsersState | null>(null);
 
     const className = "chats-page";
 
     useEffect(() => {
-        if (!openChatId) return;
-
-        async function loadChat() {
-            const res = await fetch(`${API_URL}/chats/${openChatId}/users`, {
-                credentials: "include",
-            });
-            const data = await res.json();
-            setChatUsers(data);
+        if (!openChatId) {
+            setChatUsers(null);
+            return;
         }
-        loadChat();
+
+        let isCancelled = false;
+        const requestedChatId = openChatId;
+
+        setChatUsers(null);
+
+        async function loadChatUsers() {
+            try {
+                const res = await fetch(
+                    `${API_URL}/chats/${requestedChatId}/users`,
+                    { credentials: "include" },
+                );
+
+                if (!res.ok) {
+                    return;
+                }
+
+                const data = await res.json();
+
+                if (isCancelled) {
+                    return;
+                }
+
+                setChatUsers({
+                    chatId: requestedChatId,
+                    currentUser: data.currentUser,
+                    receiverUser: data.receiverUser,
+                });
+            } catch (error) {
+                if (!isCancelled) {
+                    console.error("Failed to load chat users:", error);
+                }
+            }
+        }
+
+        loadChatUsers();
+
+        return () => {
+            isCancelled = true;
+        };
     }, [openChatId]);
+
+    const hasSyncedUsers =
+        openChatId !== null &&
+        chatUsers !== null &&
+        chatUsers.chatId === openChatId;
 
     return (
         <section className={className}>
@@ -42,16 +83,22 @@ function ChatsPage({ currentUser, openChatId, onOpenChat }: ChatsPageProps) {
                     onChatSelect={onOpenChat}
                 />
             </div>
+
             <div className={`${className}-main`}>
-                {openChatId && chatUsers ? (
+                {hasSyncedUsers ? (
                     <OpenedChat
+                        key={openChatId}
                         chatId={openChatId}
                         currentUser={chatUsers.currentUser}
                         receiverUser={chatUsers.receiverUser}
                     />
                 ) : (
                     <div className={`${className}-empty`}>
-                        <p>No chat selected</p>
+                        <p>
+                            {openChatId
+                                ? "Loading chat..."
+                                : "No chat selected"}
+                        </p>
                     </div>
                 )}
             </div>

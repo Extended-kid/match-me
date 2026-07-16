@@ -41,13 +41,15 @@ function SentRequestsList() {
             {requests.length === 0 ? (
                 <p>No sent requests</p>
             ) : (
-                requests.map((request) => (
-                    <SentRequestPreview
-                        key={request.id}
-                        request={request}
-                        onRequestDeleted={handleRequestDeleted}
-                    />
-                ))
+                <div className="sent-requests-list-scroll">
+                    {requests.map((request) => (
+                        <SentRequestPreview
+                            key={request.id}
+                            request={request}
+                            onRequestDeleted={handleRequestDeleted}
+                        />
+                    ))}
+                </div>
             )}
         </section>
     );

@@ -4,7 +4,6 @@ import { socket } from "./socket";
 
 import Header from "./components/Header";
 import AuthForms from "./components/AuthForms";
-import Dashboard from "./components/Dashboard";
 import ModalProvider from "./context/ModalProvider";
 
 import RecommendationsPage from "./pages/RecommendationsPage";
@@ -13,6 +12,7 @@ import InterestsPage from "./pages/InterestsPage";
 import PartnerPreferencesPage from "./pages/PartnerPreferencesPage";
 import ProfilePage from "./pages/ProfilePage";
 import TestPage from "./pages/TestPage";
+import Dashboard from "./pages/Dashboard";
 
 import type { User, Profile, Page } from "./types";
 
