@@ -11,6 +11,9 @@ type RecommendationCardProps = {
 function RecommendationCard({ userId, onClick }: RecommendationCardProps) {
     const [profile, setProfile] = useState<Profile | null>(null);
     const [interests, setInterests] = useState<UserInterest[]>([]);
+    const [matchingInterests, setMatchingInterests] = useState<UserInterest[]>(
+        [],
+    );
 
     useEffect(() => {
         async function load() {
@@ -32,6 +35,7 @@ function RecommendationCard({ userId, onClick }: RecommendationCardProps) {
 
                 setProfile(mapProfileResponseToProfile(data.profile));
                 setInterests(data.interests);
+                setMatchingInterests(data.matchingInterests);
             } catch (error) {
                 console.error("Failed to load recommendation card:", error);
             }
@@ -54,7 +58,7 @@ function RecommendationCard({ userId, onClick }: RecommendationCardProps) {
                 {profile.name ?? "Unknown"}, {profile.age ?? "?"}
             </p>
             <div className="recommendation-card-interests">
-                {interests.map((interest) => (
+                {matchingInterests.map((interest) => (
                     <span
                         key={interest.name}
                         className="recommendation-card-tag"

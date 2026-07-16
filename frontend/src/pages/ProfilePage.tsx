@@ -75,43 +75,42 @@ function ProfilePage({ profile, onProfileSaved }: ProfilePageProps) {
                 />
             )}
 
-            <h4>Gender Preference</h4>
-            <form onSubmit={savePreferredGenders}>
-                <label>
-                    <input
-                        type="checkbox"
-                        name="gender"
-                        value="Male"
-                        checked={preferredGenders.includes("Male")}
-                        onChange={() => toggleGender("Male")}
-                    />
-                    Male
-                </label>
-                <br />
-                <label>
-                    <input
-                        type="checkbox"
-                        name="gender"
-                        value="Female"
-                        checked={preferredGenders.includes("Female")}
-                        onChange={() => toggleGender("Female")}
-                    />
-                    Female
-                </label>
-                <br />
-                <label>
-                    <input
-                        type="checkbox"
-                        name="gender"
-                        value="Non-binary"
-                        checked={preferredGenders.includes("Non-binary")}
-                        onChange={() => toggleGender("Non-binary")}
-                    />
-                    Non-binary
-                </label>
-                <br />
-                <button type="submit">Save preferences</button>
-            </form>
+            <div className="gender-preference-section">
+                <h4>Gender Preference</h4>
+                <form onSubmit={savePreferredGenders}>
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="gender"
+                            value="Male"
+                            checked={preferredGenders.includes("Male")}
+                            onChange={() => toggleGender("Male")}
+                        />
+                        Male
+                    </label>
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="gender"
+                            value="Female"
+                            checked={preferredGenders.includes("Female")}
+                            onChange={() => toggleGender("Female")}
+                        />
+                        Female
+                    </label>
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="gender"
+                            value="Non-binary"
+                            checked={preferredGenders.includes("Non-binary")}
+                            onChange={() => toggleGender("Non-binary")}
+                        />
+                        Non-binary
+                    </label>
+                    <button type="submit">Save preferences</button>
+                </form>
+            </div>
         </section>
     );
 }
