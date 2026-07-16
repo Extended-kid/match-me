@@ -703,7 +703,7 @@ body {
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr);
     grid-template-rows: auto auto;
-    column-gap: 12px;
+    column-gap: 6px;
     row-gap: 4px;
     align-items: center;
     width: 100%;
@@ -717,9 +717,23 @@ body {
     grid-row: 1 / 3;
 }
 
-.chat-preview-card-message {
+.chat-preview-card-user-name {
     grid-column: 2;
-    grid-row: 1;
+    margin: 0;
+    font-size: medium;
+    letter-spacing: 0.5px;
+}
+
+.chat-preview-card-message-body {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+}
+
+.chat-preview-card-message {
     min-width: 0;
     margin: 0;
     overflow: hidden;
@@ -730,8 +744,8 @@ body {
 }
 
 .chat-preview-card-time {
-    grid-column: 2;
-    grid-row: 2;
+    margin-left: auto;
+    flex-shrink: 0;
     min-width: 0;
     overflow: hidden;
     font-size: 12px;

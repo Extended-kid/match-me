@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../../api";
+import { timeToHHMMOptionalDDMM } from "../../utils/timaFormatter";
 
 type ProfilePictureData = {
     userName: string;
@@ -74,10 +75,15 @@ function ChatPreviewCard({
                                 .toUpperCase() || "?"}
                         </div>
                     )}
-                    <p className={`${className}-message`}>{lastMessage}</p>
-                    <span className={`${className}-time`}>
-                        {lastMessageTime}
-                    </span>
+                    <h2 className={`${className}-user-name`}>
+                        {profilePictureData.userName}
+                    </h2>
+                    <div className={`${className}-message-body`}>
+                        <p className={`${className}-message`}>{lastMessage}</p>
+                        <span className={`${className}-time`}>
+                            {timeToHHMMOptionalDDMM(lastMessageTime)}
+                        </span>
+                    </div>
                 </div>
             </button>
         </section>
