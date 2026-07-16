@@ -1,3 +1,5 @@
+import { timeToHHMMOptionalDDMM } from "../../utils/timaFormatter";
+
 type ChatMessageProps = {
     senderName: string;
     senderPictureUrl: string | null;
@@ -53,7 +55,7 @@ function ChatMessage({
                                 </strong>
 
                                 <span className={`${className}-time`}>
-                                    {editedSendingTime}
+                                    {timeToHHMMOptionalDDMM(editedSendingTime)}
                                 </span>
                             </div>
                             <p className={`${className}-text`}>{messageText}</p>
