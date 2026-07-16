@@ -194,7 +194,7 @@ body {
     transform: translateY(-2px);
 }
 
-.header-nav-button:hover .header-chat-notification{
+.header-nav-button:hover .header-chat-notification {
     top: 3px;
     right: 3px;
 
