@@ -221,11 +221,20 @@ router.post("/:chatId/messages", authMiddleware, async (req, res) => {
             [targetChatId, currentUserId, messageText.trim()],
         );
 
+        const targetUserId =
+            chatUsers.user_one_id !== currentUserId
+                ? chatUsers.user_one_id
+                : chatUsers.user_two_id;
+
         const newMessage = message.rows[0];
 
         const io = req.app.get("io");
 
         io.to(`chat_${targetChatId}`).emit("new_message", newMessage);
+        io.to(`user_${targetUserId}`).emit("unread_messages_update", true);
+        io.to(`user_${currentUserId}`)
+            .to(`user_${targetUserId}`)
+            .emit("chat_preview_updated", newMessage);
 
         return res.status(201).json({
             chatMessage: newMessage,

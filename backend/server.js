@@ -57,6 +57,11 @@ const io = new Server(server, {
 io.on("connection", (socket) => {
     console.log("Socket connected:", socket.id);
 
+    socket.on("join_user", (userId) => {
+        socket.join(`user_${userId}`);
+        console.log(`Socket ${socket.id} joined user_${userId}`);
+    });
+
     socket.on("join_chat", (chatId) => {
         socket.join(`chat_${chatId}`);
         console.log(`Socket ${socket.id} joined chat_${chatId}`);

@@ -27,10 +27,20 @@ function App() {
     const [profile, setProfile] = useState<Profile | null>(null);
     const [activePage, setActivePage] = useState<Page>("dashboard");
     const [openChatId, setOpenChatId] = useState<number | null>(null);
+    const [hasUnreadMessages, setHasUnreadMessages] = useState<boolean>(false);
 
     function handleOpenChat(chatId: number) {
         setOpenChatId(chatId);
         setActivePage("chats");
+        setHasUnreadMessages(false);
+    }
+
+    function handlePageChange(page: Page) {
+        setActivePage(page);
+
+        if (page === "chats") {
+            setHasUnreadMessages(false);
+        }
     }
 
     useEffect(() => {
@@ -40,9 +50,25 @@ function App() {
     useEffect(() => {
         if (!currentUser) return;
 
+        const currentUserId = currentUser.id;
+
+        function handleConnect() {
+            socket.emit("join_user", currentUserId);
+        }
+
+        function handleUnreadMessageUpdate() {
+            setHasUnreadMessages(true);
+        }
+
+        socket.on("connect", handleConnect);
+        socket.on("unread_messages_update", handleUnreadMessageUpdate);
+
         socket.connect();
 
         return () => {
+            socket.off("connect", handleConnect);
+            socket.off("unread_messages_update", handleUnreadMessageUpdate);
+
             socket.disconnect();
         };
     }, [currentUser]);
@@ -90,6 +116,7 @@ function App() {
         setProfile(null);
         setActivePage("dashboard");
         setOpenChatId(null);
+        setHasUnreadMessages(false);
     }
 
     function renderPage() {
@@ -121,7 +148,7 @@ function App() {
                 <ChatsPage
                     currentUser={currentUser}
                     openChatId={openChatId}
-                    onOpenChat={setOpenChatId}
+                    onOpenChat={handleOpenChat}
                 />
             );
         }
@@ -152,44 +179,33 @@ function App() {
     }
 
     return (
-        <>
+        <ModalProvider>
             <main
-                className={`main ${activePage === "chats" ? "main-chats" : ""}`}
+                className={activePage === "chats" ? "main main-chats" : "main"}
             >
                 <Header
                     title="Match Me"
                     user={currentUser}
                     activePage={activePage}
-                    onPageChange={setActivePage}
+                    onPageChange={handlePageChange}
                     onLogout={handleLogout}
                     onLoginClick={() => setIsAuthModalOpen(true)}
+                    hasUnreadMessages={hasUnreadMessages}
+                    onReadMessages={() => setHasUnreadMessages(false)}
                 />
-                <ModalProvider onMessage={handleOpenChat}>
-                    {renderPage()}
-                </ModalProvider>
+
+                {renderPage()}
+
+                {isAuthModalOpen && (
+                    <AuthForms
+                        onLogin={() => {
+                            setIsAuthModalOpen(false);
+                            checkAuth();
+                        }}
+                    />
+                )}
             </main>
-
-            {!currentUser && isAuthModalOpen && (
-                <div className="modal-backdrop">
-                    <div className="modal">
-                        <button
-                            className="modal-close"
-                            type="button"
-                            onClick={() => setIsAuthModalOpen(false)}
-                        >
-                            ×
-                        </button>
-
-                        <AuthForms
-                            onLogin={() => {
-                                setIsAuthModalOpen(false);
-                                checkAuth();
-                            }}
-                        />
-                    </div>
-                </div>
-            )}
-        </>
+        </ModalProvider>
     );
 }
 

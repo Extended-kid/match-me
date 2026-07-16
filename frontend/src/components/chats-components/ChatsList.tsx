@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../../api";
+import { socket } from "../../socket";
 import ChatPreviewCard from "./СhatPreviewCard";
-import type { Chat } from "../../types";
+import type { Chat, Message } from "../../types";
 
 type ChatData = {
     chatId: number;
@@ -132,6 +133,41 @@ function ChatsList({
     useEffect(() => {
         loadChats(currentUserId);
     }, [currentUserId, openChatId]);
+
+    useEffect(() => {
+        function handleChatPreviewUpdate(message: Message) {
+            setChats((previous) => {
+                const updatedChat = previous.chats.find(
+                    (chat) => chat.chatId === message.chat_id,
+                );
+
+                if (!updatedChat) {
+                    return previous;
+                }
+
+                const otherChats = previous.chats.filter(
+                    (chat) => chat.chatId !== message.chat_id,
+                );
+
+                return {
+                    chats: [
+                        {
+                            ...updatedChat,
+                            lastMessage: message.text,
+                            lastMessageTime: message.created_at,
+                        },
+                        ...otherChats,
+                    ],
+                };
+            });
+        }
+
+        socket.on("chat_preview_updated", handleChatPreviewUpdate);
+
+        return () => {
+            socket.off("chat_preview_updated", handleChatPreviewUpdate);
+        };
+    });
 
     return (
         <section className={classname}>
