@@ -121,5 +121,13 @@ export async function getOrCreateChat(
     });
     const data = await response.json();
     if (!response.ok) throw new Error("Failed to create chat");
-    return { chatId: data.chat.id };
+
+    //robustness
+    const chatId = data?.chatId ?? data?.chat?.id ?? data?.id;
+
+    if (typeof chatId !== "number") {
+        throw new Error("Chat id missing in response");
+    }
+
+    return { chatId };
 }

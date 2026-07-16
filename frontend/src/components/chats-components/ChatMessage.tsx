@@ -1,4 +1,4 @@
-import { timeToHHMMOptionalDDMM } from "../../utils/timaFormatter";
+import { timeToHHMMOptionalDDMM } from "../../utils/timeFormatter";
 
 type ChatMessageProps = {
     senderName: string;

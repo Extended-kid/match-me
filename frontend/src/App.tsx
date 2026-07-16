@@ -179,7 +179,7 @@ function App() {
     }
 
     return (
-        <ModalProvider>
+        <ModalProvider onMessage={handleOpenChat}>
             <main
                 className={activePage === "chats" ? "main main-chats" : "main"}
             >

@@ -161,8 +161,14 @@ function ProfileCard({
         },
 
         message: async () => {
-            const { chatId } = await profileActions.getOrCreateChat(profile.id);
+            try {
+        const { chatId } = await profileActions.getOrCreateChat(profile.id);
+        if (typeof chatId === "number") {
             onMessage?.(chatId);
+        }
+    } catch (error) {
+        console.error("Failed to open chat:", error);
+    }
         },
 
         remove: async () => {

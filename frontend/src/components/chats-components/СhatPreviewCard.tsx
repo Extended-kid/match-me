@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../../api";
-import { timeToHHMMOptionalDDMM } from "../../utils/timaFormatter";
+import { timeToHHMMOptionalDDMM } from "../../utils/timeFormatter";
 
 type ProfilePictureData = {
     userName: string;
