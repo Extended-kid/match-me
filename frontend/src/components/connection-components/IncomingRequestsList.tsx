@@ -43,13 +43,15 @@ function IncomingRequestsList() {
             {requests.length === 0 ? (
                 <p>No Incoming requests</p>
             ) : (
-                requests.map((request) => (
-                    <IncomingRequestPreview
-                        key={request.id}
-                        request={request}
-                        onRequestHandled={handleRequestHandled}
-                    />
-                ))
+                <div className="incoming-requests-list-scroll">
+                    {requests.map((request) => (
+                        <IncomingRequestPreview
+                            key={request.id}
+                            request={request}
+                            onRequestHandled={handleRequestHandled}
+                        />
+                    ))}
+                </div>
             )}
         </section>
     );
