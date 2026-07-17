@@ -10,6 +10,7 @@ type ProfileCardProps = {
     relationshipStatus?: RelationshipStatus;
     requestId?: number | null;
     onMessage?: (chatId: number) => void;
+    showNotInterested?: boolean
 };
 
 type ProfileActionId =
@@ -36,6 +37,7 @@ function ProfileCard({
     relationshipStatus,
     requestId,
     onMessage,
+    showNotInterested
 }: ProfileCardProps) {
     const className = "profile-card";
 
@@ -311,9 +313,10 @@ function ProfileCard({
             )}
             {renderActionButton()}
 
+            {showNotInterested &&
             <div className={`${className}-action-button-container`}>
                 <button className={`${className}-not-interested-button`} onClick={confirmAction}>👎 Not Interested</button>
-            </div>
+            </div>}
 
             {/* Kept temporarily for existing ProfileCard usages. */}
             {setIsEditing && (

@@ -108,6 +108,7 @@ function RecommendationsPage() {
                 <UserProfileModal
                     userId={selectedUserId}
                     onClose={() => setSelectedUserId(null)}
+                    showNotInterested={true}
                 />
             )}
         </section>
