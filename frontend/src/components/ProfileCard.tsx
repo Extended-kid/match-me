@@ -303,6 +303,9 @@ function ProfileCard({
                 </div>
             )}
             {renderActionButton()}
+            <div className={`${className}-action-button-container`}>
+                <button className={`${className}-not-interested-button`}>👎 Not Interested</button>
+            </div>
 
             {/* Kept temporarily for existing ProfileCard usages. */}
             {setIsEditing && (
