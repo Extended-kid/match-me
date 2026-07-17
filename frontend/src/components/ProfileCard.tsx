@@ -11,6 +11,7 @@ type ProfileCardProps = {
     requestId?: number | null;
     onMessage?: (chatId: number) => void;
     showNotInterested?: boolean
+    onNotInterested?: (userId: number) => Promise<void> | void;
 };
 
 type ProfileActionId =
@@ -37,7 +38,8 @@ function ProfileCard({
     relationshipStatus,
     requestId,
     onMessage,
-    showNotInterested
+    showNotInterested,
+    onNotInterested
 }: ProfileCardProps) {
     const className = "profile-card";
 
@@ -223,11 +225,17 @@ function ProfileCard({
         );
     }
 
-    function confirmAction() {
-        let answer = confirm("Are you sure? We won't show you this card again.");
-        if (answer === true) {
-            return alert("Done")
-        }
+    async function confirmAction() {
+        const answer = confirm("Are you sure? We won't show you this card again.");
+    if (!answer) return;
+
+    try {
+        await onNotInterested?.(profile.id);
+        alert("Done");
+    } catch (error) {
+        console.error("Failed to dismiss recommendation:", error);
+        alert("Failed. Try again.");
+    }
     }
 
     return (
@@ -313,6 +321,7 @@ function ProfileCard({
             )}
             {renderActionButton()}
 
+            {/* 'Not interested' button */}
             {showNotInterested &&
             <div className={`${className}-action-button-container`}>
                 <button className={`${className}-not-interested-button`} onClick={confirmAction}>👎 Not Interested</button>
