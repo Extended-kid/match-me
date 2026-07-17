@@ -1,4 +1,6 @@
 export function timeToHHMMOptionalDDMM(time: string | null): string {
+    //console.log(new Date().toLocaleTimeString());
+    
     if (!time) return "Invalid time";
 
     const date = new Date(time);
