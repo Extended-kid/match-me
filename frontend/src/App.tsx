@@ -28,6 +28,8 @@ function App() {
     const [activePage, setActivePage] = useState<Page>("dashboard");
     const [openChatId, setOpenChatId] = useState<number | null>(null);
     const [hasUnreadMessages, setHasUnreadMessages] = useState<boolean>(false);
+    const [incomingRequestsCount, setIncomingRequestsCount] = useState(0);
+    const [connectionsUpdateTrigger, setConnectionsUpdateTrigger] = useState(0);
 
     function handleOpenChat(chatId: number) {
         setOpenChatId(chatId);
@@ -43,6 +45,31 @@ function App() {
         }
     }
 
+    function handleConnectionRequestsUpdated() {
+        console.log("Connection requests socket event received");
+
+        loadIncomingRequestsCount();
+        setConnectionsUpdateTrigger((previous) => previous + 1);
+    }
+
+    async function loadIncomingRequestsCount() {
+        try {
+            const response = await fetch(`${API_URL}/connections/incoming`, {
+                credentials: "include",
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to load IncomingRequests");
+            }
+
+            const data = await response.json();
+
+            setIncomingRequestsCount(data.requests.length);
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
     useEffect(() => {
         checkAuth();
     }, []);
@@ -51,6 +78,8 @@ function App() {
         if (!currentUser) return;
 
         const currentUserId = currentUser.id;
+
+        loadIncomingRequestsCount();
 
         function handleConnect() {
             socket.emit("join_user", currentUserId);
@@ -62,12 +91,20 @@ function App() {
 
         socket.on("connect", handleConnect);
         socket.on("unread_messages_update", handleUnreadMessageUpdate);
+        socket.on(
+            "connection_requests_updated",
+            handleConnectionRequestsUpdated,
+        );
 
         socket.connect();
 
         return () => {
             socket.off("connect", handleConnect);
             socket.off("unread_messages_update", handleUnreadMessageUpdate);
+            socket.off(
+                "connection_requests_updated",
+                handleConnectionRequestsUpdated,
+            );
 
             socket.disconnect();
         };
@@ -117,6 +154,7 @@ function App() {
         setActivePage("dashboard");
         setOpenChatId(null);
         setHasUnreadMessages(false);
+        setIncomingRequestsCount(0);
     }
 
     function renderPage() {
@@ -136,7 +174,11 @@ function App() {
         }
 
         if (activePage === "dashboard") {
-            return <Dashboard />;
+            return (
+                <Dashboard
+                    connectionsUpdateTrigger={connectionsUpdateTrigger}
+                />
+            );
         }
 
         if (activePage === "recommendations") {
@@ -171,7 +213,9 @@ function App() {
             return <TestPage />;
         }
 
-        return <Dashboard />;
+        return (
+            <Dashboard connectionsUpdateTrigger={connectionsUpdateTrigger} />
+        );
     }
 
     if (isLoading) {
@@ -192,6 +236,7 @@ function App() {
                     onLoginClick={() => setIsAuthModalOpen(true)}
                     hasUnreadMessages={hasUnreadMessages}
                     onReadMessages={() => setHasUnreadMessages(false)}
+                    incomingRequestsCount={incomingRequestsCount}
                 />
 
                 {renderPage()}

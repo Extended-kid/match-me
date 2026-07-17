@@ -168,11 +168,7 @@ body {
     position: relative;
 }
 
-.header-chat-button-container {
-    position: relative;
-}
-
-.header-chat-notification {
+.header-notification {
     position: absolute;
     top: 4px;
     right: 4px;
@@ -194,7 +190,7 @@ body {
     transform: translateY(-2px);
 }
 
-.header-nav-button:hover .header-chat-notification {
+.header-nav-button:hover .header-notification {
     top: 3px;
     right: 3px;
 

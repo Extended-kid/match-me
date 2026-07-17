@@ -3,7 +3,13 @@ import { API_URL } from "../../api";
 import { ConnectionRequest } from "../../types";
 import IncomingRequestPreview from "./IncomingRequestPreview";
 
-function IncomingRequestsList() {
+type IncomingRequestsListProps = {
+    connectionsUpdateTrigger: number;
+};
+
+function IncomingRequestsList({
+    connectionsUpdateTrigger,
+}: IncomingRequestsListProps) {
     const [requests, setRequests] = useState<ConnectionRequest[]>([]);
 
     useEffect(() => {
@@ -27,8 +33,9 @@ function IncomingRequestsList() {
                 console.error("Failed to get requests:", error);
             }
         }
+        console.log("IncomingRequestsList reload:", connectionsUpdateTrigger);
         loadRequestIds();
-    }, []);
+    }, [connectionsUpdateTrigger]);
 
     function handleRequestHandled(requestId: number) {
         setRequests((prevRequests) =>

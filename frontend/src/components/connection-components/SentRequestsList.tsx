@@ -3,7 +3,11 @@ import { API_URL } from "../../api";
 import type { ConnectionRequest } from "../../types";
 import SentRequestPreview from "./SentRequestPreview";
 
-function SentRequestsList() {
+type SentRequestsListProps = {
+    connectionsUpdateTrigger: number;
+};
+
+function SentRequestsList({ connectionsUpdateTrigger }: SentRequestsListProps) {
     const [requests, setRequests] = useState<ConnectionRequest[]>([]);
 
     useEffect(() => {
@@ -24,9 +28,9 @@ function SentRequestsList() {
                 console.error("Failed to get requests:", error);
             }
         }
-
+        console.log("SentRequestsList reload:", connectionsUpdateTrigger);
         loadRequests();
-    }, []);
+    }, [connectionsUpdateTrigger]);
 
     function handleRequestDeleted(requestId: number) {
         setRequests((prevRequests) =>

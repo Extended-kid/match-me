@@ -10,6 +10,7 @@ type HeaderProps = {
     onLoginClick: () => void;
     hasUnreadMessages: boolean;
     onReadMessages: () => void;
+    incomingRequestsCount: number;
 };
 
 const navItems: { page: Page; label: string }[] = [
@@ -31,6 +32,7 @@ function Header({
     onLoginClick,
     hasUnreadMessages,
     onReadMessages,
+    incomingRequestsCount,
 }: HeaderProps) {
     function handlePageChange(page: Page) {
         onPageChange(page);
@@ -65,6 +67,7 @@ function Header({
                     )}
                 </div>
             </div>
+            {incomingRequestsCount}
 
             {user && (
                 <nav className="header-nav">
@@ -82,8 +85,13 @@ function Header({
                                 {item.label}
 
                                 {item.page === "chats" && hasUnreadMessages && (
-                                    <span className="header-chat-notification" />
+                                    <span className="header-notification" />
                                 )}
+
+                                {item.page === "dashboard" &&
+                                    incomingRequestsCount > 0 && (
+                                        <span className="header-notification" />
+                                    )}
                             </button>
                         </div>
                     ))}

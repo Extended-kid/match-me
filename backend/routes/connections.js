@@ -5,6 +5,7 @@ import {
     getIncomingRequestUserIds,
     getIncomingRequests,
     getOutgoingRequests,
+    updateConnectionRequests,
 } from "../utils/connections.js";
 
 const router = express.Router();
@@ -68,11 +69,11 @@ router.post("/request/:targetId", authMiddleware, async (req, res) => {
             [currentUserId, targetUserId, false],
         );
 
-        const io = req.app.get("io");
-
         if (result.rows.length > 0) {
-            io.to(`user_${targetUserId}`).emit("connection_requests_updated");
+            const io = req.app.get("io");
+            updateConnectionRequests(io, currentUserId, targetUserId);
         }
+
         return res.status(201).json({
             message: "Request add successfully",
         });
@@ -110,12 +111,15 @@ router.delete("/request/:requestId", authMiddleware, async (req, res) => {
             });
         }
 
+        const deletedRequest = result.rows[0];
+
         const io = req.app.get("io");
 
-        const receiverId = result.rows[0].receiver_id;
-
-        io.to(`user_${receiverId}`).emit("connection_requests_updated");
-
+        updateConnectionRequests(
+            io,
+            deletedRequest.sender_id,
+            deletedRequest.receiver_id,
+        );
         return res.json({
             targetRequestId: result.rows[0],
             message: "Request deleted",
@@ -155,11 +159,15 @@ router.patch("/request/:requestId", authMiddleware, async (req, res) => {
             });
         }
 
+        const deletedRequest = result.rows[0];
+
         const io = req.app.get("io");
 
-        const receiverId = result.rows[0].receiver_id;
-
-        io.to(`user_${receiverId}`).emit("connection_requests_updated");
+        updateConnectionRequests(
+            io,
+            deletedRequest.sender_id,
+            deletedRequest.receiver_id,
+        );
 
         return res.json({
             message: "Request declined",
@@ -251,7 +259,7 @@ router.post("/accept/:userId", authMiddleware, async (req, res) => {
 
         const io = req.app.get("io");
 
-        io.to(`user_${targetUserId}`).emit("connection_requests_updated");
+        updateConnectionRequests(io, currentUserId, targetUserId);
 
         return res.status(201).json({
             message: `${targetUserId} connected`,
@@ -298,6 +306,10 @@ router.delete("/:userId", authMiddleware, async (req, res) => {
                 message: "Connection not found",
             });
         }
+
+        const io = req.app.get("io");
+
+        updateConnectionRequests(io, currentUserId, targetUserId);
 
         return res.status(200).json({
             message: `${targetUserId} disconnected`,
