@@ -9,7 +9,7 @@ type UserProfileModalProps = {
     userId: number;
     onClose: () => void;
     onMessage?: (chatId: number) => void;
-    showNotInterested?: boolean
+    showNotInterested?: boolean;
     onNotInterested?: (userId: number) => Promise<void> | void;
 };
 
@@ -22,7 +22,7 @@ function UserProfileModal({
     onClose,
     onMessage,
     showNotInterested,
-    onNotInterested
+    onNotInterested,
 }: UserProfileModalProps) {
     const [profile, setProfile] = useState<Profile | null>(null);
     const [interests, setInterests] = useState<UserInterest[]>([]);

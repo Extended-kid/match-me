@@ -23,19 +23,19 @@ function RecommendationsPage() {
     const CARDS_PER_PAGE = 3;
     const totalPages = Math.ceil(recommendedIds.length / CARDS_PER_PAGE);
 
-async function loadRecommendations() {
-    const response = await fetch(`${API_URL}/recommendations`, {
-        credentials: "include",
-    });
-    const data = await response.json();
-    if (response.ok) {
-        setRecommendedIds(data.userIds);
+    async function loadRecommendations() {
+        const response = await fetch(`${API_URL}/recommendations`, {
+            credentials: "include",
+        });
+        const data = await response.json();
+        if (response.ok) {
+            setRecommendedIds(data.userIds);
+        }
     }
-}
 
-useEffect(() => {
-    loadRecommendations();
-}, []);
+    useEffect(() => {
+        loadRecommendations();
+    }, []);
 
     async function handleLookup(event: SyntheticEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -51,10 +51,10 @@ useEffect(() => {
     }
 
     async function handleNotInterested(userId: number) {
-    await profileActions.dismissRecommendedUser(userId);
-    await loadRecommendations();
-    setSelectedUserId(null);
-}
+        await profileActions.dismissRecommendedUser(userId);
+        await loadRecommendations();
+        setSelectedUserId(null);
+    }
 
     return (
         <section className="recommendations-page">

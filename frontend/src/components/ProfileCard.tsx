@@ -10,7 +10,7 @@ type ProfileCardProps = {
     relationshipStatus?: RelationshipStatus;
     requestId?: number | null;
     onMessage?: (chatId: number) => void;
-    showNotInterested?: boolean
+    showNotInterested?: boolean;
     onNotInterested?: (userId: number) => Promise<void> | void;
 };
 
@@ -39,7 +39,7 @@ function ProfileCard({
     requestId,
     onMessage,
     showNotInterested,
-    onNotInterested
+    onNotInterested,
 }: ProfileCardProps) {
     const className = "profile-card";
 
@@ -226,16 +226,18 @@ function ProfileCard({
     }
 
     async function confirmAction() {
-        const answer = confirm("Are you sure? We won't show you this card again.");
-    if (!answer) return;
+        const answer = confirm(
+            "Are you sure? We won't show you this card again.",
+        );
+        if (!answer) return;
 
-    try {
-        await onNotInterested?.(profile.id);
-        alert("Done");
-    } catch (error) {
-        console.error("Failed to dismiss recommendation:", error);
-        alert("Failed. Try again.");
-    }
+        try {
+            await onNotInterested?.(profile.id);
+            alert("Done");
+        } catch (error) {
+            console.error("Failed to dismiss recommendation:", error);
+            alert("Failed. Try again.");
+        }
     }
 
     return (
@@ -322,10 +324,16 @@ function ProfileCard({
             {renderActionButton()}
 
             {/* 'Not interested' button */}
-            {showNotInterested &&
-            <div className={`${className}-action-button-container`}>
-                <button className={`${className}-not-interested-button`} onClick={confirmAction}>👎 Not Interested</button>
-            </div>}
+            {showNotInterested && (
+                <div className={`${className}-action-button-container`}>
+                    <button
+                        className={`${className}-not-interested-button`}
+                        onClick={confirmAction}
+                    >
+                        👎 Not Interested
+                    </button>
+                </div>
+            )}
 
             {/* Kept temporarily for existing ProfileCard usages. */}
             {setIsEditing && (

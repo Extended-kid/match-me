@@ -133,16 +133,19 @@ export async function getOrCreateChat(
 }
 
 export async function dismissRecommendedUser(userId: number) {
-const response = await fetch(`${API_URL}/recommendations/${userId}/dismiss`, {
-method: "POST",
-credentials: "include",
-});
+    const response = await fetch(
+        `${API_URL}/recommendations/${userId}/dismiss`,
+        {
+            method: "POST",
+            credentials: "include",
+        },
+    );
 
-const data = await response.json().catch(() => ({}));
+    const data = await response.json().catch(() => ({}));
 
-if (!response.ok) {
-throw new Error(data?.message || "Failed to dismiss recommendation");
-}
+    if (!response.ok) {
+        throw new Error(data?.message || "Failed to dismiss recommendation");
+    }
 
-return data;
+    return data;
 }
