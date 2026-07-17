@@ -221,6 +221,13 @@ function ProfileCard({
         );
     }
 
+    function confirmAction() {
+        let answer = confirm("Are you sure? We won't show you this card again.");
+        if (answer === true) {
+            return alert("Done")
+        }
+    }
+
     return (
         <div className="profile-summary">
             <div className={`${className}-header`}>
@@ -303,8 +310,9 @@ function ProfileCard({
                 </div>
             )}
             {renderActionButton()}
+
             <div className={`${className}-action-button-container`}>
-                <button className={`${className}-not-interested-button`}>👎 Not Interested</button>
+                <button className={`${className}-not-interested-button`} onClick={confirmAction}>👎 Not Interested</button>
             </div>
 
             {/* Kept temporarily for existing ProfileCard usages. */}
