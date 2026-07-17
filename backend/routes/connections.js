@@ -55,7 +55,7 @@ router.post("/request/:targetId", authMiddleware, async (req, res) => {
             });
         }
 
-        await pool.query(
+        const result = await pool.query(
             `INSERT INTO connection_requests (
                 sender_id,
                 receiver_id,
@@ -63,10 +63,16 @@ router.post("/request/:targetId", authMiddleware, async (req, res) => {
             )
             VALUES ($1, $2, $3)
             ON CONFLICT (sender_id,
-                receiver_id) DO NOTHING`,
+                receiver_id) DO NOTHING
+            RETURNING *`,
             [currentUserId, targetUserId, false],
         );
 
+        const io = req.app.get("io");
+
+        if (result.rows.length > 0) {
+            io.to(`user_${targetUserId}`).emit("connection_requests_updated");
+        }
         return res.status(201).json({
             message: "Request add successfully",
         });
@@ -103,6 +109,12 @@ router.delete("/request/:requestId", authMiddleware, async (req, res) => {
                 message: "Request not found",
             });
         }
+
+        const io = req.app.get("io");
+
+        const receiverId = result.rows[0].receiver_id;
+
+        io.to(`user_${receiverId}`).emit("connection_requests_updated");
 
         return res.json({
             targetRequestId: result.rows[0],
@@ -142,6 +154,12 @@ router.patch("/request/:requestId", authMiddleware, async (req, res) => {
                 message: "Request not found",
             });
         }
+
+        const io = req.app.get("io");
+
+        const receiverId = result.rows[0].receiver_id;
+
+        io.to(`user_${receiverId}`).emit("connection_requests_updated");
 
         return res.json({
             message: "Request declined",
@@ -230,6 +248,10 @@ router.post("/accept/:userId", authMiddleware, async (req, res) => {
              AND receiver_id = $2`,
             [targetUserId, currentUserId],
         );
+
+        const io = req.app.get("io");
+
+        io.to(`user_${targetUserId}`).emit("connection_requests_updated");
 
         return res.status(201).json({
             message: `${targetUserId} connected`,
