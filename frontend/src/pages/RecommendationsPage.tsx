@@ -4,6 +4,7 @@ import { API_URL } from "../api";
 import RecommendationCard from "../components/RecommendationCard";
 import { useModal } from "../context/ModalProvider";
 import UserProfileModal from "../components/UserProfileModal";
+import * as profileActions from "../api/profileActions";
 
 function display(value: string | number | null | undefined) {
     return value ?? "Not provided";
@@ -22,24 +23,17 @@ function RecommendationsPage() {
     const CARDS_PER_PAGE = 3;
     const totalPages = Math.ceil(recommendedIds.length / CARDS_PER_PAGE);
 
-    useEffect(() => {
-        async function loadRecommendations() {
-            try {
-                const response = await fetch(`${API_URL}/recommendations`, {
-                    credentials: "include",
-                });
-
-                const data = await response.json();
-
-                console.log("recommendations response:", data);
-
-                if (response.ok) {
-                    setRecommendedIds(data.userIds);
-                }
-            } catch (error) {
-                console.error("Failed to fetch recommendations:", error);
-            }
+    async function loadRecommendations() {
+        const response = await fetch(`${API_URL}/recommendations`, {
+            credentials: "include",
+        });
+        const data = await response.json();
+        if (response.ok) {
+            setRecommendedIds(data.userIds);
         }
+    }
+
+    useEffect(() => {
         loadRecommendations();
     }, []);
 
@@ -54,6 +48,12 @@ function RecommendationsPage() {
         }
 
         setSelectedUserId(parsedId);
+    }
+
+    async function handleNotInterested(userId: number) {
+        await profileActions.dismissRecommendedUser(userId);
+        await loadRecommendations();
+        setSelectedUserId(null);
     }
 
     return (
@@ -108,6 +108,8 @@ function RecommendationsPage() {
                 <UserProfileModal
                     userId={selectedUserId}
                     onClose={() => setSelectedUserId(null)}
+                    showNotInterested={true}
+                    onNotInterested={handleNotInterested}
                 />
             )}
         </section>

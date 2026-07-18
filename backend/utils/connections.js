@@ -92,3 +92,9 @@ export async function getRequestIdByUserIds(userAId, userBId) {
 
     return request.rows[0].id;
 }
+
+export function updateConnectionRequests(io, senderUserId, receiverUserId) {
+    io.to(`user_${senderUserId}`)
+        .to(`user_${receiverUserId}`)
+        .emit("connection_requests_updated");
+}
