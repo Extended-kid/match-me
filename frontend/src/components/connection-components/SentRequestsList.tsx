@@ -28,7 +28,6 @@ function SentRequestsList({ connectionsUpdateTrigger }: SentRequestsListProps) {
                 console.error("Failed to get requests:", error);
             }
         }
-        console.log("SentRequestsList reload:", connectionsUpdateTrigger);
         loadRequests();
     }, [connectionsUpdateTrigger]);
 

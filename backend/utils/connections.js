@@ -94,8 +94,6 @@ export async function getRequestIdByUserIds(userAId, userBId) {
 }
 
 export function updateConnectionRequests(io, senderUserId, receiverUserId) {
-    console.log("Emitting connection update:", senderUserId, receiverUserId);
-
     io.to(`user_${senderUserId}`)
         .to(`user_${receiverUserId}`)
         .emit("connection_requests_updated");

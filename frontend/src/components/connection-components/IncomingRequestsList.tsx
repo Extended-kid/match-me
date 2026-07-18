@@ -33,7 +33,6 @@ function IncomingRequestsList({
                 console.error("Failed to get requests:", error);
             }
         }
-        console.log("IncomingRequestsList reload:", connectionsUpdateTrigger);
         loadRequestIds();
     }, [connectionsUpdateTrigger]);
 

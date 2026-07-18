@@ -46,7 +46,6 @@ function App() {
     }
 
     function handleConnectionRequestsUpdated() {
-        console.log("Connection requests socket event received");
 
         loadIncomingRequestsCount();
         setConnectionsUpdateTrigger((previous) => previous + 1);
