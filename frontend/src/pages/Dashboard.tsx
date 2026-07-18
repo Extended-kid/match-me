@@ -5,13 +5,17 @@ import { API_URL } from "../api";
 import ProfileAvatar from "../components/ProfileAvatar";
 import { useModal } from "../context/ModalProvider";
 
+type DashboardProps = {
+    connectionsUpdateTrigger: number;
+};
+
 type FriendCard = {
     userId: number;
     name: string;
     profilePictureUrl: string | null;
 };
 
-function Dashboard() {
+function Dashboard({ connectionsUpdateTrigger }: DashboardProps) {
     const [friends, setFriends] = useState<FriendCard[]>([]);
     const [page, setPage] = useState(0);
     const { openProfileModal } = useModal();
@@ -52,7 +56,7 @@ function Dashboard() {
         }
 
         loadFriends();
-    }, []);
+    }, [connectionsUpdateTrigger]);
 
     useEffect(() => {
         if (totalPages === 0) {
@@ -114,11 +118,15 @@ function Dashboard() {
             </div>
 
             <div className="incoming-requests">
-                <IncomingRequestsList />
+                <IncomingRequestsList
+                    connectionsUpdateTrigger={connectionsUpdateTrigger}
+                />
             </div>
 
             <div className="sent-requests">
-                <SentRequestsList />
+                <SentRequestsList
+                    connectionsUpdateTrigger={connectionsUpdateTrigger}
+                />
             </div>
         </section>
     );

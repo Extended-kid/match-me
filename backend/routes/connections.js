@@ -5,6 +5,7 @@ import {
     getIncomingRequestUserIds,
     getIncomingRequests,
     getOutgoingRequests,
+    updateConnectionRequests,
 } from "../utils/connections.js";
 
 const router = express.Router();
@@ -55,7 +56,7 @@ router.post("/request/:targetId", authMiddleware, async (req, res) => {
             });
         }
 
-        await pool.query(
+        const result = await pool.query(
             `INSERT INTO connection_requests (
                 sender_id,
                 receiver_id,
@@ -63,9 +64,15 @@ router.post("/request/:targetId", authMiddleware, async (req, res) => {
             )
             VALUES ($1, $2, $3)
             ON CONFLICT (sender_id,
-                receiver_id) DO NOTHING`,
+                receiver_id) DO NOTHING
+            RETURNING *`,
             [currentUserId, targetUserId, false],
         );
+
+        if (result.rows.length > 0) {
+            const io = req.app.get("io");
+            updateConnectionRequests(io, currentUserId, targetUserId);
+        }
 
         return res.status(201).json({
             message: "Request add successfully",
@@ -104,6 +111,15 @@ router.delete("/request/:requestId", authMiddleware, async (req, res) => {
             });
         }
 
+        const deletedRequest = result.rows[0];
+
+        const io = req.app.get("io");
+
+        updateConnectionRequests(
+            io,
+            deletedRequest.sender_id,
+            deletedRequest.receiver_id,
+        );
         return res.json({
             targetRequestId: result.rows[0],
             message: "Request deleted",
@@ -142,6 +158,16 @@ router.patch("/request/:requestId", authMiddleware, async (req, res) => {
                 message: "Request not found",
             });
         }
+
+        const deletedRequest = result.rows[0];
+
+        const io = req.app.get("io");
+
+        updateConnectionRequests(
+            io,
+            deletedRequest.sender_id,
+            deletedRequest.receiver_id,
+        );
 
         return res.json({
             message: "Request declined",
@@ -231,6 +257,10 @@ router.post("/accept/:userId", authMiddleware, async (req, res) => {
             [targetUserId, currentUserId],
         );
 
+        const io = req.app.get("io");
+
+        updateConnectionRequests(io, currentUserId, targetUserId);
+
         return res.status(201).json({
             message: `${targetUserId} connected`,
         });
@@ -276,6 +306,10 @@ router.delete("/:userId", authMiddleware, async (req, res) => {
                 message: "Connection not found",
             });
         }
+
+        const io = req.app.get("io");
+
+        updateConnectionRequests(io, currentUserId, targetUserId);
 
         return res.status(200).json({
             message: `${targetUserId} disconnected`,
