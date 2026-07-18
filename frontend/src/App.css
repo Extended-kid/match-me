@@ -1473,6 +1473,25 @@ body {
     box-shadow: 0 6px 16px rgba(31, 139, 79, 0.55);
 }
 
+.profile-summary .profile-card-not-interested-button {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 40px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.profile-summary .profile-card-not-interested-button {
+    background: #8b1a1a;
+    color: white;
+}
+
+.profile-summary .profile-card-not-interested-button:hover {
+    background: #6e0f0f;
+}
+
 /* =========================
    Dashboard
    ========================= */
