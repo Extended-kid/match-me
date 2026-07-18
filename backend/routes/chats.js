@@ -35,7 +35,7 @@ router.get("/chat/:chatId", authMiddleware, async (req, res) => {
         const targetChatId = Number(req.params.chatId);
 
         if (Number.isNaN(targetChatId)) {
-            return res.status(404).json({
+            return res.status(400).json({
                 message: "Chat not found",
             });
         }
@@ -54,7 +54,25 @@ router.get("/chat/:chatId", authMiddleware, async (req, res) => {
             });
         }
 
-        return res.json(chat.rows[0]);
+        const unreadResult = await pool.query(
+            `SELECT COUNT(*)::int AS "unreadCount"
+                FROM messages m
+                LEFT JOIN chat_read_status crs
+                    ON crs.chat_id = m.chat_id
+                    AND crs.user_id = $2
+                WHERE m.chat_id = $1
+                AND m.sender_id <> $2
+                AND (
+                    crs.last_read_message_id IS NULL
+                    OR m.id > crs.last_read_message_id
+                )`,
+            [targetChatId, userId],
+        );
+
+        return res.json({
+            ...chat.rows[0],
+            unreadCount: unreadResult.rows[0].unreadCount,
+        });
     } catch (error) {
         console.error("Failed to laod chat:", error);
         return res.status(500).json({
@@ -110,6 +128,15 @@ router.post("/:userId", authMiddleware, async (req, res) => {
                 chat: existing.rows[0],
             });
         }
+        const newChat = chat.rows[0];
+
+        await pool.query(
+            `INSERT INTO chat_read_status (chat_id, user_id)
+                VALUES
+                    ($1, $2),
+                    ($1, $3)`,
+            [newChat.id, userOneId, userTwoId],
+        );
 
         return res.status(201).json({
             message: "Chat successfully created",
@@ -228,6 +255,14 @@ router.post("/:chatId/messages", authMiddleware, async (req, res) => {
 
         const newMessage = message.rows[0];
 
+        await pool.query(
+            `UPDATE chat_read_status
+                            SET last_read_message_id=$1
+                            WHERE chat_id=$2
+                            AND user_id=$3`,
+            [newMessage.id, newMessage.chatId, currentUserId],
+        );
+
         const io = req.app.get("io");
 
         io.to(`chat_${targetChatId}`).emit("new_message", newMessage);
@@ -244,6 +279,70 @@ router.post("/:chatId/messages", authMiddleware, async (req, res) => {
         console.error("Failed to send a message:", error);
         return res.status(500).json({
             message: "Failed to send a message",
+        });
+    }
+});
+
+// Read all messages in chat
+router.patch("/:chatId/read", authMiddleware, async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+        const targetChatId = Number(req.params.chatId);
+
+        if (Number.isNaN(targetChatId)) {
+            return res.status(400).json({
+                message: "Invalid chat id",
+            });
+        }
+
+        const chatUsers = await getChatUsers(targetChatId);
+
+        if (!chatUsers) {
+            return res.status(404).json({
+                message: "Chat not found",
+            });
+        }
+
+        if (
+            chatUsers.user_one_id !== currentUserId &&
+            chatUsers.user_two_id !== currentUserId
+        ) {
+            return res.status(403).json({
+                message: "You do not have access to this chat",
+            });
+        }
+
+        await pool.query(
+            `INSERT INTO chat_read_status (
+                chat_id,
+                user_id,
+                last_read_message_id
+            )
+            VALUES (
+                $1,
+                $2,
+                (
+                    SELECT id
+                    FROM messages
+                    WHERE chat_id = $1
+                    ORDER BY id DESC
+                    LIMIT 1
+                )
+            )
+            ON CONFLICT (chat_id, user_id)
+            DO UPDATE SET
+                last_read_message_id = EXCLUDED.last_read_message_id`,
+            [targetChatId, currentUserId],
+        );
+
+        return res.status(200).json({
+            message: "Messages marked as read",
+        });
+    } catch (error) {
+        console.error("Failed to mark messages as read:", error);
+
+        return res.status(500).json({
+            message: "Failed to mark messages as read",
         });
     }
 });

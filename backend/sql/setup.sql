@@ -91,6 +91,13 @@ CREATE TABLE user_dismiss_actions (
     CHECK(user_id != dismissed_user_id)
 );
 
+CREATE TABLE chat_read_status (
+    chat_id INTEGER NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    last_read_message_id INTEGER REFERENCES messages(id) ON DELETE SET NULL,
+    PRIMARY KEY (chat_id, user_id)
+);
+
 DO $$
 BEGIN
     IF NOT EXISTS (

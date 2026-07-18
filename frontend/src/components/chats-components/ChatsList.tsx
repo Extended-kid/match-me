@@ -1,15 +1,8 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../../api";
 import { socket } from "../../socket";
-import ChatPreviewCard from "./СhatPreviewCard";
-import type { Chat, Message } from "../../types";
-
-type ChatData = {
-    chatId: number;
-    receiverUserId: number;
-    lastMessage: string | null;
-    lastMessageTime: string | null;
-};
+import ChatPreviewCard from "./ChatPreviewCard";
+import type { Chat, ChatData, Message } from "../../types";
 
 type Chats = {
     chats: ChatData[];
@@ -32,7 +25,31 @@ function ChatsList({
 
     const classname: string = "chats-list";
 
-    function handleChatSelect(chatId: number) {
+    async function handleMarkAsReaded(chatId: number | null) {
+        if (!chatId) {
+            return;
+        }
+        try {
+            const response = await fetch(`${API_URL}/chats/${chatId}/read`, {
+                method: "PATCH",
+                credentials: "include",
+            });
+
+            if (!response.ok) {
+                return;
+            }
+
+            setChats((previous) => ({
+                chats: previous.chats.map((chat) =>
+                    chat.chatId === chatId ? { ...chat, unreadCount: 0 } : chat,
+                ),
+            }));
+        } catch (error) {
+            console.error("Failed to mark messages as read:", error);
+        }
+    }
+
+    async function handleChatSelect(chatId: number) {
         onChatSelect(chatId);
     }
 
@@ -116,6 +133,7 @@ function ChatsList({
                         receiverUserId,
                         lastMessage: lastMessageData?.text ?? null,
                         lastMessageTime: lastMessageData?.created_at ?? null,
+                        unreadCount: chatData.unreadCount,
                     };
                 }),
             );
@@ -135,6 +153,10 @@ function ChatsList({
     }, [currentUserId]);
 
     useEffect(() => {
+        handleMarkAsReaded(openChatId);
+    }, [openChatId]);
+
+    useEffect(() => {
         function handleChatPreviewUpdate(message: Message) {
             setChats((previous) => {
                 const updatedChat = previous.chats.find(
@@ -149,12 +171,19 @@ function ChatsList({
                     (chat) => chat.chatId !== message.chat_id,
                 );
 
+                const shouldIncreaseUnread =
+                    message.sender_id !== currentUserId &&
+                    message.chat_id !== openChatId;
+
                 return {
                     chats: [
                         {
                             ...updatedChat,
                             lastMessage: message.text,
                             lastMessageTime: message.created_at,
+                            unreadCount: shouldIncreaseUnread
+                                ? updatedChat.unreadCount + 1
+                                : updatedChat.unreadCount,
                         },
                         ...otherChats,
                     ],
@@ -167,7 +196,7 @@ function ChatsList({
         return () => {
             socket.off("chat_preview_updated", handleChatPreviewUpdate);
         };
-    });
+    }, [currentUserId, openChatId]);
 
     return (
         <section className={classname}>
@@ -180,11 +209,9 @@ function ChatsList({
                     chats.chats.map((chat) => (
                         <ChatPreviewCard
                             key={chat.chatId}
-                            chatId={chat.chatId}
-                            receiverUserId={chat.receiverUserId}
-                            lastMessage={chat.lastMessage}
-                            lastMessageTime={chat.lastMessageTime}
-                            onOpen={() => handleChatSelect(chat.chatId)}
+                            chatData={chat}
+                            onOpen={handleChatSelect}
+                            isActive={chat.chatId === openChatId}
                         />
                     ))
                 )}

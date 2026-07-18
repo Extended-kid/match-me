@@ -84,9 +84,11 @@ function Header({
                             >
                                 {item.label}
 
-                                {item.page === "chats" && hasUnreadMessages && (
-                                    <span className="header-notification" />
-                                )}
+                                {item.page === "chats" &&
+                                    hasUnreadMessages &&
+                                    activePage !== "chats" && (
+                                        <span className="header-notification" />
+                                    )}
 
                                 {item.page === "dashboard" &&
                                     incomingRequestsCount > 0 && (

@@ -49,6 +49,14 @@ export type Chat = {
     created_at: string;
 };
 
+export type ChatData = {
+    chatId: number;
+    receiverUserId: number;
+    lastMessage: string | null;
+    lastMessageTime: string | null;
+    unreadCount: number;
+};
+
 export type ChatUserData = {
     userId: number;
     userName: string;

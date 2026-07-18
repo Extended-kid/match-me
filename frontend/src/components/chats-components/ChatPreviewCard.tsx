@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../../api";
 import { timeToHHMMOptionalDDMM } from "../../utils/timeFormatter";
+import { ChatData } from "../../types";
 
 type ProfilePictureData = {
     userName: string;
@@ -8,20 +9,20 @@ type ProfilePictureData = {
 };
 
 type ChatPreviewCardProps = {
-    chatId: number;
-    receiverUserId: number;
-    lastMessage: string | null;
-    lastMessageTime: string | null;
+    chatData: ChatData;
     onOpen: (chatId: number) => void;
+    isActive: boolean;
 };
 
-function ChatPreviewCard({
-    chatId,
-    receiverUserId,
-    lastMessage,
-    lastMessageTime,
-    onOpen,
-}: ChatPreviewCardProps) {
+function ChatPreviewCard({ chatData, onOpen, isActive }: ChatPreviewCardProps) {
+    const {
+        chatId,
+        receiverUserId,
+        lastMessage,
+        lastMessageTime,
+        unreadCount,
+    } = chatData;
+
     const [profilePictureData, setProfilePictureData] =
         useState<ProfilePictureData>({
             userName: "?",
@@ -54,9 +55,15 @@ function ChatPreviewCard({
         loadProfilePictureData(receiverUserId);
     }, [receiverUserId]);
     return (
-        <section className={className}>
+        <section
+            className={`${className}${
+                unreadCount > 0 ? ` ${className}-unread` : ""
+            }`}
+        >
             <button
-                className={`${className}-button`}
+                className={`${className}-button${
+                    isActive ? ` ${className}-button-active` : ""
+                }`}
                 onClick={() => onOpen(chatId)}
                 type="button"
             >
@@ -78,11 +85,26 @@ function ChatPreviewCard({
                     <h2 className={`${className}-user-name`}>
                         {profilePictureData.userName}
                     </h2>
-                    <div className={`${className}-message-body`}>
-                        <p className={`${className}-message`}>{lastMessage}</p>
+
+                    <p className={`${className}-message`}>{lastMessage}</p>
+
+                    <div className={`${className}-message-meta`}>
                         <span className={`${className}-time`}>
                             {timeToHHMMOptionalDDMM(lastMessageTime)}
                         </span>
+
+                        {unreadCount > 0 && (
+                            <span
+                                className={`${className}-unread-count ${
+                                    unreadCount === 0
+                                        ? `${className}-unread-count-hidden`
+                                        : ""
+                                }`}
+                                aria-label={`${unreadCount} unread messages`}
+                            >
+                                {unreadCount > 99 ? "99+" : unreadCount}
+                            </span>
+                        )}
                     </div>
                 </div>
             </button>
