@@ -54,12 +54,72 @@ const io = new Server(server, {
     },
 });
 
+const onlineUsers = new Map();
+
+function addOnlineUser(userId, socketId) {
+    const userSockets = onlineUsers.get(userId) ?? new Set();
+    const becameOnline = userSockets.size === 0;
+
+    userSockets.add(socketId);
+    onlineUsers.set(userId, userSockets);
+
+    return becameOnline;
+}
+
+function removeOnlineUser(userId, socketId) {
+    const userSockets = onlineUsers.get(userId);
+
+    if (!userSockets) {
+        return false;
+    }
+
+    userSockets.delete(socketId);
+
+    if (userSockets.size === 0) {
+        onlineUsers.delete(userId);
+        return true;
+    }
+
+    return false;
+}
+
+function isUserOnline(userId) {
+    return onlineUsers.has(userId);
+}
+
 io.on("connection", (socket) => {
     console.log("Socket connected:", socket.id);
 
     socket.on("join_user", (userId) => {
+        socket.data.userId = userId;
+
+        const becameOnline = addOnlineUser(userId, socket.id);
+
         socket.join(`user_${userId}`);
+
+        if (becameOnline) {
+            io.to(`presence_${userId}`).emit("presence_update", {
+                userId,
+                isOnline: true,
+            });
+        }
+
         console.log(`Socket ${socket.id} joined user_${userId}`);
+    });
+
+    socket.on("subscribe_presence", (targetUserId) => {
+        socket.join(`presence_${targetUserId}`);
+
+        socket.emit("presence_update", {
+            userId: targetUserId,
+            isOnline: isUserOnline(targetUserId),
+        });
+
+        console.log(`Socket ${socket.id} joined presence_${targetUserId}`);
+    });
+
+    socket.on("unsubscribe_presence", (targetUserId) => {
+        socket.leave(`presence_${targetUserId}`);
     });
 
     socket.on("join_chat", (chatId) => {
@@ -73,6 +133,19 @@ io.on("connection", (socket) => {
     });
 
     socket.on("disconnect", () => {
+        const userId = socket.data.userId;
+
+        if (userId) {
+            const becameOffline = removeOnlineUser(userId, socket.id);
+
+            if (becameOffline) {
+                io.to(`presence_${userId}`).emit("presence_update", {
+                    userId,
+                    isOnline: false,
+                });
+            }
+        }
+
         console.log("Socket disconnected:", socket.id);
     });
 });

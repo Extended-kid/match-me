@@ -4,6 +4,7 @@ import * as profileActions from "../api/profileActions";
 
 type ProfileCardProps = {
     profile: Profile;
+    isOnline: boolean;
     setIsEditing?: (isEditing: boolean) => void;
     display: (value: string | number | null | undefined) => string | number;
     interests?: { name: string; importance: number }[];
@@ -32,6 +33,7 @@ type CurrentStatusConfig = {
 
 function ProfileCard({
     profile,
+    isOnline,
     setIsEditing,
     display,
     interests,
@@ -261,9 +263,19 @@ function ProfileCard({
                 )}
 
                 <div className={`${className}-header-content`}>
-                    <h2 className={`${className}-name`}>
-                        {display(profile.name)}
-                    </h2>
+                    <div className={`${className}-name-wrapper`}>
+                        <h2 className={`${className}-name`}>
+                            {display(profile.name)}
+                        </h2>
+                        <span
+                            className={
+                                isOnline
+                                    ? `${className}-status ${className}-status-online`
+                                    : `${className}-status ${className}-status-offline`
+                            }
+                        />
+                    </div>
+
                     <span className={`${className}-subtitle`}>
                         {profile.age != null && `${profile.age} years`}
                         {profile.age != null && profile.city && " · "}
