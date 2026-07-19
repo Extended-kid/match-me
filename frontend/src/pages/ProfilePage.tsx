@@ -22,15 +22,17 @@ function ProfilePage({ profile, onProfileSaved }: ProfilePageProps) {
     const showSummary = profile && profile.isComplete && !isEditing;
 
     function toggleGender(gender: string) {
-        setPreferredGenders((prev) =>
-            prev.includes(gender)
-                ? prev.filter((g) => g !== gender)
-                : [...prev, gender],
+        setPreferredGenders((currentGenders) =>
+            currentGenders.includes(gender)
+                ? currentGenders.filter(
+                      (currentGender) => currentGender !== gender,
+                  )
+                : [...currentGenders, gender],
         );
     }
 
-    async function savePreferredGenders(e: React.FormEvent) {
-        e.preventDefault();
+    async function savePreferredGenders(event: React.FormEvent) {
+        event.preventDefault();
         const response = await fetch(`${API_URL}/profile`, {
             method: "PUT",
             credentials: "include",
@@ -62,6 +64,7 @@ function ProfilePage({ profile, onProfileSaved }: ProfilePageProps) {
             {showSummary ? (
                 <ProfileCard
                     profile={profile}
+                    isOnline={true}
                     setIsEditing={setIsEditing}
                     display={display}
                 />
