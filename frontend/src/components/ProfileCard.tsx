@@ -11,12 +11,18 @@ type ProfileCardProps = {
     relationshipStatus?: RelationshipStatus;
     requestId?: number | null;
     onMessage?: (chatId: number) => void;
-    showNotInterested?: boolean;
     onNotInterested?: (userId: number) => Promise<void> | void;
 };
 
 type ProfileActionId =
-    "edit" | "connect" | "cancel" | "accept" | "decline" | "message" | "remove";
+    | "edit"
+    | "connect"
+    | "notInterested"
+    | "cancel"
+    | "accept"
+    | "decline"
+    | "message"
+    | "remove";
 
 type ProfileAction = {
     id: ProfileActionId;
@@ -31,6 +37,89 @@ type CurrentStatusConfig = {
     actions?: ProfileAction[];
 };
 
+const STATUS_CONFIG: Record<RelationshipStatus, CurrentStatusConfig> = {
+    own: {
+        label: "Your profile",
+        icon: "👤",
+        className: "own",
+        actions: [
+            {
+                id: "edit",
+                label: "✏️ Edit Profile",
+                type: "primary",
+            },
+        ],
+    },
+    recommended: {
+        label: "Recommended for you",
+        icon: "✨",
+        className: "recommended",
+        actions: [
+            {
+                id: "connect",
+                label: "💌 Connect",
+                type: "primary",
+            },
+            {
+                id: "notInterested",
+                label: "👎 Not Interested",
+                type: "secondary",
+            },
+        ],
+    },
+    request_sent: {
+        label: "Request sent",
+        icon: "📤",
+        className: "request-sent",
+        actions: [
+            {
+                id: "cancel",
+                label: "❌ Cancel Request",
+                type: "secondary",
+            },
+        ],
+    },
+    request_received: {
+        label: "Request received",
+        icon: "📥",
+        className: "request-received",
+        actions: [
+            {
+                id: "accept",
+                label: "✅ Accept",
+                type: "success",
+            },
+            {
+                id: "decline",
+                label: "❌ Decline",
+                type: "secondary",
+            },
+        ],
+    },
+    connected: {
+        label: "Connected",
+        icon: "💚",
+        className: "connected",
+        actions: [
+            {
+                id: "message",
+                label: "💬 Message",
+                type: "primary",
+            },
+            {
+                id: "remove",
+                label: "❌ Remove",
+                type: "secondary",
+            },
+        ],
+    },
+    none: {
+        label: "Not connected",
+        icon: "⚪",
+        className: "none",
+    },
+};
+
 function ProfileCard({
     profile,
     isOnline,
@@ -40,103 +129,22 @@ function ProfileCard({
     relationshipStatus,
     requestId,
     onMessage,
-    showNotInterested,
     onNotInterested,
 }: ProfileCardProps) {
     const className = "profile-card";
 
-    const statusConfig: Record<RelationshipStatus, CurrentStatusConfig> = {
-        own: {
-            label: "Your profile",
-            icon: "👤",
-            className: "own",
-            actions: [
-                {
-                    id: "edit",
-                    label: "✏️ Edit Profile",
-                    type: "primary",
-                },
-            ],
-        },
-        recommended: {
-            label: "Recommended for you",
-            icon: "✨",
-            className: "recommended",
-            actions: [
-                {
-                    id: "connect",
-                    label: "💌 Connect",
-                    type: "primary",
-                },
-            ],
-        },
-        request_sent: {
-            label: "Request sent",
-            icon: "📤",
-            className: "request-sent",
-            actions: [
-                {
-                    id: "cancel",
-                    label: "❌ Cancel Request",
-                    type: "secondary",
-                },
-            ],
-        },
-        request_received: {
-            label: "Request received",
-            icon: "📥",
-            className: "request-received",
-            actions: [
-                {
-                    id: "accept",
-                    label: "✅ Accept",
-                    type: "success",
-                },
-                {
-                    id: "decline",
-                    label: "❌ Decline",
-                    type: "secondary",
-                },
-            ],
-        },
-        connected: {
-            label: "Connected",
-            icon: "💚",
-            className: "connected",
-            actions: [
-                {
-                    id: "message",
-                    label: "💬 Message",
-                    type: "primary",
-                },
-                {
-                    id: "remove",
-                    label: "❌ Remove",
-                    type: "secondary",
-                },
-            ],
-        },
-        none: {
-            label: "Not connected",
-            icon: "⚪",
-            className: "none",
-        },
-    };
+    
 
     const [currentRelationshipStatus, setCurrentRelationshipStatus] = useState<
         RelationshipStatus | undefined
     >(relationshipStatus);
 
-    useEffect(() => {
-        setCurrentRelationshipStatus(relationshipStatus);
-    }, [relationshipStatus]);
-
     const currentStatusConfig = currentRelationshipStatus
-        ? statusConfig[currentRelationshipStatus]
+        ? STATUS_CONFIG[currentRelationshipStatus]
         : null;
 
     const actionHandlers: Record<ProfileActionId, () => void> = {
-        edit: () => console.log("edit"),
+        edit: () => setIsEditing?.(true),
 
         connect: async () => {
             await profileActions.sendConnectionRequest(profile.id);
@@ -155,6 +163,22 @@ function ProfileCard({
         accept: async () => {
             await profileActions.acceptConnectionRequest(profile.id);
             setCurrentRelationshipStatus("connected");
+        },
+
+        notInterested: async () => {
+            const isConfirmed = window.confirm(
+                "Are you sure? We won't show you this card again.",
+            );
+
+            if (!isConfirmed) {
+                return;
+            }
+
+            try {
+                await onNotInterested?.(profile.id);
+            } catch (error) {
+                console.error("Failed to dismiss recommendation:", error);
+            }
         },
 
         decline: async () => {
@@ -212,12 +236,19 @@ function ProfileCard({
         const actions = currentStatusConfig.actions;
 
         return (
-            <div className={`${className}-action-button-container`}>
+            <div
+                className={`${className}-action-button-container ${
+                    actions.length === 1
+                        ? `${className}-action-button-container-single`
+                        : ""
+                }`}
+            >
                 {actions.map((action) => (
                     <button
                         key={action.id}
                         type="button"
-                        className={`${className}-action-button ${className}-action-button-${action.type}`}
+                        className={`${className}-action-button
+                                     ${className}-action-button-${action.type}`}
                         onClick={actionHandlers[action.id]}
                     >
                         {action.label}
@@ -227,20 +258,9 @@ function ProfileCard({
         );
     }
 
-    async function confirmAction() {
-        const answer = confirm(
-            "Are you sure? We won't show you this card again.",
-        );
-        if (!answer) return;
-
-        try {
-            await onNotInterested?.(profile.id);
-            alert("Done");
-        } catch (error) {
-            console.error("Failed to dismiss recommendation:", error);
-            alert("Failed. Try again.");
-        }
-    }
+    useEffect(() => {
+        setCurrentRelationshipStatus(relationshipStatus);
+    }, [relationshipStatus]);
 
     return (
         <div className="profile-summary">
@@ -334,25 +354,6 @@ function ProfileCard({
                 </div>
             )}
             {renderActionButton()}
-
-            {/* 'Not interested' button */}
-            {showNotInterested && (
-                <div className={`${className}-action-button-container`}>
-                    <button
-                        className={`${className}-not-interested-button`}
-                        onClick={confirmAction}
-                    >
-                        👎 Not Interested
-                    </button>
-                </div>
-            )}
-
-            {/* Kept temporarily for existing ProfileCard usages. */}
-            {setIsEditing && (
-                <button type="button" onClick={() => setIsEditing(true)}>
-                    Edit profile
-                </button>
-            )}
         </div>
     );
 }
