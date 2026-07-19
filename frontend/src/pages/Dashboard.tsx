@@ -25,34 +25,40 @@ function Dashboard({ connectionsUpdateTrigger }: DashboardProps) {
 
     useEffect(() => {
         async function loadFriends() {
-            const res = await fetch(`${API_URL}/connections`, {
+            const connectionsResponse = await fetch(`${API_URL}/connections`, {
                 credentials: "include",
             });
-            if (!res.ok) return;
+            if (!connectionsResponse.ok) return;
 
-            const data = await res.json();
+            const connectionsData = await connectionsResponse.json();
 
-            const profiles = await Promise.all(
-                (data.connectedUsers ?? []).map(async (userId: number) => {
-                    const pRes = await fetch(
-                        `${API_URL}/users/${userId}/profile`,
-                        {
-                            credentials: "include",
-                        },
-                    );
-                    if (!pRes.ok) return null;
+            const friendCards = await Promise.all(
+                (connectionsData.connectedUsers ?? []).map(
+                    async (userId: number) => {
+                        const userResponse = await fetch(
+                            `${API_URL}/users/${userId}`,
+                            {
+                                credentials: "include",
+                            },
+                        );
+                        if (!userResponse.ok) return null;
 
-                    const pData = await pRes.json();
-                    return {
-                        userId,
-                        name: pData.profile?.displayName ?? "?",
-                        profilePictureUrl:
-                            pData.profile?.profilePictureUrl ?? null,
-                    } as FriendCard;
-                }),
+                        const userData = await userResponse.json();
+                        return {
+                            userId,
+                            name: userData.user?.displayName ?? "?",
+                            profilePictureUrl:
+                                userData.user?.profilePictureUrl ?? null,
+                        } as FriendCard;
+                    },
+                ),
             );
 
-            setFriends(profiles.filter((f): f is FriendCard => f !== null));
+            setFriends(
+                friendCards.filter(
+                    (friend): friend is FriendCard => friend !== null,
+                ),
+            );
         }
 
         loadFriends();
@@ -81,7 +87,7 @@ function Dashboard({ connectionsUpdateTrigger }: DashboardProps) {
                 <button
                     type="button"
                     className="carousel-arrow"
-                    onClick={() => setPage((p) => p - 1)}
+                    onClick={() => setPage((previousPage) => previousPage - 1)}
                     disabled={page === 0}
                 >
                     ‹
@@ -110,7 +116,7 @@ function Dashboard({ connectionsUpdateTrigger }: DashboardProps) {
                 <button
                     type="button"
                     className="carousel-arrow"
-                    onClick={() => setPage((p) => p + 1)}
+                    onClick={() => setPage((previousPage) => previousPage + 1)}
                     disabled={page >= totalPages - 1 || totalPages === 0}
                 >
                     ›

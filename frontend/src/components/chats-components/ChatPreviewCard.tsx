@@ -36,7 +36,7 @@ function ChatPreviewCard({ chatData, onOpen, isActive }: ChatPreviewCardProps) {
 
     async function loadProfilePictureData(userId: number) {
         try {
-            const response = await fetch(`${API_URL}/users/${userId}/profile`, {
+            const response = await fetch(`${API_URL}/users/${userId}`, {
                 credentials: "include",
             });
 
@@ -47,8 +47,8 @@ function ChatPreviewCard({ chatData, onOpen, isActive }: ChatPreviewCardProps) {
             const data = await response.json();
 
             setProfilePictureData({
-                userName: data.profile.displayName || "?",
-                userPictureUrl: data.profile.profilePictureUrl || null,
+                userName: data.user.displayName || "?",
+                userPictureUrl: data.user.profilePictureUrl || null,
             });
         } catch (error) {
             console.error("Failed to load profile picture data:", error);

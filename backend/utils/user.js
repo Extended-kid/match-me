@@ -17,10 +17,26 @@ export async function getUserProfileById(userId) {
                 gender,
                 profile_picture_url AS "profilePictureUrl",
                 about_me AS "aboutMe",
-                is_complete AS "isComplete"
+                is_complete AS "isComplete",
+                preferred_genders AS "preferredGenders"
             FROM profiles
             WHERE user_id = $1
               AND is_complete = true`,
+        [userId],
+    );
+}
+
+export async function getUserInfoById(userId) {
+    return pool.query(
+        `SELECT
+                users.id,
+                profiles.display_name AS "displayName",
+                profiles.profile_picture_url AS "profilePictureUrl"
+            FROM users
+            JOIN profiles
+                ON profiles.user_id = users.id
+            WHERE users.id = $1
+              AND profiles.is_complete = true`,
         [userId],
     );
 }
