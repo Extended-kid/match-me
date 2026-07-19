@@ -4,6 +4,7 @@ import type { Profile, RelationshipStatus, UserInterest } from "../types";
 import { mapProfileResponseToProfile } from "../utils/mappers";
 import ProfileCard from "./ProfileCard";
 import { createPortal } from "react-dom";
+import { socket } from "../socket";
 
 type UserProfileModalProps = {
     userId: number;
@@ -29,6 +30,7 @@ function UserProfileModal({
     const [relationshipStatus, setRelationshipStatus] =
         useState<RelationshipStatus>("none");
     const [requestId, setRequestId] = useState<number | null>(null);
+    const [isOnline, setIsOnline] = useState(false);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
@@ -62,6 +64,25 @@ function UserProfileModal({
         load();
     }, [userId]);
 
+    useEffect(() => {
+        function handlePresenceUpdate(data: {
+            userId: number;
+            isOnline: boolean;
+        }) {
+            if (data.userId === userId) {
+                setIsOnline(data.isOnline);
+            }
+        }
+
+        socket.on("presence_update", handlePresenceUpdate);
+        socket.emit("subscribe_presence", userId);
+
+        return () => {
+            socket.emit("unsubscribe_presence", userId);
+            socket.off("presence_update", handlePresenceUpdate);
+        };
+    }, [userId]);
+
     return createPortal(
         <div className="modal-backdrop" onClick={onClose}>
             <div className="modal" onClick={(e) => e.stopPropagation()}>
@@ -74,6 +95,7 @@ function UserProfileModal({
                 {profile && (
                     <ProfileCard
                         profile={profile}
+                        isOnline={isOnline}
                         display={display}
                         interests={interests}
                         relationshipStatus={relationshipStatus}

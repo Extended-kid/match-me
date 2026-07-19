@@ -89,6 +89,9 @@ function App() {
         }
 
         socket.on("connect", handleConnect);
+
+        
+
         socket.on("unread_messages_update", handleUnreadMessageUpdate);
         socket.on(
             "connection_requests_updated",

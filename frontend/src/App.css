@@ -739,10 +739,7 @@ body {
 }
 
 .chat-preview-card-user-name {
-    grid-column: 2;
-    grid-row: 1;
-
-    min-width: 0;
+    
     margin: 0;
     font-size: medium;
     letter-spacing: 0.5px;
@@ -750,6 +747,32 @@ body {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+}
+
+.chat-preview-card-user-name-wrapper {
+    display: flex;
+    align-items: center;
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+}
+
+.chat-preview-card-status {
+    width: 10px;
+    height: 10px;
+
+    margin-left: 6px;
+
+    border-radius: 50%;
+}
+
+.chat-preview-card-status-online {
+    background: #22c55e;
+}
+
+.chat-preview-card-status-offline {
+    background: #9ca3af;
 }
 
 .chat-preview-card-message {
@@ -1336,11 +1359,36 @@ body {
     align-items: flex-start;
 }
 
+.profile-card-name-wrapper {
+    display: flex;
+    align-items: center;
+    
+    margin-top: 0px;
+    margin-bottom: 4px;
+}
+
 .profile-card-name {
     font-size: 22px;
     font-weight: 900;
-    margin-top: 0px;
-    margin-bottom: 8px;
+    margin: 0;
+}
+
+.profile-card-status {
+    width: 10px;
+    height: 10px;
+
+    margin-left: 4px;
+
+    border: 3px solid white;
+    border-radius: 50%;
+}
+
+.profile-card-status-online {
+    background: #22c55e;
+}
+
+.profile-card-status-offline {
+    background: #9ca3af;
 }
 
 .profile-card-subtitle {
