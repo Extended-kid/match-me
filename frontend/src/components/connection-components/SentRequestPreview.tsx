@@ -9,18 +9,25 @@ type SentRequestPreviewProps = {
     onRequestDeleted: (requestId: number) => void;
 };
 
+type RequestUserPreview = {
+    name: string;
+    profilePictureUrl: string | null;
+};
+
 function SentRequestPreview({
     request,
     onRequestDeleted,
 }: SentRequestPreviewProps) {
     const className = "sent-request-preview";
-    const [profile, setProfile] = useState<Profile | null>(null);
+    const [userPreview, setUserPreview] = useState<RequestUserPreview | null>(
+        null,
+    );
 
     useEffect(() => {
         async function loadUserProfile() {
             try {
                 const response = await fetch(
-                    `${API_URL}/users/${request.userId}/profile`,
+                    `${API_URL}/users/${request.userId}`,
                     { credentials: "include" },
                 );
 
@@ -30,7 +37,10 @@ function SentRequestPreview({
 
                 const data = await response.json();
 
-                setProfile(mapProfileResponseToProfile(data.profile));
+                setUserPreview({
+                    name: data.user.displayName,
+                    profilePictureUrl: data.user.profilePictureUrl,
+                });
             } catch (error) {
                 console.error("Failed to load request user profile:", error);
             }
@@ -63,13 +73,13 @@ function SentRequestPreview({
         <div className={className}>
             <div className={`${className}-content`}>
                 <ProfileAvatar
-                    userName={profile?.name ?? "?"}
-                    userPictureUrl={profile?.profilePictureUrl ?? null}
+                    userName={userPreview?.name ?? "?"}
+                    userPictureUrl={userPreview?.profilePictureUrl ?? null}
                     className={`${className}-avatar`}
                 />
 
                 <span className={`${className}-name`}>
-                    {profile?.name ?? "Loading..."}
+                    {userPreview?.name ?? "Loading..."}
                 </span>
 
                 <button type="button" onClick={handleCancelRequest}>
