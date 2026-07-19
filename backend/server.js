@@ -6,6 +6,7 @@ import http from "http";
 import { Server } from "socket.io";
 
 import authRoutes from "./routes/auth.js";
+import meRoutes from "./routes/me.js";
 import profileRoutes from "./routes/profile.js";
 import userInterestsRoutes from "./routes/userInterests.js";
 import interestsRoutes from "./routes/interests.js";
@@ -36,6 +37,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
+app.use("/api/me", meRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/interests", interestsRoutes);
 app.use("/api/me/interests", userInterestsRoutes);
