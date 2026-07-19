@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { API_URL } from "../../api";
 import { timeToHHMMOptionalDDMM } from "../../utils/timeFormatter";
 import { ChatData } from "../../types";
+import { socket } from "../../socket";
 
 type ProfilePictureData = {
     userName: string;
@@ -22,6 +23,8 @@ function ChatPreviewCard({ chatData, onOpen, isActive }: ChatPreviewCardProps) {
         lastMessageTime,
         unreadCount,
     } = chatData;
+
+    const [isOnline, setIsOnline] = useState(false);
 
     const [profilePictureData, setProfilePictureData] =
         useState<ProfilePictureData>({
@@ -54,6 +57,26 @@ function ChatPreviewCard({ chatData, onOpen, isActive }: ChatPreviewCardProps) {
     useEffect(() => {
         loadProfilePictureData(receiverUserId);
     }, [receiverUserId]);
+
+    useEffect(() => {
+        function handlePresenceUpdate(data: {
+            userId: number;
+            isOnline: boolean;
+        }) {
+            if (data.userId === receiverUserId) {
+                setIsOnline(data.isOnline);
+            }
+        }
+
+        socket.on("presence_update", handlePresenceUpdate);
+        socket.emit("subscribe_presence", receiverUserId);
+
+        return () => {
+            socket.emit("unsubscribe_presence", receiverUserId);
+            socket.off("presence_update", handlePresenceUpdate);
+        };
+    }, [receiverUserId]);
+
     return (
         <section
             className={`${className}${
@@ -82,9 +105,18 @@ function ChatPreviewCard({ chatData, onOpen, isActive }: ChatPreviewCardProps) {
                                 .toUpperCase() || "?"}
                         </div>
                     )}
-                    <h2 className={`${className}-user-name`}>
-                        {profilePictureData.userName}
-                    </h2>
+                    <div className={`${className}-user-name-wrapper`}>
+                        <h2 className={`${className}-user-name`}>
+                            {profilePictureData.userName}
+                        </h2>
+                        <span
+                            className={
+                                isOnline
+                                    ? `${className}-status ${className}-status-online`
+                                    : `${className}-status ${className}-status-offline`
+                            }
+                        />
+                    </div>
 
                     <p className={`${className}-message`}>{lastMessage}</p>
 

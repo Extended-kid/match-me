@@ -69,8 +69,6 @@ function UserProfileModal({
             userId: number;
             isOnline: boolean;
         }) {
-            console.log("Presence update received:", data);
-
             if (data.userId === userId) {
                 setIsOnline(data.isOnline);
             }
