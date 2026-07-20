@@ -305,18 +305,12 @@ router.delete("/:userId", authMiddleware, async (req, res) => {
             return res.status(404).json({ message: "Connection not found" });
         }
 
-        const chatResult = await client.query(
-            "SELECT id FROM chats WHERE user_one_id = $1 AND user_two_id = $2",
+        const deletedChatResult = await client.query(
+            "DELETE FROM chats WHERE user_one_id = $1 AND user_two_id = $2 RETURNING id",
             [userOneId, userTwoId],
         );
 
-        const deletedChatId = chatResult.rows[0]?.id ?? null;
-
-        if (deletedChatId !== null) {
-            await client.query("DELETE FROM chats WHERE id = $1", [
-                deletedChatId,
-            ]);
-        }
+        const deletedChatId = deletedChatResult.rows[0]?.id ?? null;
 
         await client.query("COMMIT");
 

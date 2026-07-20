@@ -423,11 +423,6 @@ router.delete("/:chatId", authMiddleware, async (req, res) => {
             return res.status(403).json({ error: "Forbidden" });
         }
 
-        // delete dependent rows first (avoid FK constraint issues)
-        await pool.query("DELETE FROM messages WHERE chat_id = $1", [chatId]);
-        await pool.query("DELETE FROM chat_read_status WHERE chat_id = $1", [
-            chatId,
-        ]);
         await pool.query("DELETE FROM chats WHERE id = $1", [chatId]);
 
         const io = req.app.get("io");
