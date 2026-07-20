@@ -121,6 +121,12 @@ function ChatsList({
             const loadedChats = await Promise.all(
                 data.chats.map(async (chat: Chat) => {
                     const chatData = await loadChatData(chat.id);
+                    
+                    if (!chatData) {
+                        console.log(`Missing chat data for chat ID: ${chat.id}`);
+                        return null;
+                    }
+
                     const lastMessageData = await loadLastMessageData(chat.id);
 
                     const receiverUserId =
