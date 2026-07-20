@@ -202,8 +202,22 @@ function ProfileCard({
         },
 
         remove: async () => {
-            await profileActions.deleteUserFromConnections(profile.id);
-            setCurrentRelationshipStatus("none");
+            const confirmed = window.confirm("Remove connection?");
+            if (!confirmed) return;
+
+            try {
+                await profileActions.deleteUserFromConnections(profile.id);
+                setCurrentRelationshipStatus("none");
+
+                const { chatId } = await profileActions.getOrCreateChat(
+                    profile.id,
+                );
+                if (chatId) {
+                    await profileActions.deleteChat(chatId);
+                }
+            } catch (err) {
+                console.error(err);
+            }
         },
     };
 

@@ -399,4 +399,42 @@ router.get("/:chatId/users", authMiddleware, async (req, res) => {
     });
 });
 
+// delete chat
+router.delete("/:chatId", authMiddleware, async (req, res) => {
+    const chatId = Number(req.params.chatId);
+    const userId = req.user.id;
+
+    if (Number.isNaN(chatId)) {
+        return res.status(400).json({ error: "Invalid chat id" });
+    }
+
+    try {
+        const participants = await pool.query(
+            "SELECT user_one_id, user_two_id FROM chats WHERE id = $1",
+            [chatId],
+        );
+
+        if (!participants.rowCount) {
+            return res.status(404).json({ error: "Not found" });
+        }
+
+        const { user_one_id, user_two_id } = participants.rows[0];
+        if (userId !== user_one_id && userId !== user_two_id) {
+            return res.status(403).json({ error: "Forbidden" });
+        }
+
+        await pool.query("DELETE FROM chats WHERE id = $1", [chatId]);
+
+        const io = req.app.get("io");
+        const payload = { chatId, removedBy: userId };
+        io.to(`user_${user_one_id}`).emit("chat_deleted", payload);
+        io.to(`user_${user_two_id}`).emit("chat_deleted", payload);
+
+        return res.status(200).json({ ok: true });
+    } catch (err) {
+        console.error("Failed to delete chat:", err);
+        return res.status(500).json({ error: "Failed to delete chat" });
+    }
+});
+
 export default router;
