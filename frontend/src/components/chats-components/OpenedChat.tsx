@@ -14,12 +14,19 @@ type OpenChatProps = {
     receiverUser: ChatUserData;
 };
 
+type TypingEvent = {
+    chatId: number;
+    senderId: number;
+    senderName?: string;
+};
+
 function OpenChat({ chatId, currentUser, receiverUser }: OpenChatProps) {
     const [loadedMessages, setLoadedMessages] = useState<MessageData[]>([]);
     const [offsetPosition, setOffsetPosition] = useState<number>(0);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [hasMore, setHasMore] = useState<boolean>(true);
     const [scrollToBottomTrigger, setScrollToBottomTrigger] = useState(0);
+    const [typingUsers, setTypingUsers] = useState<Record<number, string>>({});
 
     const numberOfMessagesToLoad = 20;
 
@@ -124,11 +131,33 @@ function OpenChat({ chatId, currentUser, receiverUser }: OpenChatProps) {
             handleNewMessage(message);
         }
 
+        function handleTypingStart(payload: TypingEvent) {
+            if (payload.chatId !== chatId) return;
+            if (payload.senderId === currentUser.userId) return;
+            setTypingUsers((previousUser) => ({
+                ...previousUser,
+                [payload.senderId]: payload.senderName || "Someone",
+            }));
+        }
+
+        function handleTypingStop(payload: TypingEvent) {
+            if (payload.chatId !== chatId) return;
+            setTypingUsers((previousUser) => {
+                const next = { ...previousUser };
+                delete next[payload.senderId];
+                return next;
+            });
+        }
+
+        socket.on("typing_start", handleTypingStart);
+        socket.on("typing_stop", handleTypingStop);
         socket.on("new_message", handleSocketMessage);
 
         return () => {
             socket.emit("leave_chat", chatId);
             socket.off("new_message", handleSocketMessage);
+            socket.off("typing_start", handleTypingStart);
+            socket.off("typing_stop", handleTypingStop);
         };
     }, [chatId]);
 
@@ -149,7 +178,29 @@ function OpenChat({ chatId, currentUser, receiverUser }: OpenChatProps) {
                 scrollToBottomTrigger={scrollToBottomTrigger}
             />
 
-            <ChatInput chatId={chatId} onSendMessage={handleNewMessage} />
+            {Object.keys(typingUsers).length > 0 && (
+                <div className="open-chat-typing-indicator">
+                    {Object.values(typingUsers).join(", ")} typing...
+                </div>
+            )}
+
+            <ChatInput
+                chatId={chatId}
+                onSendMessage={handleNewMessage}
+                onTypingStart={() =>
+                    socket.emit("typing_start", {
+                        chatId,
+                        senderId: currentUser.userId,
+                        senderName: currentUser.userName,
+                    })
+                }
+                onTypingStop={() =>
+                    socket.emit("typing_stop", {
+                        chatId,
+                        senderId: currentUser.userId,
+                    })
+                }
+            />
         </section>
     );
 }

@@ -739,7 +739,6 @@ body {
 }
 
 .chat-preview-card-user-name {
-    
     margin: 0;
     font-size: medium;
     letter-spacing: 0.5px;
@@ -849,6 +848,13 @@ body {
     height: 100%;
     min-width: 0;
     min-height: 0;
+}
+
+.open-chat-typing-indicator {
+    padding: 6px 20px 10px;
+    font-size: 13px;
+    opacity: 0.8;
+    font-style: italic;
 }
 
 /* =========================
@@ -1362,7 +1368,7 @@ body {
 .profile-card-name-wrapper {
     display: flex;
     align-items: center;
-    
+
     margin-top: 0px;
     margin-bottom: 4px;
 }
@@ -1496,7 +1502,6 @@ body {
     height: 100;
 }
 
-
 .profile-card-action-button-container {
     display: flex;
     justify-content: center;
@@ -1505,8 +1510,7 @@ body {
     width: 100%;
 }
 
-.profile-card-action-button-container-single
-.profile-card-action-button {
+.profile-card-action-button-container-single .profile-card-action-button {
     width: 100%;
 }
 
