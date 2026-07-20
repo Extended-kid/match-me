@@ -34,6 +34,7 @@ export async function getRecommendedUserIds(currentUserId) {
                 )
             )
         GROUP BY other.user_id
+        HAVING SUM(me.importance + other.importance) > 5
         ORDER BY score DESC, other.user_id ASC
         LIMIT 10`,
         [currentUserId],
