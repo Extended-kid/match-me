@@ -149,3 +149,12 @@ export async function dismissRecommendedUser(userId: number) {
 
     return data;
 }
+
+export async function deleteChat(chatId: number) {
+    const response = await fetch(`${API_URL}/chats/${chatId}`, {
+        method: "DELETE",
+        credentials: "include",
+    });
+    if (!response.ok) throw new Error("Failed to delete chat");
+    return response.json();
+}

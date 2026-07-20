@@ -274,52 +274,77 @@ router.post("/accept/:userId", authMiddleware, async (req, res) => {
 
 // Delete authorized user connection
 router.delete("/:userId", authMiddleware, async (req, res) => {
+    const client = await pool.connect();
+
     try {
         const currentUserId = req.user.id;
         const targetUserId = Number(req.params.userId);
 
         if (Number.isNaN(targetUserId)) {
-            return res.status(400).json({
-                message: "Invalid user id",
-            });
+            return res.status(400).json({ message: "Invalid user id" });
         }
 
         if (currentUserId === targetUserId) {
-            return res.status(400).json({
-                message: "You cannot disconnect yourself",
-            });
+            return res
+                .status(400)
+                .json({ message: "You cannot disconnect yourself" });
         }
 
         const userOneId = Math.min(currentUserId, targetUserId);
         const userTwoId = Math.max(currentUserId, targetUserId);
 
-        const result = await pool.query(
-            `DELETE FROM connected_pairs
-             WHERE user_one_id = $1
-             AND user_two_id = $2
-             RETURNING *`,
+        await client.query("BEGIN");
+
+        const connectionResult = await client.query(
+            "DELETE FROM connected_pairs WHERE user_one_id = $1 AND user_two_id = $2 RETURNING *",
             [userOneId, userTwoId],
         );
 
-        if (result.rows.length === 0) {
-            return res.status(404).json({
-                message: "Connection not found",
-            });
+        if (connectionResult.rows.length === 0) {
+            await client.query("ROLLBACK");
+            return res.status(404).json({ message: "Connection not found" });
         }
 
-        const io = req.app.get("io");
+        const chatResult = await client.query(
+            "SELECT id FROM chats WHERE user_one_id = $1 AND user_two_id = $2",
+            [userOneId, userTwoId],
+        );
 
+        const deletedChatId = chatResult.rows[0]?.id ?? null;
+
+        if (deletedChatId !== null) {
+            await client.query("DELETE FROM chats WHERE id = $1", [
+                deletedChatId,
+            ]);
+        }
+
+        await client.query("COMMIT");
+
+        const io = req.app.get("io");
         updateConnectionRequests(io, currentUserId, targetUserId);
 
+        if (deletedChatId !== null) {
+            const payload = { chatId: deletedChatId, removedBy: currentUserId };
+            io.to("user_" + userOneId).emit("chat_deleted", payload);
+            io.to("user_" + userTwoId).emit("chat_deleted", payload);
+        }
+
         return res.status(200).json({
-            message: `${targetUserId} disconnected`,
-            connection: result.rows[0],
+            message: targetUserId + " disconnected",
+            connection: connectionResult.rows[0],
+            deletedChatId,
         });
     } catch (error) {
+        try {
+            await client.query("ROLLBACK");
+        } catch {}
+
         console.error("Failed to disconnect users:", error);
         return res.status(500).json({
             message: "Failed to disconnect users",
         });
+    } finally {
+        client.release();
     }
 });
 

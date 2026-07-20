@@ -115,10 +115,11 @@ function ChatsList({
 
             // If user have no chats
             if (data.chats.length === 0) {
+                setChats({ chats: [] });
                 return;
             }
 
-            const loadedChats = await Promise.all(
+            const loadedChatsRaw = await Promise.all(
                 data.chats.map(async (chat: Chat) => {
                     const chatData = await loadChatData(chat.id);
 
@@ -144,6 +145,10 @@ function ChatsList({
                         unreadCount: chatData.unreadCount,
                     };
                 }),
+            );
+
+            const loadedChats = loadedChatsRaw.filter(
+                (chat): chat is ChatData => chat !== null,
             );
 
             setChats({ chats: loadedChats });
@@ -205,6 +210,31 @@ function ChatsList({
             socket.off("chat_preview_updated", handleChatPreviewUpdate);
         };
     }, [currentUserId, openChatId]);
+
+    useEffect(() => {
+        function handleChatDeleted(payload: {
+            chatId: number;
+            removedBy: number;
+        }) {
+            const deletedChatId = payload.chatId;
+
+            setChats((previousChat) => ({
+                chats: previousChat.chats.filter(
+                    (chat) => chat.chatId !== deletedChatId,
+                ),
+            }));
+
+            if (openChatId === deletedChatId) {
+                onChatSelect(0);
+            }
+        }
+
+        socket.on("chat_deleted", handleChatDeleted);
+
+        return () => {
+            socket.off("chat_deleted", handleChatDeleted);
+        };
+    }, [openChatId, onChatSelect]);
 
     return (
         <section className={classname}>
