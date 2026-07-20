@@ -129,6 +129,23 @@ io.on("connection", (socket) => {
         console.log(`Socket ${socket.id} joined chat_${chatId}`);
     });
 
+    socket.on("typing_start", ({ chatId, senderId, senderName }) => {
+        if (!chatId || !senderId) return;
+        socket.to(`chat_${chatId}`).emit("typing_start", {
+            chatId,
+            senderId,
+            senderName,
+        });
+    });
+
+    socket.on("typing_stop", ({ chatId, senderId }) => {
+        if (!chatId || !senderId) return;
+        socket.to(`chat_${chatId}`).emit("typing_stop", {
+            chatId,
+            senderId,
+        });
+    });
+
     socket.on("leave_chat", (chatId) => {
         socket.leave(`chat_${chatId}`);
         console.log(`Socket ${socket.id} left chat_${chatId}`);

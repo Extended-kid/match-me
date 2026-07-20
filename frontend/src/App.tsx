@@ -46,7 +46,6 @@ function App() {
     }
 
     function handleConnectionRequestsUpdated() {
-
         loadIncomingRequestsCount();
         setConnectionsUpdateTrigger((previous) => previous + 1);
     }
@@ -89,8 +88,6 @@ function App() {
         }
 
         socket.on("connect", handleConnect);
-
-        
 
         socket.on("unread_messages_update", handleUnreadMessageUpdate);
         socket.on(

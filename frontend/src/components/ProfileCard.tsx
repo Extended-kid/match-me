@@ -133,8 +133,6 @@ function ProfileCard({
 }: ProfileCardProps) {
     const className = "profile-card";
 
-    
-
     const [currentRelationshipStatus, setCurrentRelationshipStatus] = useState<
         RelationshipStatus | undefined
     >(relationshipStatus);

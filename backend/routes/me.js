@@ -1,9 +1,6 @@
 import express from "express";
 import { authMiddleware } from "../middleware/auth.js";
-import {
-    getUserProfileById,
-    getUserInfoById,
-} from "../utils/user.js";
+import { getUserProfileById, getUserInfoById } from "../utils/user.js";
 const router = express.Router();
 
 router.get("/", authMiddleware, async (req, res) => {
