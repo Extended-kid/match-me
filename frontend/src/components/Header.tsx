@@ -67,7 +67,6 @@ function Header({
                     )}
                 </div>
             </div>
-            {incomingRequestsCount}
 
             {user && (
                 <nav className="header-nav">
