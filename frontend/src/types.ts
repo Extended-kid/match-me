@@ -103,3 +103,14 @@ export type UserProfileCardData = {
     relationshipStatus: RelationshipStatus;
     requestId: number | null;
 };
+
+export type UserLocation = {
+    userId: number;
+    name: string;
+    latitude: number;
+    longitude: number;
+};
+
+export type UserLocationResponse = {
+    location: UserLocation;
+};
