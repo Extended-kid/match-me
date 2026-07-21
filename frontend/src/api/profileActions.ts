@@ -2,23 +2,16 @@ import { use } from "react";
 import { API_URL } from "../api";
 
 export async function sendConnectionRequest(userId: number) {
-    try {
-        const response = await fetch(
-            `${API_URL}/connections/request/${userId}`,
-            {
-                method: "POST",
-                credentials: "include",
-            },
-        );
+    const response = await fetch(`${API_URL}/connections/request/${userId}`, {
+        method: "POST",
+        credentials: "include",
+    });
 
-        if (!response.ok) {
-            throw new Error("Failed to send request");
-        }
-
-        return response.json();
-    } catch (error) {
-        console.error(`Error sending request to user ID ${userId}:`, error);
+    if (!response.ok) {
+        throw new Error("Failed to send request");
     }
+
+    return response.json();
 }
 
 export async function deleteConnectionRequest(requestId: number | undefined) {
