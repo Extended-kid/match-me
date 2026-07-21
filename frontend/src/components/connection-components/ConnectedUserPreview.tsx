@@ -18,7 +18,7 @@ function ConnectedUserPreview({ userId }: ConnectedUserPreviewProps) {
         async function loadUserProfile() {
             try {
                 const response = await fetch(
-                    `${API_URL}/users/${userId}/profile`,
+                    `${API_URL}/users/${userId}`,
                     {
                         credentials: "include",
                     },
@@ -30,7 +30,7 @@ function ConnectedUserPreview({ userId }: ConnectedUserPreviewProps) {
                     return;
                 }
 
-                setProfile(mapProfileResponseToProfile(data.profile));
+                setProfile(mapProfileResponseToProfile(data.user));
             } catch (error) {
                 console.error(
                     `Error fetching profile for user ID ${userId}:`,
