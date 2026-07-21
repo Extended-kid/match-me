@@ -1,7 +1,7 @@
 import express from "express";
 import { authMiddleware } from "../middleware/auth.js";
 import {
-    getRecommendedUserIds,
+    getRecommendedUserIdsGeneral,
     isUserRecommended,
 } from "../utils/recommendations.js";
 import { getUserInterestsById, getUserProfileById } from "../utils/user.js";
