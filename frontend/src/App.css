@@ -694,6 +694,13 @@ body {
     width: 100%;
 }
 
+.chats-list-empty {
+    margin: 0;
+    padding: 14px 16px;
+    text-align: left;
+    opacity: 0.85;
+}
+
 /* =========================
    CHAT PREVIEW CARD
    ========================= */
@@ -1019,7 +1026,7 @@ body {
     opacity: 0.9;
 }
 
-/*
+/* =========================
    Profile Page
    ========================= */
 
