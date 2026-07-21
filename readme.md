@@ -5,11 +5,13 @@ Match Me is an interest-based matching app. Users fill in their own interests an
 ## Tech stack
 
 Frontend:
+
 - React
 - TypeScript
 - Vite
 
 Backend:
+
 - Node.js
 - Express
 - PostgreSQL
@@ -18,6 +20,7 @@ Backend:
 ## Main features
 
 Implemented:
+
 - registration and login
 - JWT auth with httpOnly cookies
 - profile completion flow
@@ -41,10 +44,12 @@ Recommendations compare current user's wanted interests with other users' own in
 Example:
 
 Current user wants:
+
 - Board games
 - Cooking
 
 Other user has:
+
 - Board games
 - Pets
 
