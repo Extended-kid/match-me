@@ -1823,3 +1823,38 @@ body {
 .dashboard .incoming-request-preview button:last-of-type:hover {
     background: #ffe4e6;
 }
+
+/* =========================
+   TEST PAGE
+   ========================= */
+
+.connections-page .sent-request-preview-content {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+}
+
+.connections-page .incoming-request-preview-content {
+    display: grid;
+    grid-template-columns: 44px 1fr auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+}
+
+.connections-page .sent-request-preview-avatar,
+.connections-page .incoming-request-preview-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #838282;
+    box-sizing: border-box;
+}
+
+.connections-page .sent-request-preview-avatar.profile-avatar-placeholder,
+.connections-page .incoming-request-preview-avatar.profile-avatar-placeholder {
+    font-size: 1.2rem;
+}
