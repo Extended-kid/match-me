@@ -11,13 +11,32 @@ const router = express.Router();
 
 router.get("/", authMiddleware, async (req, res) => {
     try {
-        const userIds = await getRecommendedUserIds(req.user.id);
+        const currentUserId = req.user.id;
 
-        return res.json({ userIds });
+        const distance =
+            req.query.distance !== undefined ? Number(req.query.distance) : 50;
+
+        const limit =
+            req.query.limit !== undefined ? Number(req.query.limit) : 20;
+
+        if (Number.isNaN(distance) || Number.isNaN(limit)) {
+            return res.status(400).json({
+                message: "Distance and limit must be numbers",
+            });
+        }
+
+        const recommendedUserIds = await getRecommendedUserIdsGeneral(
+            currentUserId,
+            distance,
+            limit,
+        );
+
+        return res.json({ userIds: recommendedUserIds });
     } catch (error) {
-        console.error("Failed to load recommendations:", error);
+        console.error("Error getting recommendations:", error);
+
         return res.status(500).json({
-            message: "Failed to load recommendations",
+            message: "Failed to get recommendations",
         });
     }
 });
