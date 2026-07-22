@@ -241,7 +241,7 @@ function App() {
                 {renderPage()}
 
                 {isAuthModalOpen && (
-                    <AuthModal 
+                    <AuthModal
                         onClose={() => setIsAuthModalOpen(false)}
                         onLogin={() => {
                             setIsAuthModalOpen(false);

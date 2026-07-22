@@ -70,7 +70,9 @@ function LoginForm({ onLogin }: LoginFormProps) {
                     placeholder="Password"
                 />
 
-                <button className="auth-submit-button" type="submit">Sign In</button>
+                <button className="auth-submit-button" type="submit">
+                    Sign In
+                </button>
 
                 <p className="auth-message">{message}</p>
             </form>

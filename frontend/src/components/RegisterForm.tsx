@@ -86,7 +86,9 @@ function RegisterForm({ onRegister }: RegisterFormProps) {
                     placeholder="Password"
                 />
 
-                <button className="auth-submit-button" type="submit">Register</button>
+                <button className="auth-submit-button" type="submit">
+                    Register
+                </button>
 
                 <p className="auth-message">{message}</p>
             </form>

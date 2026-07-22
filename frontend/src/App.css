@@ -1875,7 +1875,8 @@ body {
     gap: 18px;
 }
 
-.login-form, .register-form {
+.login-form,
+.register-form {
     display: grid;
     gap: 14px;
 }

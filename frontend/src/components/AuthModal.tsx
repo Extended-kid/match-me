@@ -10,11 +10,7 @@ function AuthModal({ onClose, onLogin }: AuthModalProps) {
     return createPortal(
         <div className="modal-backdrop" onClick={onClose}>
             <div className="modal" onClick={(event) => event.stopPropagation()}>
-                <button
-                    type="button"
-                    className="modal-close"
-                    onClick={onClose}
-                >
+                <button type="button" className="modal-close" onClick={onClose}>
                     ×
                 </button>
 
