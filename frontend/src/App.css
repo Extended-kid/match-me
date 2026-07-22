@@ -1039,6 +1039,10 @@ body {
     display: grid;
     gap: 10px;
     width: 50%;
+
+    box-sizing: border-box; /* add */
+    max-width: 100%;        /* add */
+    min-width: 0;           /* add */
 }
 
 .profile-summary button {
@@ -1965,4 +1969,131 @@ body {
     font-size: 14px;
     font-weight: 600;
     color: #1d4ed8;
+}
+
+/* ===================
+   RESPONSIVENESS
+   =================== */
+
+@media (max-width: 900px) {
+    .main {
+        margin: 12px;
+        padding: 20px;
+        min-height: calc(100vh - 24px);
+    }
+
+    .app-header {
+        align-items: stretch;
+    }
+
+    .header-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .header-nav-button,
+    .header-button {
+        min-height: 42px;
+    }
+
+    .profile-summary,
+    .gender-preference-section {
+        width: 100%;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "friends"
+            "carousel"
+            "incoming"
+            "sent";
+    }
+
+    .recommendation-carousel {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .recommendation-cards-container {
+        width: 100%;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .recommendation-card {
+        width: calc(50% - 6px);
+        min-width: 0;
+        height: auto;
+        min-height: 260px;
+    }
+
+    .chats-page {
+        flex-direction: column;
+    }
+
+    .chats-page-sidebar {
+        width: 100%;
+        min-width: 0;
+        max-height: 40vh;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .chats-page-main {
+        min-height: 50vh;
+    }
+}
+
+@media (max-width: 640px) {
+    .main {
+        margin: 0;
+        border-radius: 0;
+        min-height: 100vh;
+        padding: 14px;
+    }
+
+    .title {
+        font-size: 30px;
+        margin-bottom: 14px;
+    }
+
+    .modal {
+        width: calc(100% - 20px);
+        max-width: none;
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .lookup-form {
+        flex-direction: column;
+    }
+
+    .lookup-form input,
+    .lookup-form button {
+        width: 100%;
+    }
+
+    .recommendation-card {
+        width: 100%;
+    }
+
+    .profile-card-info {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-input form {
+        gap: 8px;
+    }
+
+    .chat-input-input {
+        height: 42px;
+    }
+
+    .chat-input button {
+        height: 42px;
+        padding: 0 14px;
+    }
 }
