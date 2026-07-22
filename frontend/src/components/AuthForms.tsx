@@ -22,6 +22,7 @@ function AuthForms({ onLogin }: AuthFormsProps) {
 
             <button
                 type="button"
+                className="auth-switch-button"
                 onClick={() =>
                     setAuthMode(authMode === "login" ? "register" : "login")
                 }
