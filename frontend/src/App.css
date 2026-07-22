@@ -1865,3 +1865,103 @@ body {
 .connections-page .incoming-request-preview-avatar.profile-avatar-placeholder {
     font-size: 1.2rem;
 }
+
+/* ==========================
+   REGISTRATION / LOGIN FORMS
+   ========================== */
+
+.auth-forms {
+    display: grid;
+    gap: 18px;
+}
+
+.login-form, .register-form {
+    display: grid;
+    gap: 14px;
+}
+
+.auth-title {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #102a43;
+}
+
+.auth-form-fields {
+    display: grid;
+    gap: 12px;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    border: 1px solid #d7e2f0;
+    border-radius: 12px;
+    background: #f8fbff;
+    color: #102a43;
+    font-size: 15px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.auth-input::placeholder {
+    color: #829ab1;
+}
+
+.auth-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.auth-submit-button {
+    margin-top: 4px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        filter 0.18s ease;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.24);
+}
+
+.auth-submit-button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+}
+
+.auth-submit-button:active {
+    transform: translateY(0);
+}
+
+.auth-switch-button {
+    border: none;
+    background: transparent;
+    color: #1d4ed8;
+    font-weight: 700;
+    cursor: pointer;
+    justify-self: center;
+    padding: 6px 8px;
+}
+
+.auth-switch-button:hover {
+    text-decoration: underline;
+}
+
+.auth-message {
+    min-height: 20px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d4ed8;
+}

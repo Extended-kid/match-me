@@ -68,9 +68,10 @@ function RegisterForm({ onRegister }: RegisterFormProps) {
 
     return (
         <section id="register-form" className="register-form">
-            <h2>Register</h2>
-            <form onSubmit={handleRegister}>
+            <h2 className="auth-title">Register</h2>
+            <form className="auth-form-fields" onSubmit={handleRegister}>
                 <input
+                    className="auth-input"
                     type="email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
@@ -78,15 +79,16 @@ function RegisterForm({ onRegister }: RegisterFormProps) {
                 />
 
                 <input
+                    className="auth-input"
                     type="password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     placeholder="Password"
                 />
 
-                <button type="submit">Register</button>
+                <button className="auth-submit-button" type="submit">Register</button>
 
-                <p className="register-message">{message}</p>
+                <p className="auth-message">{message}</p>
             </form>
         </section>
     );

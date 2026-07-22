@@ -52,9 +52,10 @@ function LoginForm({ onLogin }: LoginFormProps) {
 
     return (
         <section id="login-form" className="login-form">
-            <h2>Login</h2>
-            <form onSubmit={handleLogin}>
+            <h2 className="auth-title">Login</h2>
+            <form className="auth-form-fields" onSubmit={handleLogin}>
                 <input
+                    className="auth-input"
                     type="email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
@@ -62,15 +63,16 @@ function LoginForm({ onLogin }: LoginFormProps) {
                 />
 
                 <input
+                    className="auth-input"
                     type="password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     placeholder="Password"
                 />
 
-                <button type="submit">Sign In</button>
+                <button className="auth-submit-button" type="submit">Sign In</button>
 
-                <p>{message}</p>
+                <p className="auth-message">{message}</p>
             </form>
         </section>
     );
