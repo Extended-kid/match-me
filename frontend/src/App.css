@@ -1999,8 +1999,8 @@ body {
 /* ===================
    RESPONSIVENESS
    =================== */
-
-@media (max-width: 1024px) {
+/* --- TABLET AND PHONE VIEW --- */
+@media (max-width: 1366px) {
     .main {
         margin: 12px;
         padding: 20px;
@@ -2008,7 +2008,7 @@ body {
     }
 
     .main:not(.main-chats) {
-        min-height: auto;
+        min-height: calc(100vh - 24px);
     }
 
     .app-header {
@@ -2087,7 +2087,138 @@ body {
     }
 }
 
-@media (min-width: 641px) and (max-width: 1024px) {
+/* --- IPAD PRO / LARGE TABLET TUNING --- */
+@media (min-width: 900px) and (max-width: 1366px) {
+    .main {
+        max-width: min(96vw, 1240px);
+        margin: 12px;
+        padding: 36px;
+        min-height: calc(100vh - 24px);
+        min-height: calc(100svh - 24px);
+        min-height: calc(100dvh - 24px);
+        font-size: 24px;
+    }
+
+    .main:not(.main-chats) {
+        min-height: calc(100vh - 24px);
+        min-height: calc(100svh - 24px);
+        min-height: calc(100dvh - 24px);
+    }
+
+    .main-chats {
+        height: calc(100vh - 24px);
+        height: calc(100svh - 24px);
+        height: calc(100dvh - 24px);
+        min-height: calc(100vh - 24px);
+        min-height: calc(100svh - 24px);
+        min-height: calc(100dvh - 24px);
+    }
+
+    .title {
+        font-size: 60px;
+    }
+
+    h2 {
+        font-size: 2.1rem;
+    }
+
+    h3 {
+        font-size: 1.55rem;
+    }
+
+    p,
+    label,
+    button,
+    input,
+    select,
+    textarea {
+        font-size: 1.12rem;
+    }
+
+    .header-nav-button,
+    .header-button {
+        font-size: 1.15rem;
+        padding: 12px 22px;
+    }
+
+    .profile-summary,
+    .gender-preference-section {
+        padding: 30px;
+    }
+
+    .dashboard .incoming-requests,
+    .dashboard .sent-requests {
+        min-height: 540px;
+        height: min(64dvh, 680px);
+        padding: 18px;
+    }
+
+    .dashboard .incoming-requests-list-scroll,
+    .dashboard .sent-requests-list-scroll {
+        max-height: none;
+    }
+
+    .modal {
+        width: min(94vw, 900px);
+        max-width: 900px;
+        height: min(94dvh, 1040px);
+        max-height: 94dvh;
+        padding: 36px;
+    }
+
+    .chat-preview-card-user-name-wrapper {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 6px;
+}
+
+.chat-preview-card-user-name {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.chat-preview-card-status {
+    flex: 0 0 10px;
+    width: 10px;
+    height: 10px;
+    margin-left: 0;
+}
+
+.chat-preview-card-time {
+    font-size: 0.8rem;
+    line-height: 1;
+    opacity: 0.85;
+}
+
+.g
+ender-preference-section h4 {
+font-size: 1.2rem;
+letter-spacing: 0.7px;
+}
+
+.gender-preference-section label {
+font-size: 1.22rem;
+line-height: 1.45;
+gap: 12px;
+}
+
+.gender-preference-section input[type="checkbox"] {
+width: 22px;
+height: 22px;
+}
+
+.gender-preference-section button[type="submit"] {
+font-size: 1.1rem;
+padding: 12px 24px;
+}
+}
+
+/* --- ONLY TABLET VIEW --- */
+@media (min-width: 641px) and (max-width: 899px) {
     .main {
         font-size: 20px;
     }
@@ -2140,8 +2271,79 @@ body {
         font-size: 0.95rem;
         padding: 7px 14px;
     }
+
+    .modal {
+        width: min(92vw, 720px);
+        max-width: 650px;
+        max-height: 88dvh;
+        padding: 26px 28px;
+    }
+
+    .modal .profile-summary {
+        width: 100%;
+    }
+
+    .header-nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+
+    .header-nav-button {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .header-nav::-webkit-scrollbar {
+        height: 0;
+    }
+
+    .chat-preview-card-user-name-wrapper {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        gap: 6px;
+    }
+
+    .chat-preview-card-user-name {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .chat-preview-card-status {
+        flex: 0 0 10px;
+        width: 10px;
+        height: 10px;
+        margin-left: 0;
+    }
+
+    .chat-preview-card-time {
+        font-size: 0.78rem;
+        line-height: 1;
+        opacity: 0.85;
+    }
+
+    .gender-preference-section h4 {
+        font-size: 1rem;
+        letter-spacing: 0.6px;
+    }
+
+    .gender-preference-section label {
+        font-size: 1.08rem;
+    }
+
+    .gender-preference-section button[type="submit"] {
+        font-size: 1rem;
+    }
 }
 
+/* --- ONLY PHONE VIEW --- */
 @media (max-width: 640px) {
     .main {
         margin: 0;
@@ -2181,12 +2383,12 @@ body {
     }
 
     .user-info {
-    font-size: 0.9rem;
-}
+        font-size: 0.9rem;
+    }
 
-.user-info-row > div > p {
-    font-size: 0.75rem;
-}
+    .user-info-row > div > p {
+        font-size: 0.75rem;
+    }
 
     .header-nav {
         width: 100%;
@@ -2237,48 +2439,48 @@ body {
     }
 
     .dashboard .incoming-requests,
-.dashboard .sent-requests {
-    height: 280px;
-    min-height: 280px;
-    padding: 8px;
-    border-radius: 10px;
-}
+    .dashboard .sent-requests {
+        height: 280px;
+        min-height: 280px;
+        padding: 8px;
+        border-radius: 10px;
+    }
 
-.dashboard .incoming-requests-list-scroll,
-.dashboard .sent-requests-list-scroll {
-    gap: 6px;
-    max-height: 210px;
-    padding-right: 2px;
-}
+    .dashboard .incoming-requests-list-scroll,
+    .dashboard .sent-requests-list-scroll {
+        gap: 6px;
+        max-height: 210px;
+        padding-right: 2px;
+    }
 
-.dashboard .sent-request-preview-content {
-    grid-template-columns: 36px 1fr auto;
-    gap: 8px;
-    padding: 8px 10px;
-}
+    .dashboard .sent-request-preview-content {
+        grid-template-columns: 36px 1fr auto;
+        gap: 8px;
+        padding: 8px 10px;
+    }
 
-.dashboard .incoming-request-preview-content {
-    grid-template-columns: 36px 1fr auto auto;
-    gap: 8px;
-    padding: 8px 10px;
-}
+    .dashboard .incoming-request-preview-content {
+        grid-template-columns: 36px 1fr auto auto;
+        gap: 8px;
+        padding: 8px 10px;
+    }
 
-.dashboard .sent-request-preview-avatar,
-.dashboard .incoming-request-preview-avatar {
-    width: 36px;
-    height: 36px;
-}
+    .dashboard .sent-request-preview-avatar,
+    .dashboard .incoming-request-preview-avatar {
+        width: 36px;
+        height: 36px;
+    }
 
-.dashboard .sent-request-preview-name,
-.dashboard .incoming-request-preview-name {
-    font-size: 0.85rem;
-}
+    .dashboard .sent-request-preview-name,
+    .dashboard .incoming-request-preview-name {
+        font-size: 0.85rem;
+    }
 
-.dashboard .sent-request-preview button,
-.dashboard .incoming-request-preview button {
-    padding: 5px 8px;
-    font-size: 0.78rem;
-}
+    .dashboard .sent-request-preview button,
+    .dashboard .incoming-request-preview button {
+        padding: 5px 8px;
+        font-size: 0.78rem;
+    }
 
     .recommendation-card {
         width: 100%;
