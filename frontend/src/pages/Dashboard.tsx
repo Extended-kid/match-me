@@ -18,10 +18,12 @@ type FriendCard = {
 function Dashboard({ connectionsUpdateTrigger }: DashboardProps) {
     const [friends, setFriends] = useState<FriendCard[]>([]);
     const [page, setPage] = useState(0);
+    const [cardsPerPage, setCardsPerPage] = useState(() =>
+        window.innerWidth <= 640 ? 2 : 8,
+    );
     const { openProfileModal } = useModal();
 
-    const CARDS_PER_PAGE = 8;
-    const totalPages = Math.ceil(friends.length / CARDS_PER_PAGE);
+    const totalPages = Math.ceil(friends.length / cardsPerPage);
 
     useEffect(() => {
         async function loadFriends() {
@@ -65,6 +67,14 @@ function Dashboard({ connectionsUpdateTrigger }: DashboardProps) {
     }, [connectionsUpdateTrigger]);
 
     useEffect(() => {
+        function handleResize() {
+            setCardsPerPage(window.innerWidth <= 640 ? 2 : 8);
+        }
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
+
+    useEffect(() => {
         if (totalPages === 0) {
             setPage(0);
             return;
@@ -75,9 +85,9 @@ function Dashboard({ connectionsUpdateTrigger }: DashboardProps) {
     }, [page, totalPages]);
 
     const visibleFriends = useMemo(() => {
-        const start = page * CARDS_PER_PAGE;
-        return friends.slice(start, start + CARDS_PER_PAGE);
-    }, [friends, page]);
+        const start = page * cardsPerPage;
+        return friends.slice(start, start + cardsPerPage);
+    }, [friends, page, cardsPerPage]);
 
     return (
         <section className="dashboard">
