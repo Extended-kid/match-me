@@ -235,7 +235,7 @@ function ChatsList({
         return () => {
             socket.off("chat_deleted", handleChatDeleted);
         };
-    }, [openChatId, onChatSelect]);
+    });
 
     // open the next available chat when connection is removed
     useEffect(() => {

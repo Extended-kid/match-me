@@ -2,17 +2,10 @@
 import { SyntheticEvent, useEffect, useState } from "react";
 import { API_URL } from "../api";
 import RecommendationCard from "../components/RecommendationCard";
-import { useModal } from "../context/ModalProvider";
 import UserProfileModal from "../components/UserProfileModal";
 import * as profileActions from "../api/profileActions";
 
-function display(value: string | number | null | undefined) {
-    return value ?? "Not provided";
-}
-
 function RecommendationsPage() {
-    // Temperary
-    const { openProfileModal } = useModal();
 
     const [lookupId, setLookupId] = useState("");
     const [message, setMessage] = useState("");
@@ -108,7 +101,6 @@ function RecommendationsPage() {
                 <UserProfileModal
                     userId={selectedUserId}
                     onClose={() => setSelectedUserId(null)}
-                    showNotInterested={true}
                     onNotInterested={handleNotInterested}
                 />
             )}
