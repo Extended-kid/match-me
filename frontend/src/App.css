@@ -2167,54 +2167,53 @@ body {
     }
 
     .chat-preview-card-user-name-wrapper {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    gap: 6px;
-}
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        gap: 6px;
+    }
 
-.chat-preview-card-user-name {
-    min-width: 0;
-    flex: 1 1 auto;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
+    .chat-preview-card-user-name {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
 
-.chat-preview-card-status {
-    flex: 0 0 10px;
-    width: 10px;
-    height: 10px;
-    margin-left: 0;
-}
+    .chat-preview-card-status {
+        flex: 0 0 10px;
+        width: 10px;
+        height: 10px;
+        margin-left: 0;
+    }
 
-.chat-preview-card-time {
-    font-size: 0.8rem;
-    line-height: 1;
-    opacity: 0.85;
-}
+    .chat-preview-card-time {
+        font-size: 0.8rem;
+        line-height: 1;
+        opacity: 0.85;
+    }
 
-.g
-ender-preference-section h4 {
-font-size: 1.2rem;
-letter-spacing: 0.7px;
-}
+    .g ender-preference-section h4 {
+        font-size: 1.2rem;
+        letter-spacing: 0.7px;
+    }
 
-.gender-preference-section label {
-font-size: 1.22rem;
-line-height: 1.45;
-gap: 12px;
-}
+    .gender-preference-section label {
+        font-size: 1.22rem;
+        line-height: 1.45;
+        gap: 12px;
+    }
 
-.gender-preference-section input[type="checkbox"] {
-width: 22px;
-height: 22px;
-}
+    .gender-preference-section input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+    }
 
-.gender-preference-section button[type="submit"] {
-font-size: 1.1rem;
-padding: 12px 24px;
-}
+    .gender-preference-section button[type="submit"] {
+        font-size: 1.1rem;
+        padding: 12px 24px;
+    }
 }
 
 /* --- ONLY TABLET VIEW --- */
