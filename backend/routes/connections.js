@@ -76,6 +76,7 @@ router.post("/request/:targetId", authMiddleware, async (req, res) => {
 
         return res.status(201).json({
             message: "Request add successfully",
+            request: result.rows[0] ?? null, // includes id
         });
     } catch (error) {
         console.error("Failed to add request:", error);

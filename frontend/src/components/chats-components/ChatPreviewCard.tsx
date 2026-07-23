@@ -122,7 +122,9 @@ function ChatPreviewCard({ chatData, onOpen, isActive }: ChatPreviewCardProps) {
 
                     <div className={`${className}-message-meta`}>
                         <span className={`${className}-time`}>
-                            {timeToHHMMOptionalDDMM(lastMessageTime)}
+                            {lastMessageTime
+                                ? timeToHHMMOptionalDDMM(lastMessageTime)
+                                : ""}
                         </span>
 
                         {unreadCount > 0 && (

@@ -137,6 +137,10 @@ function ProfileCard({
         RelationshipStatus | undefined
     >(relationshipStatus);
 
+    const [currentRequestId, setCurrentRequestId] = useState<number | null>(
+        requestId ?? null,
+    );
+
     const currentStatusConfig = currentRelationshipStatus
         ? STATUS_CONFIG[currentRelationshipStatus]
         : null;
@@ -145,16 +149,18 @@ function ProfileCard({
         edit: () => setIsEditing?.(true),
 
         connect: async () => {
-            await profileActions.sendConnectionRequest(profile.id);
+            const result = await profileActions.sendConnectionRequest(
+                profile.id,
+            );
+            setCurrentRequestId(result?.request.id ?? null);
             setCurrentRelationshipStatus("request_sent");
         },
 
         cancel: async () => {
-            if (requestId == null) {
-                return;
-            }
+            if (currentRequestId == null) return;
 
-            await profileActions.deleteConnectionRequest(requestId);
+            await profileActions.deleteConnectionRequest(currentRequestId);
+            setCurrentRequestId(null);
             setCurrentRelationshipStatus("recommended");
         },
 
@@ -273,6 +279,10 @@ function ProfileCard({
     useEffect(() => {
         setCurrentRelationshipStatus(relationshipStatus);
     }, [relationshipStatus]);
+
+    useEffect(() => {
+        setCurrentRequestId(requestId ?? null);
+    }, [requestId]);
 
     return (
         <div className="profile-summary">

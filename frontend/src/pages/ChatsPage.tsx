@@ -92,15 +92,11 @@ function ChatsPage({ currentUser, openChatId, onOpenChat }: ChatsPageProps) {
                         currentUser={chatUsers.currentUser}
                         receiverUser={chatUsers.receiverUser}
                     />
-                ) : (
-                    <div className={`${className}-empty`}>
-                        <p>
-                            {openChatId
-                                ? "Loading chat..."
-                                : "No chat selected"}
-                        </p>
+                ) : openChatId ? (
+                    <div className={className + "-empty"}>
+                        <p>Loading chat...</p>
                     </div>
-                )}
+                ) : null}
             </div>
         </section>
     );

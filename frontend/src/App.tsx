@@ -3,8 +3,8 @@ import { API_URL } from "./api";
 import { socket } from "./socket";
 
 import Header from "./components/Header";
-import AuthForms from "./components/AuthForms";
 import ModalProvider from "./context/ModalProvider";
+import AuthModal from "./components/AuthModal";
 
 import RecommendationsPage from "./pages/RecommendationsPage";
 import ChatsPage from "./pages/ChatsPage";
@@ -241,7 +241,8 @@ function App() {
                 {renderPage()}
 
                 {isAuthModalOpen && (
-                    <AuthForms
+                    <AuthModal
+                        onClose={() => setIsAuthModalOpen(false)}
                         onLogin={() => {
                             setIsAuthModalOpen(false);
                             checkAuth();

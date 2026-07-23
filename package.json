@@ -1,5 +1,9 @@
 {
-  "devDependencies": {
-    "prettier": "^3.9.4"
-  }
+    "devDependencies": {
+        "prettier": "^3.9.4"
+    },
+    "scripts": {
+        "format": "prettier . --write",
+        "format:check": "prettier . --check"
+    }
 }

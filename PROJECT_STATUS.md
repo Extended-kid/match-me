@@ -14,11 +14,13 @@ Recommendations compare current user's wanted interests with other users' own in
 ## Tech stack
 
 Frontend:
+
 - React
 - TypeScript
 - Vite
 
 Backend:
+
 - Node.js
 - Express
 - PostgreSQL
@@ -30,6 +32,7 @@ Backend:
 ### Auth
 
 Implemented:
+
 - user registration
 - user login
 - logout
@@ -40,12 +43,14 @@ Implemented:
 ### Profile
 
 Implemented:
+
 - profile table
 - current user profile endpoint
 - profile completion flow
 - dashboard is shown only after profile is complete
 
 Required profile fields:
+
 - display name
 - age
 - city
@@ -54,11 +59,12 @@ Required profile fields:
 ### Interests
 
 Implemented:
+
 - interests catalog
 - user interests table
 - support for two interest types:
-  - `own`
-  - `wanted`
+    - `own`
+    - `wanted`
 - reusable frontend `InterestSection`
 - interest categories
 - expandable category cards
@@ -70,6 +76,7 @@ Implemented:
 ### Recommendations
 
 Implemented:
+
 - `GET /api/recommendations`
 - recommendation algorithm
 - current user's `wanted` interests are compared with other users' `own` interests
@@ -79,10 +86,11 @@ Implemented:
 - users are sorted by score
 - recommendation cards on frontend
 - recommendation card loads profile and interests data from:
-  - `GET /api/recommendations/:userId/card`
+    - `GET /api/recommendations/:userId/card`
 - frontend mapper converts backend profile response to frontend `Profile` type
 
 Still needs work:
+
 - improve score formula
 - add empty state when no recommendations exist
 - add connect/dismiss buttons to recommendation cards
@@ -92,6 +100,7 @@ Still needs work:
 ### Connections
 
 Implemented:
+
 - connection requests
 - accept request
 - decline request
@@ -102,6 +111,7 @@ Implemented:
 - only connected users can create/access chat
 
 Still needs work:
+
 - connection request UI polish
 - pending requests view
 - accepted connections view
@@ -110,6 +120,7 @@ Still needs work:
 ### Chats and messages
 
 Implemented:
+
 - chats table
 - messages table
 - get current user's chats
@@ -123,6 +134,7 @@ Implemented:
 - open chat from profile (Start Chat flow)
 
 Still needs work:
+
 - preserve scroll position when loading older messages
 - unread messages
 - better loading/error states
@@ -136,6 +148,7 @@ Still needs work:
 Stores account data.
 
 Main fields:
+
 - id
 - email
 - password_hash
@@ -146,6 +159,7 @@ Main fields:
 Stores public profile data.
 
 Main fields:
+
 - id
 - user_id
 - display_name
@@ -161,6 +175,7 @@ Main fields:
 Stores the interest catalog.
 
 Main fields:
+
 - id
 - name
 - category
@@ -170,6 +185,7 @@ Main fields:
 Stores selected user interests.
 
 Main fields:
+
 - id
 - user_id
 - interest_id
@@ -178,6 +194,7 @@ Main fields:
 - created_at
 
 `interest_type` can be:
+
 - `own`
 - `wanted`
 
@@ -292,6 +309,7 @@ POST /api/chats/:chatId/messages
 ## Frontend structure
 
 Main frontend areas:
+
 - auth modal
 - login form
 - register form
@@ -309,6 +327,7 @@ Main frontend areas:
 - reusable ProfileCard
 
 Important shared types:
+
 - `Profile`
 - `ProfileResponse`
 - `UserInterest`
@@ -317,6 +336,7 @@ Important shared types:
 - `RelationshipStatus`
 
 Important helpers:
+
 - `mapProfileResponseToProfile`
 
 ## Current next tasks

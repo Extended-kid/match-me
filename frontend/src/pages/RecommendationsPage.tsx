@@ -2,7 +2,6 @@
 import { SyntheticEvent, useEffect, useState } from "react";
 import { API_URL } from "../api";
 import RecommendationCard from "../components/RecommendationCard";
-import { useModal } from "../context/ModalProvider";
 import UserProfileModal from "../components/UserProfileModal";
 import * as profileActions from "../api/profileActions";
 
@@ -14,8 +13,6 @@ const minDistance = 0;
 const maxDistance = 100;
 
 function RecommendationsPage() {
-    // Temperary
-    const { openProfileModal } = useModal();
 
     const [lookupId, setLookupId] = useState("");
     const [message, setMessage] = useState("");

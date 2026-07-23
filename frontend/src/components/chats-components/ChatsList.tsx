@@ -116,6 +116,7 @@ function ChatsList({
             // If user have no chats
             if (data.chats.length === 0) {
                 setChats({ chats: [] });
+                onChatSelect(0);
                 return;
             }
 
@@ -150,6 +151,10 @@ function ChatsList({
             const loadedChats = loadedChatsRaw.filter(
                 (chat): chat is ChatData => chat !== null,
             );
+
+            if (loadedChats.length === 0) {
+                onChatSelect(0);
+            }
 
             setChats({ chats: loadedChats });
 
@@ -223,10 +228,6 @@ function ChatsList({
                     (chat) => chat.chatId !== deletedChatId,
                 ),
             }));
-
-            if (openChatId === deletedChatId) {
-                onChatSelect(0);
-            }
         }
 
         socket.on("chat_deleted", handleChatDeleted);
@@ -234,7 +235,25 @@ function ChatsList({
         return () => {
             socket.off("chat_deleted", handleChatDeleted);
         };
-    }, [openChatId, onChatSelect]);
+    });
+
+    // open the next available chat when connection is removed
+    useEffect(() => {
+        if (chats.chats.length === 0) {
+            if (openChatId !== null) {
+                onChatSelect(0);
+            }
+            return;
+        }
+
+        const hasSelectedChat = chats.chats.some(
+            (chat) => chat.chatId === openChatId,
+        );
+
+        if (!hasSelectedChat) {
+            onChatSelect(chats.chats[0].chatId);
+        }
+    }, [chats.chats, openChatId, onChatSelect]);
 
     return (
         <section className={classname}>
