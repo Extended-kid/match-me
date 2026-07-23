@@ -65,7 +65,6 @@ function RecommendationsPage() {
             </div>
         );
     }
-    const totalPages = Math.ceil(recommendedIds.length / cardsPerPage);
 
     async function loadRecommendations() {
         const response = await fetch(
