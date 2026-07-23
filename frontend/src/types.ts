@@ -9,11 +9,11 @@ export type Profile = {
     name: string | null;
     age: number | null;
     city: string | null;
-    gender: string | null;
+    gender: Gender | null;
     profilePictureUrl: string | null;
     aboutMe: string | null;
     isComplete: boolean | null;
-    preferredGenders: string[];
+    preferredGenders: Gender[];
 };
 
 export type ProfileResponse = {
@@ -27,6 +27,21 @@ export type ProfileResponse = {
     isComplete: boolean;
     preferredGenders: string[];
 };
+
+export type ProfileFormData = {
+    name: string;
+    age: string;
+    city: string;
+    gender: Gender | "";
+    profilePictureUrl: string;
+    preferredGenders: Gender[];
+    aboutMe: string;
+    locationName: string;
+    locationLatitude: number | null;
+    locationLongitude: number | null;
+};
+
+export type Gender = "Male" | "Female" | "Non-binary";
 
 export type Interest = {
     id: number;
@@ -103,3 +118,16 @@ export type UserProfileCardData = {
     relationshipStatus: RelationshipStatus;
     requestId: number | null;
 };
+
+export type UserLocation = {
+    userId: number;
+    name: string;
+    latitude: number;
+    longitude: number;
+};
+
+export type UserLocationResponse = {
+    location: UserLocation;
+};
+
+export type LocationFromData = Omit<UserLocation, "userId">;

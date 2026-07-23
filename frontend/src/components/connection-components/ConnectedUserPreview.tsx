@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { API_URL } from "../../api";
 import type { Profile } from "../../types";
 import { mapProfileResponseToProfile } from "../../utils/mappers";
-import ProfileAvatar from "../ProfileAvatar";
+import ProfileAvatar from "../profile-components/ProfileAvatar";
 import { useModal } from "../../context/ModalProvider";
 
 type ConnectedUserPreviewProps = {

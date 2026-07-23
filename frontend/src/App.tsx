@@ -14,7 +14,7 @@ import ProfilePage from "./pages/ProfilePage";
 import TestPage from "./pages/TestPage";
 import Dashboard from "./pages/Dashboard";
 
-import type { User, Profile, Page } from "./types";
+import type { User, Profile, Page, UserLocationResponse } from "./types";
 
 // TypeScript may complain about missing type declarations for this side-effect CSS import.
 // @ts-ignore
@@ -30,6 +30,13 @@ function App() {
     const [hasUnreadMessages, setHasUnreadMessages] = useState<boolean>(false);
     const [incomingRequestsCount, setIncomingRequestsCount] = useState(0);
     const [connectionsUpdateTrigger, setConnectionsUpdateTrigger] = useState(0);
+    const [hasLocation, setHasLocation] = useState(false);
+
+    const hasCompleteProfile = Boolean(profile?.isComplete);
+    const hasPreferredGenders = Boolean(profile?.preferredGenders.length);
+
+    const isUserSetupComplete =
+        hasCompleteProfile && hasPreferredGenders && location;
 
     function handleOpenChat(chatId: number) {
         setOpenChatId(chatId);
@@ -48,6 +55,34 @@ function App() {
     function handleConnectionRequestsUpdated() {
         loadIncomingRequestsCount();
         setConnectionsUpdateTrigger((previous) => previous + 1);
+    }
+
+    async function loadUserLocation() {
+        try {
+            if (!currentUser || !profile) {
+                return;
+            }
+
+            const response = await fetch(`${API_URL}/locations/`, {
+                credentials: "include",
+            });
+
+            if (response.status === 404) {
+                setHasLocation(false);
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Failde to load user location");
+            }
+
+            const data: UserLocationResponse = await response.json();
+
+            setHasLocation(Boolean(data.location));
+        } catch (error) {
+            console.error("Failde to load user location", error);
+            setHasLocation(false);
+        }
     }
 
     async function loadIncomingRequestsCount() {
@@ -166,9 +201,13 @@ function App() {
             );
         }
 
-        if (!profile?.isComplete) {
+        if (!isUserSetupComplete) {
             return (
-                <ProfilePage profile={profile} onProfileSaved={setProfile} />
+                <ProfilePage
+                    profile={profile}
+                    onProfileSaved={setProfile}
+                    forceEditing={true}
+                />
             );
         }
 
@@ -204,7 +243,11 @@ function App() {
 
         if (activePage === "profile") {
             return (
-                <ProfilePage profile={profile} onProfileSaved={setProfile} />
+                <ProfilePage
+                    profile={profile}
+                    onProfileSaved={setProfile}
+                    forceEditing={false}
+                />
             );
         }
 
