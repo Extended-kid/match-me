@@ -67,6 +67,7 @@ function ProfilePage({ profile, onProfileSaved }: ProfilePageProps) {
                     isOnline={true}
                     setIsEditing={setIsEditing}
                     display={display}
+                    relationshipStatus="own"
                 />
             ) : (
                 <ProfileForm
