@@ -2,7 +2,7 @@
 import { SyntheticEvent, useEffect, useState } from "react";
 import { API_URL } from "../api";
 import RecommendationCard from "../components/RecommendationCard";
-import UserProfileModal from "../components/UserProfileModal";
+import UserProfileModal from "../components/profile-components/UserProfileModal";
 import * as profileActions from "../api/profileActions";
 
 function display(value: string | number | null | undefined) {
@@ -10,17 +10,16 @@ function display(value: string | number | null | undefined) {
 }
 
 const minDistance = 0;
-const maxDistance = 100;
+const maxDistance = 200;
 
 function RecommendationsPage() {
-
     const [lookupId, setLookupId] = useState("");
     const [message, setMessage] = useState("");
     const [page, setPage] = useState(0);
     const [recommendedIds, setRecommendedIds] = useState<number[]>([]);
     const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
-    const [preferedDistance, setPreferedDistance] = useState(100);
-    const [appliedDistance, setAppliedDistance] = useState(100);
+    const [preferedDistance, setPreferedDistance] = useState(maxDistance);
+    const [appliedDistance, setAppliedDistance] = useState(maxDistance);
 
     const CARDS_PER_PAGE = 3;
     const totalPages = Math.ceil(recommendedIds.length / CARDS_PER_PAGE);
@@ -50,7 +49,7 @@ function RecommendationsPage() {
                             type="range"
                             name="Max distance"
                             min={0}
-                            max={100}
+                            max={maxDistance}
                             value={preferedDistance}
                             onChange={(event) =>
                                 handlePreferedDistanceChange(
