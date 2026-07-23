@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import UserProfileModal from "../components/UserProfileModal";
+import UserProfileModal from "../components/profile-components/UserProfileModal";
 
 type ActiveModal =
     | {

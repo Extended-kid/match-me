@@ -98,6 +98,13 @@ CREATE TABLE chat_read_status (
     PRIMARY KEY (chat_id, user_id)
 );
 
+CREATE TABLE user_locations (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    name TEXT NOT NULL CHECK (char_length(trim(name)) > 0),
+    latitude DOUBLE PRECISION NOT NULL CHECK (latitude BETWEEN -90 AND 90),
+    longitude DOUBLE PRECISION NOT NULL CHECK (longitude BETWEEN -180 AND 180)
+);
+
 DO $$
 BEGIN
     IF NOT EXISTS (

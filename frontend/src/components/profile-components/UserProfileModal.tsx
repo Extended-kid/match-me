@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { API_URL } from "../api";
-import type { Profile, RelationshipStatus, UserInterest } from "../types";
-import { mapProfileResponseToProfile } from "../utils/mappers";
+import { API_URL } from "../../api";
+import type { Profile, RelationshipStatus, UserInterest } from "../../types";
+import { mapProfileResponseToProfile } from "../../utils/mappers";
 import ProfileCard from "./ProfileCard";
 import { createPortal } from "react-dom";
-import { socket } from "../socket";
+import { socket } from "../../socket";
 
 type UserProfileModalProps = {
     userId: number;

@@ -2,7 +2,7 @@ import IncomingRequestsList from "../components/connection-components/IncomingRe
 import SentRequestsList from "../components/connection-components/SentRequestsList";
 import { useEffect, useState, useMemo } from "react";
 import { API_URL } from "../api";
-import ProfileAvatar from "../components/ProfileAvatar";
+import ProfileAvatar from "../components/profile-components/ProfileAvatar";
 import { useModal } from "../context/ModalProvider";
 
 type DashboardProps = {
