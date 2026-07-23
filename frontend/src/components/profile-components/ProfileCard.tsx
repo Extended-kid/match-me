@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Profile, RelationshipStatus } from "../types";
-import * as profileActions from "../api/profileActions";
+import { Profile, RelationshipStatus } from "../../types";
+import * as profileActions from "../../api/profileActions";
 
 type ProfileCardProps = {
     profile: Profile;
@@ -10,6 +10,7 @@ type ProfileCardProps = {
     interests?: { name: string; importance: number }[];
     relationshipStatus?: RelationshipStatus;
     requestId?: number | null;
+    onEdit?: () => void;
     onMessage?: (chatId: number) => void;
     onNotInterested?: (userId: number) => Promise<void> | void;
 };
@@ -128,6 +129,7 @@ function ProfileCard({
     interests,
     relationshipStatus,
     requestId,
+    onEdit,
     onMessage,
     onNotInterested,
 }: ProfileCardProps) {
@@ -287,6 +289,13 @@ function ProfileCard({
     return (
         <div className="profile-summary">
             <div className={`${className}-header`}>
+                <button
+                    type="button"
+                    className="profile-edit-button"
+                    onClick={onEdit}
+                >
+                    edit
+                </button>
                 {profile.profilePictureUrl ? (
                     <img
                         className={`profile-avatar ${className}-image`}
