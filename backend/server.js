@@ -12,6 +12,7 @@ import userInterestsRoutes from "./routes/userInterests.js";
 import interestsRoutes from "./routes/interests.js";
 import recommendationsRoutes from "./routes/recommendations.js";
 import connectionsRoutes from "./routes/connections.js";
+import locationRoutes from "./routes/locations.js"
 import usersRoutes from "./routes/users.js";
 import chatsRoutes from "./routes/chats.js";
 
@@ -45,6 +46,7 @@ app.use("/api/recommendations", recommendationsRoutes);
 app.use("/api/connections", connectionsRoutes);
 app.use("/api/users", usersRoutes);
 app.use("/api/chats", chatsRoutes);
+app.use("/api/locations", locationRoutes)
 
 const server = http.createServer(app);
 const PORT = process.env.PORT || 3000;
