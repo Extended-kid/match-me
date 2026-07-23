@@ -36,7 +36,7 @@ function App() {
     const hasPreferredGenders = Array.isArray(profile?.preferredGenders) && profile.preferredGenders.length > 0;
 
     const isUserSetupComplete =
-        hasCompleteProfile && hasPreferredGenders && hasLocation;
+        hasCompleteProfile && hasPreferredGenders && location;
 
     function handleOpenChat(chatId: number) {
         setOpenChatId(chatId);
