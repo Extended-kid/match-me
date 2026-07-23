@@ -1,119 +1,80 @@
-import ProfileForm from "../components/ProfileForm";
-import type { Profile } from "../types";
-import React from "react";
-import ProfileCard from "../components/ProfileCard";
+import ProfileForm from "../components/profile-components/ProfileForm";
+import type { Profile, UserLocation, UserLocationResponse } from "../types";
+import React, { useEffect, useState } from "react";
+import ProfileCard from "../components/profile-components/ProfileCard";
 import { API_URL } from "../api";
 
 type ProfilePageProps = {
     profile: Profile | null;
     onProfileSaved: (profile: Profile) => void;
+    forceEditing?: boolean;
 };
 
 function display(value: string | number | null | undefined) {
     return value ?? "Not provided";
 }
 
-function ProfilePage({ profile, onProfileSaved }: ProfilePageProps) {
-    const [isEditing, setIsEditing] = React.useState(false);
-    const [preferredGenders, setPreferredGenders] = React.useState<string[]>(
-        profile?.preferredGenders ?? [],
-    );
+function ProfilePage({
+    profile,
+    onProfileSaved,
+    forceEditing,
+}: ProfilePageProps) {
+    const [userLocation, setUserLocation] = useState<UserLocation>();
+    const [isEditing, setIsEditing] = useState(forceEditing ?? false);
 
-    const showSummary = profile && profile.isComplete && !isEditing;
+    useEffect(() => {
+        async function loadUserLocation() {
+            try {
+                const response = await fetch(`${API_URL}/locations/`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    credentials: "include",
+                });
 
-    function toggleGender(gender: string) {
-        setPreferredGenders((currentGenders) =>
-            currentGenders.includes(gender)
-                ? currentGenders.filter(
-                      (currentGender) => currentGender !== gender,
-                  )
-                : [...currentGenders, gender],
-        );
-    }
+                if (response.status === 404) {
+                    setUserLocation(undefined);
+                    return;
+                }
 
-    async function savePreferredGenders(event: React.FormEvent) {
-        event.preventDefault();
-        const response = await fetch(`${API_URL}/profile`, {
-            method: "PUT",
-            credentials: "include",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                name: profile?.name,
-                age: profile?.age,
-                city: profile?.city,
-                gender: profile?.gender,
-                profilePictureUrl: profile?.profilePictureUrl,
-                aboutMe: profile?.aboutMe,
-                preferredGenders,
-            }),
-        });
-        if (response.ok) {
-            const data = await response.json();
-            onProfileSaved(data.profile);
+                if (!response.ok) {
+                    throw new Error("Failde to load user location");
+                }
+
+                const data: UserLocationResponse = await response.json();
+
+                setUserLocation(data.location);
+            } catch (error) {
+                console.error("Failde to load user location", error);
+                setUserLocation(undefined);
+            }
         }
-    }
-
-    React.useEffect(() => {
-        setPreferredGenders(profile?.preferredGenders ?? []);
+        loadUserLocation();
     }, [profile]);
 
     return (
         <section className="profile-section">
-            <h2>Profile</h2>
+            {!isEditing && <h2>Profile</h2>}
 
-            {showSummary ? (
-                <ProfileCard
-                    profile={profile}
-                    isOnline={true}
-                    setIsEditing={setIsEditing}
-                    display={display}
-                />
-            ) : (
+            {isEditing || !profile ? (
                 <ProfileForm
                     profile={profile}
+                    userLocation={userLocation ?? null}
                     onProfileSaved={(savedProfile) => {
                         onProfileSaved(savedProfile);
                         setIsEditing(false);
                     }}
                 />
+            ) : (
+                <ProfileCard
+                    profile={profile}
+                    isOnline={true}
+                    setIsEditing={setIsEditing}
+                    display={display}
+                    onEdit={() => setIsEditing(true)}
+                />
             )}
-
-            <div className="gender-preference-section">
-                <h4>Gender Preference</h4>
-                <form onSubmit={savePreferredGenders}>
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="gender"
-                            value="Male"
-                            checked={preferredGenders.includes("Male")}
-                            onChange={() => toggleGender("Male")}
-                        />
-                        Male
-                    </label>
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="gender"
-                            value="Female"
-                            checked={preferredGenders.includes("Female")}
-                            onChange={() => toggleGender("Female")}
-                        />
-                        Female
-                    </label>
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="gender"
-                            value="Non-binary"
-                            checked={preferredGenders.includes("Non-binary")}
-                            onChange={() => toggleGender("Non-binary")}
-                        />
-                        Non-binary
-                    </label>
-                    <button type="submit">Save preferences</button>
-                </form>
-            </div>
         </section>
     );
 }
