@@ -55,7 +55,18 @@ function ProfilePage({
 
     return (
         <section className="profile-section">
-            {!isEditing && <h2>Profile</h2>}
+            {!isEditing && (
+                <div className="profile-section-title">
+                    <h2>Profile</h2>
+                    <button
+                        type="button"
+                        className="profile-edit-button"
+                        onClick={() => setIsEditing(true)}
+                    >
+                        🪶
+                    </button>
+                </div>
+            )}
 
             {isEditing || !profile ? (
                 <ProfileForm
@@ -67,13 +78,15 @@ function ProfilePage({
                     }}
                 />
             ) : (
-                <ProfileCard
-                    profile={profile}
-                    isOnline={true}
-                    setIsEditing={setIsEditing}
-                    display={display}
-                    onEdit={() => setIsEditing(true)}
-                />
+                <div className="profile-section-profile-card">
+                    <ProfileCard
+                        profile={profile}
+                        isOnline={true}
+                        setIsEditing={setIsEditing}
+                        display={display}
+                        onEdit={() => setIsEditing(true)}
+                    />
+                </div>
             )}
         </section>
     );

@@ -180,8 +180,6 @@ function ProfileForm({
                 setMessage(locationData.message || "Failed to update profile");
                 return;
             }
-            console.log(locationData);
-            console.log("your location: ", userLocation);
 
             setMessage("Profile updated!");
             onProfileSaved(profileData.profile);
@@ -197,6 +195,7 @@ function ProfileForm({
 
             <form onSubmit={handleSubmit} className="profile-form-container">
                 <section className="profile-form-profile-fields">
+                    <h4 className="profile-form-title">profile</h4>
                     <input
                         name="name"
                         value={formData.name}

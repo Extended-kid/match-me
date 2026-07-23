@@ -289,13 +289,6 @@ function ProfileCard({
     return (
         <div className="profile-summary">
             <div className={`${className}-header`}>
-                <button
-                    type="button"
-                    className="profile-edit-button"
-                    onClick={onEdit}
-                >
-                    edit
-                </button>
                 {profile.profilePictureUrl ? (
                     <img
                         className={`profile-avatar ${className}-image`}
