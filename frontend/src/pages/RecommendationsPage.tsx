@@ -11,11 +11,9 @@ function RecommendationsPage() {
     const [page, setPage] = useState(0);
     const [recommendedIds, setRecommendedIds] = useState<number[]>([]);
     const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
-    const [cardsPerPage, setCardsPerPage] = useState(() =>
-        window.innerWidth <= 1024 ? 1 : 3,
-    );
 
-    const totalPages = Math.ceil(recommendedIds.length / cardsPerPage);
+    const CARDS_PER_PAGE = 3;
+    const totalPages = Math.ceil(recommendedIds.length / CARDS_PER_PAGE);
 
     async function loadRecommendations() {
         const response = await fetch(`${API_URL}/recommendations`, {
@@ -30,19 +28,6 @@ function RecommendationsPage() {
     useEffect(() => {
         loadRecommendations();
     }, []);
-
-    useEffect(() => {
-        function handleResize() {
-            setCardsPerPage(window.innerWidth <= 1024 ? 1 : 3);
-        }
-
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-
-    useEffect(() => {
-        setPage(0);
-    }, [cardsPerPage]);
 
     async function handleLookup(event: SyntheticEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -91,8 +76,8 @@ function RecommendationsPage() {
                 <div className="recommendation-cards-container">
                     {recommendedIds
                         .slice(
-                            page * cardsPerPage,
-                            page * cardsPerPage + cardsPerPage,
+                            page * CARDS_PER_PAGE,
+                            page * CARDS_PER_PAGE + CARDS_PER_PAGE,
                         )
                         .map((userId) => (
                             <RecommendationCard
