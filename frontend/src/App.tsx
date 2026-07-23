@@ -33,10 +33,10 @@ function App() {
     const [hasLocation, setHasLocation] = useState(false);
 
     const hasCompleteProfile = Boolean(profile?.isComplete);
-    const hasPreferredGenders = Boolean(profile?.preferredGenders.length);
+    const hasPreferredGenders = Array.isArray(profile?.preferredGenders) && profile.preferredGenders.length > 0;
 
     const isUserSetupComplete =
-        hasCompleteProfile && hasPreferredGenders && location;
+        hasCompleteProfile && hasPreferredGenders && hasLocation;
 
     function handleOpenChat(chatId: number) {
         setOpenChatId(chatId);
