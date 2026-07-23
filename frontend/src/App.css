@@ -2094,24 +2094,12 @@ body {
         margin: 12px;
         padding: 36px;
         min-height: calc(100vh - 24px);
-        min-height: calc(100svh - 24px);
-        min-height: calc(100dvh - 24px);
         font-size: 24px;
-    }
-
-    .main:not(.main-chats) {
-        min-height: calc(100vh - 24px);
-        min-height: calc(100svh - 24px);
-        min-height: calc(100dvh - 24px);
     }
 
     .main-chats {
         height: calc(100vh - 24px);
-        height: calc(100svh - 24px);
-        height: calc(100dvh - 24px);
         min-height: calc(100vh - 24px);
-        min-height: calc(100svh - 24px);
-        min-height: calc(100dvh - 24px);
     }
 
     .title {
