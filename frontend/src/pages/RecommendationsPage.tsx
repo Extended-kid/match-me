@@ -6,6 +6,7 @@ import UserProfileModal from "../components/UserProfileModal";
 import * as profileActions from "../api/profileActions";
 
 function RecommendationsPage() {
+    
     const [lookupId, setLookupId] = useState("");
     const [message, setMessage] = useState("");
     const [page, setPage] = useState(0);
