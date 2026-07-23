@@ -27,13 +27,11 @@ function RecommendationsPage() {
     function renderDistanceSlider() {
         return (
             <div className="recommendation-header">
-                <h1 className="recommendation-title">recommendations</h1>
-                <span className="recommendation-count">
-                    {recommendedIds.length}
-                </span>
+                <h1 className="recommendation-title">distance</h1>
+                
                 <div className="distance-control">
                     <div className="distance-info">
-                        <span className="distance-label">Distance</span>
+                        <span className="distance-label"></span>
                         <span className="distance-value">
                             <span className="distance-distance">
                                 {preferedDistance}
@@ -116,7 +114,11 @@ function RecommendationsPage() {
                 <div className="recommendation-content">
                     <h2 className="recommendations-subtitle">
                         People near you
+                        <span className="recommendation-count">
+                            {recommendedIds.length}
+                        </span>
                     </h2>
+
                     <div className="recommendation-carousel">
                         <button
                             className="carousel-arrow"
