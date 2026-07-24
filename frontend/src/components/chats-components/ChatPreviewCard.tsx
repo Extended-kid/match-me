@@ -13,9 +13,15 @@ type ChatPreviewCardProps = {
     chatData: ChatData;
     onOpen: (chatId: number) => void;
     isActive: boolean;
+    onUserSelect: () => void;
 };
 
-function ChatPreviewCard({ chatData, onOpen, isActive }: ChatPreviewCardProps) {
+function ChatPreviewCard({
+    chatData,
+    onOpen,
+    isActive,
+    onUserSelect,
+}: ChatPreviewCardProps) {
     const {
         chatId,
         receiverUserId,
@@ -33,6 +39,15 @@ function ChatPreviewCard({ chatData, onOpen, isActive }: ChatPreviewCardProps) {
         });
 
     const className: string = "chat-preview-card";
+
+    function handleClick() {
+        if (isActive) {
+            onUserSelect();
+            return;
+        }
+
+        onOpen(chatId);
+    }
 
     async function loadProfilePictureData(userId: number) {
         try {
@@ -87,7 +102,7 @@ function ChatPreviewCard({ chatData, onOpen, isActive }: ChatPreviewCardProps) {
                 className={`${className}-button${
                     isActive ? ` ${className}-button-active` : ""
                 }`}
-                onClick={() => onOpen(chatId)}
+                onClick={handleClick}
                 type="button"
             >
                 <div className={`${className}-content`}>

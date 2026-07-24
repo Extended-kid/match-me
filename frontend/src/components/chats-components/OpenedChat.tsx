@@ -12,6 +12,7 @@ type OpenChatProps = {
     chatId: number;
     currentUser: ChatUserData;
     receiverUser: ChatUserData;
+    onSelectUser: (userId: number) => void;
 };
 
 type TypingEvent = {
@@ -20,7 +21,12 @@ type TypingEvent = {
     senderName?: string;
 };
 
-function OpenChat({ chatId, currentUser, receiverUser }: OpenChatProps) {
+function OpenChat({
+    chatId,
+    currentUser,
+    receiverUser,
+    onSelectUser,
+}: OpenChatProps) {
     const [loadedMessages, setLoadedMessages] = useState<MessageData[]>([]);
     const [offsetPosition, setOffsetPosition] = useState<number>(0);
     const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -43,6 +49,7 @@ function OpenChat({ chatId, currentUser, receiverUser }: OpenChatProps) {
 
         return {
             id: message.id,
+            senderId: message.sender_id,
             senderName,
             senderPictureUrl,
             sendingTime: message.created_at,
@@ -176,6 +183,7 @@ function OpenChat({ chatId, currentUser, receiverUser }: OpenChatProps) {
                 messages={loadedMessages}
                 onLoadOlderMessages={handleLoadOlderMessages}
                 scrollToBottomTrigger={scrollToBottomTrigger}
+                onSelectUser={onSelectUser}
             />
 
             {Object.keys(typingUsers).length > 0 && (

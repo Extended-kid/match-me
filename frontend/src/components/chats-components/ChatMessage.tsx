@@ -1,19 +1,24 @@
+import { useState } from "react";
 import { timeToHHMMOptionalDDMM } from "../../utils/timeFormatter";
 
 type ChatMessageProps = {
+    senderId: number;
     senderName: string;
     senderPictureUrl: string | null;
     sendingTime: string;
     messageText: string;
     showSenderInfo?: boolean;
+    onSelectUser: (userId: number) => void;
 };
 
 function ChatMessage({
+    senderId,
     senderName,
     senderPictureUrl,
     sendingTime,
     messageText,
     showSenderInfo = true,
+    onSelectUser,
 }: ChatMessageProps) {
     const className = "chat-message";
 
@@ -36,10 +41,12 @@ function ChatMessage({
                                 className={`${className}-avatar`}
                                 src={senderPictureUrl}
                                 alt={`${senderName} profile`}
+                                onClick={() => onSelectUser(senderId)}
                             />
                         ) : (
                             <div
                                 className={`${className}-avatar ${className}-avatar-placeholder`}
+                                onClick={() => onSelectUser(senderId)}
                             >
                                 {senderName
                                     .toString()

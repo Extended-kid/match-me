@@ -3,6 +3,7 @@ import { ChatUserData, User } from "../types";
 import OpenedChat from "../components/chats-components/OpenedChat";
 import { useEffect, useState } from "react";
 import { API_URL } from "../api";
+import UserProfileModal from "../components/profile-components/UserProfileModal";
 
 type ChatsPageProps = {
     currentUser: User;
@@ -18,8 +19,13 @@ type ChatUsersState = {
 
 function ChatsPage({ currentUser, openChatId, onOpenChat }: ChatsPageProps) {
     const [chatUsers, setChatUsers] = useState<ChatUsersState | null>(null);
+    const [profileUserId, setProfileUserId] = useState<number | null>(null);
 
     const className = "chats-page";
+
+    function handleOpenModal(userId: number) {
+        setProfileUserId(userId);
+    }
 
     useEffect(() => {
         if (!openChatId) {
@@ -81,6 +87,7 @@ function ChatsPage({ currentUser, openChatId, onOpenChat }: ChatsPageProps) {
                     currentUserId={currentUser.id}
                     openChatId={openChatId}
                     onChatSelect={onOpenChat}
+                    onUserSelect={handleOpenModal}
                 />
             </div>
 
@@ -91,6 +98,7 @@ function ChatsPage({ currentUser, openChatId, onOpenChat }: ChatsPageProps) {
                         chatId={openChatId}
                         currentUser={chatUsers.currentUser}
                         receiverUser={chatUsers.receiverUser}
+                        onSelectUser={handleOpenModal}
                     />
                 ) : openChatId ? (
                     <div className={className + "-empty"}>
@@ -98,6 +106,12 @@ function ChatsPage({ currentUser, openChatId, onOpenChat }: ChatsPageProps) {
                     </div>
                 ) : null}
             </div>
+            {profileUserId !== null && (
+                <UserProfileModal
+                    userId={profileUserId}
+                    onClose={() => setProfileUserId(null)}
+                />
+            )}
         </section>
     );
 }

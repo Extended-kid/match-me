@@ -12,12 +12,14 @@ type ChatsListProps = {
     currentUserId: number;
     openChatId: number | null;
     onChatSelect: (chatId: number) => void;
+    onUserSelect: (userId: number) => void;
 };
 
 function ChatsList({
     currentUserId,
     openChatId,
     onChatSelect,
+    onUserSelect,
 }: ChatsListProps) {
     const [chats, setChats] = useState<Chats>({
         chats: [],
@@ -269,6 +271,9 @@ function ChatsList({
                             chatData={chat}
                             onOpen={handleChatSelect}
                             isActive={chat.chatId === openChatId}
+                            onUserSelect={() =>
+                                onUserSelect(chat.receiverUserId)
+                            }
                         />
                     ))
                 )}

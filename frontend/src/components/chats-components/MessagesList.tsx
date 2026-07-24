@@ -3,6 +3,7 @@ import ChatMessage from "./ChatMessage";
 
 export type MessageData = {
     id: number;
+    senderId: number;
     senderName: string;
     senderPictureUrl: string | null;
     sendingTime: string;
@@ -14,12 +15,14 @@ type MessagesListProps = {
     messages: MessageData[];
     onLoadOlderMessages: () => void;
     scrollToBottomTrigger: number;
+    onSelectUser: (userId: number) => void;
 };
 
 function MessagesList({
     messages,
     onLoadOlderMessages,
     scrollToBottomTrigger,
+    onSelectUser,
 }: MessagesListProps) {
     const className = "messages-list";
     const messagesBodyRef = useRef<HTMLDivElement | null>(null);
@@ -60,11 +63,13 @@ function MessagesList({
                 {messages.map((message) => (
                     <ChatMessage
                         key={message.id}
+                        senderId={message.senderId}
                         senderName={message.senderName}
                         senderPictureUrl={message.senderPictureUrl}
                         sendingTime={message.sendingTime}
                         messageText={message.messageText}
                         showSenderInfo={message.showSenderInfo}
+                        onSelectUser={() => onSelectUser(message.senderId)}
                     />
                 ))}
             </div>
