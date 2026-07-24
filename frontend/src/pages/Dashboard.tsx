@@ -4,6 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import { API_URL } from "../api";
 import ProfileAvatar from "../components/profile-components/ProfileAvatar";
 import { useModal } from "../context/ModalProvider";
+import UserProfileModal from "../components/profile-components/UserProfileModal";
 
 type DashboardProps = {
     connectionsUpdateTrigger: number;
@@ -18,12 +19,17 @@ type FriendCard = {
 function Dashboard({ connectionsUpdateTrigger }: DashboardProps) {
     const [friends, setFriends] = useState<FriendCard[]>([]);
     const [page, setPage] = useState(0);
+    const [profileUserId, setProfileUserId] = useState<number | null>(null);
     const [cardsPerPage, setCardsPerPage] = useState(() =>
         window.innerWidth <= 640 ? 2 : 8,
     );
     const { openProfileModal } = useModal();
 
     const totalPages = Math.ceil(friends.length / cardsPerPage);
+
+    function handleOpenModal(userId: number) {
+        setProfileUserId(userId);
+    }
 
     useEffect(() => {
         async function loadFriends() {
@@ -136,14 +142,22 @@ function Dashboard({ connectionsUpdateTrigger }: DashboardProps) {
             <div className="incoming-requests">
                 <IncomingRequestsList
                     connectionsUpdateTrigger={connectionsUpdateTrigger}
+                    onSelectUser={handleOpenModal}
                 />
             </div>
 
             <div className="sent-requests">
                 <SentRequestsList
                     connectionsUpdateTrigger={connectionsUpdateTrigger}
+                    onSelectUser={handleOpenModal}
                 />
             </div>
+            {profileUserId !== null && (
+                <UserProfileModal
+                    userId={profileUserId}
+                    onClose={() => setProfileUserId(null)}
+                />
+            )}
         </section>
     );
 }

@@ -5,10 +5,12 @@ import IncomingRequestPreview from "./IncomingRequestPreview";
 
 type IncomingRequestsListProps = {
     connectionsUpdateTrigger: number;
+    onSelectUser: (userId: number) => void;
 };
 
 function IncomingRequestsList({
     connectionsUpdateTrigger,
+    onSelectUser,
 }: IncomingRequestsListProps) {
     const [requests, setRequests] = useState<ConnectionRequest[]>([]);
 
@@ -55,6 +57,7 @@ function IncomingRequestsList({
                             key={request.id}
                             request={request}
                             onRequestHandled={handleRequestHandled}
+                            onSelectUser={() => onSelectUser(request.userId)}
                         />
                     ))}
                 </div>

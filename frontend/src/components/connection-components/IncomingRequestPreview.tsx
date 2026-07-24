@@ -7,6 +7,7 @@ import ProfileAvatar from "../profile-components/ProfileAvatar";
 type IncomingRequestPreviewProps = {
     request: ConnectionRequest;
     onRequestHandled: (requestId: number) => void;
+    onSelectUser: () => void;
 };
 
 type RequestUserPreview = {
@@ -17,6 +18,7 @@ type RequestUserPreview = {
 function IncomingRequestPreview({
     request,
     onRequestHandled,
+    onSelectUser,
 }: IncomingRequestPreviewProps) {
     const className = "incoming-request-preview";
     const [userPreview, setUserPreview] = useState<RequestUserPreview | null>(
@@ -96,6 +98,7 @@ function IncomingRequestPreview({
                     userName={userPreview?.name ?? "?"}
                     userPictureUrl={userPreview?.profilePictureUrl ?? null}
                     className={`${className}-avatar`}
+                    onClick={onSelectUser}
                 />
 
                 <span className={`${className}-name`}>

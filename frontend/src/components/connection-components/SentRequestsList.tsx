@@ -5,9 +5,13 @@ import SentRequestPreview from "./SentRequestPreview";
 
 type SentRequestsListProps = {
     connectionsUpdateTrigger: number;
+    onSelectUser: (userId: number) => void;
 };
 
-function SentRequestsList({ connectionsUpdateTrigger }: SentRequestsListProps) {
+function SentRequestsList({
+    connectionsUpdateTrigger,
+    onSelectUser,
+}: SentRequestsListProps) {
     const [requests, setRequests] = useState<ConnectionRequest[]>([]);
 
     useEffect(() => {
@@ -50,6 +54,7 @@ function SentRequestsList({ connectionsUpdateTrigger }: SentRequestsListProps) {
                             key={request.id}
                             request={request}
                             onRequestDeleted={handleRequestDeleted}
+                            onUserSelect={() => onSelectUser(request.userId)}
                         />
                     ))}
                 </div>
