@@ -122,6 +122,14 @@ function ProfileForm({
         });
     }
 
+    async function handleUseCurrentLocation() {
+        try {
+        } catch (error) {
+            console.error("Location request failed:", error);
+            setMessage("Location failed. Check console.");
+        }
+    }
+
     function validateForm(): string | null {
         return validationRules.find((rule) => rule.isInvalid)?.message ?? null;
     }
