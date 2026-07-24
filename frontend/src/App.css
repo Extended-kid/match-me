@@ -582,8 +582,7 @@ body {
 
 .profile-form-profile-fields,
 .profile-form-gender-fields,
-.profile-form-location-fields
- {
+.profile-form-location-fields {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -607,7 +606,7 @@ body {
 .profile-form-gender-fields {
     grid-column: 2;
     grid-row: 2;
-    height:auto;
+    height: auto;
 }
 
 .profile-form-genders {
@@ -659,7 +658,6 @@ body {
 .profile-form-submit-container {
     grid-column: 2;
     grid-row: 3;
-
 }
 
 .profile-form button {
@@ -827,7 +825,8 @@ body {
     margin: 0;
     font-size: medium;
     letter-spacing: 0.5px;
-
+    min-width: 0;
+    flex: 1 1 auto;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -838,17 +837,16 @@ body {
     align-items: center;
     grid-column: 2;
     grid-row: 1;
-
     min-width: 0;
+    gap: 6px;
 }
 
 .chat-preview-card-status {
     width: 10px;
     height: 10px;
-
-    margin-left: 6px;
-
     border-radius: 50%;
+    flex: 0 0 10px;
+    margin-left: 0;
 }
 
 .chat-preview-card-status-online {
@@ -1143,7 +1141,7 @@ body {
 }
 
 .profile-edit-button:hover {
-    transform:translateY(-4px)
+    transform: translateY(-4px);
 }
 
 .profile-summary button {
@@ -1240,8 +1238,6 @@ body {
     background: linear-gradient(135deg, #1d4ed8, #2563eb);
 }
 
-
-
 /* =========================
    Recommendations Page
    ========================= */
@@ -1261,7 +1257,6 @@ body {
     flex-direction: column;
     padding: 14px;
     height: 100%;
-
 
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1379,7 +1374,7 @@ body {
     box-sizing: border-box;
     overflow: hidden;
     text-overflow: ellipsis;
-    
+
     background: linear-gradient(
         135deg,
         rgba(37, 99, 235, 0.1),
@@ -1473,8 +1468,6 @@ body {
     border: 3px solid #e3edfc;
     flex-shrink: 0;
 }
-
-
 
 .profile-card-header-content {
     display: flex;
@@ -2231,36 +2224,102 @@ body {
 /* ===================
    RESPONSIVENESS
    =================== */
-/* --- TABLET AND PHONE VIEW --- */
-@media (max-width: 1366px) {
-    .main {
-        margin: 12px;
-        padding: 20px;
-        min-height: calc(100vh - 24px);
+/* --- IPAD PRO / LARGE TABLET TUNING --- */
+@media (min-width: 900px) and (max-width: 1366px) {
+    .dashboard {
+        align-content: start;
+        align-items: start;
     }
 
-    .main:not(.main-chats) {
-        min-height: calc(100vh - 24px);
+    .dashboard > * {
+        align-self: start;
+    }
+
+    .recommendation-content {
+        height: auto;
+        min-height: 420px;
+        max-height: 520px;
+        align-self: start;
+    }
+
+    .main {
+        min-height: auto;
+        height: auto;
+        align-content: start;
+        grid-template-rows: auto auto;
+    }
+
+    .messages-list-body {
+        min-height: 600px;
+        max-height: 650px;
+        overflow-y: auto;
+    }
+}
+
+/* --- TABLET VIEW --- */
+@media (min-width: 641px) and (max-width: 899px) {
+    .dashboard {
+        align-content: start;
+        align-items: start;
+    }
+
+    .dashboard > * {
+        align-self: start;
+    }
+
+    .recommendation-content {
+        height: auto;
+        align-self: start;
+    }
+
+    .recommendation-carousel {
+        gap: 12px;
+        align-items: center;
+    }
+
+    .recommendation-cards-container {
+        flex: 1;
+        margin: 0;
+        justify-content: center;
+        gap: 60px;
+    }
+}
+
+/* --- PHONE VIEW --- */
+@media (max-width: 640px) {
+    .main {
+        overflow-x: hidden;
+        margin: 0 auto;
+        border-radius: 0;
     }
 
     .app-header {
+        flex-direction: column;
         align-items: stretch;
+        min-width: 0;
+    }
+
+    .header-actions {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
     }
 
     .header-nav {
+        display: flex;
         width: 100%;
-        flex-wrap: wrap;
-        gap: 8px;
+        min-width: 0;
+        max-width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        gap: 12px;
     }
 
-    .header-nav-button,
-    .header-button {
-        min-height: 42px;
-    }
-
-    .profile-summary,
-    .gender-preference-section {
-        width: 100%;
+    .header-nav-button {
+        flex: 0 0 auto;
     }
 
     .dashboard {
@@ -2272,584 +2331,185 @@ body {
             "sent";
     }
 
-    .recommendations-page {
-        align-content: start;
-    }
-
-    .recommendation-carousel {
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        margin-top: 20px;
-    }
-
-    .recommendation-cards-container {
-        width: auto;
-        display: flex;
-        justify-content: center;
-        flex-wrap: nowrap;
-    }
-
-    .carousel-arrow {
-        flex-shrink: 0;
-    }
-
-    .recommendation-card {
-        width: min(420px, 100%);
-        max-width: 100%;
-        height: auto;
-        min-height: 260px;
-    }
-
-    .chats-page {
-        flex-direction: row;
-    }
-
-    .chats-page-sidebar {
-        width: 280px;
-        min-width: 240px;
-        max-height: none;
-        border-right: 1px solid rgba(255, 255, 255, 0.2);
-        border-bottom: none;
-    }
-
-    .chats-page-main {
-        min-height: 0;
-    }
-}
-
-/* --- IPAD PRO / LARGE TABLET TUNING --- */
-@media (min-width: 900px) and (max-width: 1366px) {
-    .main {
-        max-width: min(96vw, 1240px);
-        margin: 12px;
-        padding: 36px;
-        min-height: calc(100vh - 24px);
-        font-size: 24px;
-    }
-
-    .main-chats {
-        height: calc(100vh - 24px);
-        min-height: calc(100vh - 24px);
-    }
-
-    .title {
-        font-size: 60px;
-    }
-
-    h2 {
-        font-size: 2.1rem;
-    }
-
-    h3 {
-        font-size: 1.55rem;
-    }
-
-    p,
-    label,
-    button,
-    input,
-    select,
-    textarea {
-        font-size: 1.12rem;
-    }
-
-    .header-nav-button,
-    .header-button {
-        font-size: 1.15rem;
-        padding: 12px 22px;
-    }
-
-    .profile-summary,
-    .gender-preference-section {
-        padding: 30px;
-    }
-
     .dashboard .incoming-requests,
     .dashboard .sent-requests {
-        min-height: 540px;
-        height: min(64dvh, 680px);
-        padding: 18px;
+        width: 100%;
+        min-width: 0;
+        height: 300px;
+        min-height: 300px;
     }
 
     .dashboard .incoming-requests-list-scroll,
     .dashboard .sent-requests-list-scroll {
-        max-height: none;
-    }
-
-    .modal {
-        width: min(94vw, 900px);
-        max-width: 900px;
-        height: min(94dvh, 1040px);
-        max-height: 94dvh;
-        padding: 36px;
-    }
-
-    .chat-preview-card-user-name-wrapper {
-        display: flex;
-        align-items: center;
-        min-width: 0;
-        gap: 6px;
-    }
-
-    .chat-preview-card-user-name {
-        min-width: 0;
-        flex: 1 1 auto;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-    }
-
-    .chat-preview-card-status {
-        flex: 0 0 10px;
-        width: 10px;
-        height: 10px;
-        margin-left: 0;
-    }
-
-    .chat-preview-card-time {
-        font-size: 0.8rem;
-        line-height: 1;
-        opacity: 0.85;
-    }
-
-    .gender-preference-section h4 {
-        font-size: 1.2rem;
-        letter-spacing: 0.7px;
-    }
-
-    .gender-preference-section label {
-        font-size: 1.22rem;
-        line-height: 1.45;
-        gap: 12px;
-    }
-
-    .gender-preference-section input[type="checkbox"] {
-        width: 22px;
-        height: 22px;
-    }
-
-    .gender-preference-section button[type="submit"] {
-        font-size: 1.1rem;
-        padding: 12px 24px;
-    }
-}
-
-/* --- ONLY TABLET VIEW --- */
-@media (min-width: 641px) and (max-width: 899px) {
-    .main {
-        font-size: 20px;
-    }
-
-    .title {
-        font-size: 48px;
-    }
-
-    h2 {
-        font-size: 2rem;
-    }
-
-    h3 {
-        font-size: 1.4rem;
-    }
-
-    p,
-    label,
-    button,
-    input,
-    select,
-    textarea {
-        font-size: 1.05rem;
-    }
-
-    .header-nav-button,
-    .header-button,
-    .auth-switch-button,
-    .profile-summary button,
-    .gender-preference-section button[type="submit"],
-    .lookup-form button {
-        font-size: 1.05rem;
-    }
-
-    .profile-card-name,
-    .recommendation-card-name-age,
-    .chat-message-name {
-        font-size: 1.15rem;
-    }
-
-    .profile-card-info-label,
-    .profile-card-info-value,
-    .chat-message-text,
-    .lookup-message,
-    .auth-message {
-        font-size: 1rem;
-    }
-
-    .recommendation-card-tag {
-        font-size: 0.95rem;
-        padding: 7px 14px;
-    }
-
-    .modal {
-        width: min(92vw, 720px);
-        max-width: 650px;
-        max-height: 88dvh;
-        padding: 26px 28px;
-    }
-
-    .modal .profile-summary {
-        width: 100%;
-    }
-
-    .header-nav {
-        width: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-    }
-
-    .header-nav-button {
-        flex: 0 0 auto;
-        white-space: nowrap;
-    }
-
-    .header-nav::-webkit-scrollbar {
-        height: 0;
-    }
-
-    .chat-preview-card-user-name-wrapper {
-        display: flex;
-        align-items: center;
-        min-width: 0;
-        gap: 6px;
-    }
-
-    .chat-preview-card-user-name {
-        min-width: 0;
-        flex: 1 1 auto;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-    }
-
-    .chat-preview-card-status {
-        flex: 0 0 10px;
-        width: 10px;
-        height: 10px;
-        margin-left: 0;
-    }
-
-    .chat-preview-card-time {
-        font-size: 0.78rem;
-        line-height: 1;
-        opacity: 0.85;
-    }
-
-    .gender-preference-section h4 {
-        font-size: 1rem;
-        letter-spacing: 0.6px;
-    }
-
-    .gender-preference-section label {
-        font-size: 1.08rem;
-    }
-
-    .gender-preference-section button[type="submit"] {
-        font-size: 1rem;
-    }
-}
-
-/* --- ONLY PHONE VIEW --- */
-@media (max-width: 640px) {
-    .main {
-        margin: 0;
-        border-radius: 0;
-        min-height: 100vh;
-        padding: 14px;
-    }
-
-    .title {
-        font-size: 30px;
-        margin-bottom: 14px;
-    }
-
-    .modal {
-        width: calc(100% - 20px);
-        max-width: none;
-        max-height: calc(100dvh - 20px);
-        padding: 18px;
-        border-radius: 12px;
-        box-sizing: border-box;
-        overflow-y: auto;
-    }
-
-    .modal-backdrop {
-        align-items: flex-start;
-        padding: 10px;
-        box-sizing: border-box;
-    }
-
-    .lookup-form {
-        flex-direction: column;
-    }
-
-    .lookup-form input,
-    .lookup-form button {
-        width: 100%;
-    }
-
-    .user-info {
-        font-size: 0.9rem;
-    }
-
-    .user-info-row > div > p {
-        font-size: 0.75rem;
-    }
-
-    .header-nav {
-        width: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-    }
-
-    .header-nav-button {
-        flex: 0 0 auto;
-        white-space: nowrap;
-    }
-
-    .header-nav::-webkit-scrollbar {
-        height: 0;
+        max-height: 200px;
     }
 
     .dashboard .friends-carousel-wrapper {
-        display: grid;
-        grid-template-columns: 34px minmax(0, 1fr) 34px;
+        width: 100%;
+        min-width: 0;
         align-items: center;
-        gap: 8px;
     }
 
     .dashboard .friends-carousel-wrapper .carousel-arrow {
-        width: 34px;
-        height: 34px;
-        padding: 0;
-        align-self: center;
-        justify-self: center;
-        flex: 0 0 34px;
+        flex: 0 0 30px;
     }
 
     .dashboard .friends-carousel {
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        gap: 10px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        flex: 1;
         min-width: 0;
+        max-width: 100%;
         overflow: hidden;
     }
 
     .dashboard .dashboard-friend-card {
-        flex: 0 0 calc((100% - 10px) / 2);
-        max-width: calc((100% - 10px) / 2);
-    }
-
-    .dashboard .incoming-requests,
-    .dashboard .sent-requests {
-        height: 280px;
-        min-height: 280px;
-        padding: 8px;
-        border-radius: 10px;
-    }
-
-    .dashboard .incoming-requests-list-scroll,
-    .dashboard .sent-requests-list-scroll {
-        gap: 6px;
-        max-height: 210px;
-        padding-right: 2px;
-    }
-
-    .dashboard .sent-request-preview-content {
-        grid-template-columns: 36px 1fr auto;
-        gap: 8px;
-        padding: 8px 10px;
-    }
-
-    .dashboard .incoming-request-preview-content {
-        grid-template-columns: 36px 1fr auto auto;
-        gap: 8px;
-        padding: 8px 10px;
-    }
-
-    .dashboard .sent-request-preview-avatar,
-    .dashboard .incoming-request-preview-avatar {
-        width: 36px;
-        height: 36px;
-    }
-
-    .dashboard .sent-request-preview-name,
-    .dashboard .incoming-request-preview-name {
-        font-size: 0.85rem;
-    }
-
-    .dashboard .sent-request-preview button,
-    .dashboard .incoming-request-preview button {
-        padding: 5px 8px;
-        font-size: 0.78rem;
-    }
-
-    .recommendation-card {
         width: 100%;
-    }
-
-    .profile-card-info {
-        grid-template-columns: 1fr;
-    }
-
-    .main.main-chats {
-        height: 100dvh;
-        min-height: 100dvh;
-        padding: 14px 14px 0;
-    }
-
-    .main-chats {
-        height: 100%;
-        min-height: 0;
+        max-width: 100%;
+        min-width: 0;
         overflow: hidden;
     }
 
-    .chats-page {
-        display: flex;
+    .dashboard .dashboard-friend-name {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .recommendation-header {
         flex-direction: column;
-        height: 100%;
-        min-height: 0;
-        border-bottom-left-radius: 0;
-        border-bottom-right-radius: 0;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .distance-control {
+        width: 100%;
+        min-width: 0;
+        padding: 10px 12px;
+    }
+
+    .recommendation-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .recommendation-carousel {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr) 32px;
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .recommendation-cards-container {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .recommendation-carousel .carousel-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 1.1rem;
+        line-height: 1;
+    }
+
+    .recommendation-card {
+        flex: 0 0 215px;
+        width: 215px;
+        max-width: 215px;
+        margin: 0 auto;
+    }
+
+    .recommendation-carousel .carousel-arrow:first-child {
+        margin-left: -10px;
+    }
+
+    .recommendation-carousel .carousel-arrow:last-child {
+        transform: translateX(10px);
+    }
+
+    .main-chats {
+        height: auto;
+        max-height: 860px;
+    }
+
+    .chats-page {
+        flex-direction: column;
+        overflow: hidden;
     }
 
     .chats-page-sidebar {
         width: 100%;
         min-width: 0;
-        flex: 0 0 auto;
-        overflow: hidden;
         border-right: none;
         border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-        max-height: 126px;
-    }
-
-    .chats-page-sidebar-label {
-        padding: 10px 12px;
-        font-size: 14px;
     }
 
     .chats-page-main {
-        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
         min-height: 0;
-        display: flex;
-        overflow: hidden;
-    }
-
-    .open-chat {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow: hidden;
-    }
-
-    .messages-list {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow: hidden;
-    }
-
-    .messages-list-body {
-        height: 100%;
-        min-height: 0;
-        overflow-y: auto;
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
-        padding: 12px;
+        flex: 1;
     }
 
     .chats-list {
-        width: 100%;
         overflow-x: auto;
         overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
     }
 
     .chats-list-content {
         display: flex;
         flex-direction: row;
-        gap: 8px;
-        padding: 8px;
+        align-items: stretch;
         width: max-content;
         min-width: 100%;
+        gap: 12px;
+        padding: 12px;
+        box-sizing: border-box;
     }
 
     .chat-preview-card {
+        flex: 0 0 220px;
         border-bottom: none;
-        flex: 0 0 min(220px, 70vw);
-        border-radius: 10px;
+        border-radius: 12px;
         overflow: hidden;
-    }
-
-    .chat-preview-card-button {
-        height: 100%;
+        background: rgba(255, 255, 255, 0.08);
     }
 
     .chat-preview-card-content {
-        grid-template-columns: 40px minmax(0, 1fr) auto;
-        grid-template-rows: 20px 20px;
-        column-gap: 8px;
+        grid-template-rows: 10px 20px;
         row-gap: 2px;
-        padding: 10px 12px;
+        padding: 8px 10px;
     }
 
     .chat-preview-card-content .chat-message-avatar {
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
     }
 
-    .chat-preview-card-user-name-wrapper {
-        display: flex;
-        align-items: center;
-        min-width: 0;
-        gap: 6px;
-    }
-
-    .chat-preview-card-user-name {
-        font-size: 0.92rem;
-        min-width: 0;
-        flex: 1 1 auto;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-    }
-
-    .chat-preview-card-status {
-        flex: 0 0 10px;
-        width: 10px;
-        height: 10px;
-        margin-left: 0;
-    }
-
-    .chat-preview-card-message {
-        font-size: 0.82rem;
-    }
-
+    .chat-preview-card-user-name,
+    .chat-preview-card-message,
     .chat-preview-card-time {
-        font-size: 0.72rem;
-        opacity: 0.85;
+        font-size: 0.9rem;
     }
 
-    .chat-preview-card-unread-count {
-        min-width: 18px;
-        height: 18px;
-        font-size: 10px;
+    .chat-message-text {
+        font-size: 13px;
+        padding: 7px 10px;
     }
 
     .chat-message-name {
@@ -2860,9 +2520,10 @@ body {
         font-size: 10px;
     }
 
-    .chat-message-text {
-        font-size: 13px;
-        line-height: 1.3;
-        padding: 7px 10px;
+    .profile-summary {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
     }
 }

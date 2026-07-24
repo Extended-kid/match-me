@@ -33,7 +33,9 @@ function App() {
     const [hasLocation, setHasLocation] = useState(false);
 
     const hasCompleteProfile = Boolean(profile?.isComplete);
-    const hasPreferredGenders = Array.isArray(profile?.preferredGenders) && profile.preferredGenders.length > 0;
+    const hasPreferredGenders =
+        Array.isArray(profile?.preferredGenders) &&
+        profile.preferredGenders.length > 0;
 
     const isUserSetupComplete =
         hasCompleteProfile && hasPreferredGenders && location;
