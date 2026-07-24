@@ -129,12 +129,14 @@ function ProfileForm({
     }
 
     function handleGeolocationSuccess(position: any): void {
-        const { latitude, longitude } = position.cords;
+        const { latitude, longitude } = position.coords;
+        console.log(latitude, longitude);
 
         setFormData((previousData) => ({
             ...previousData,
-            locationLatitude: latitude,
-            locationLongitude: longitude,
+            locationName: "",
+            locationLatitude: latitude.toFixed(3),
+            locationLongitude: longitude.toFixed(3),
         }));
     }
 
@@ -296,6 +298,7 @@ function ProfileForm({
                         <button
                             type="button"
                             className="profile-form-location-button"
+                            onClick={() => handleUseCurrentLocation()}
                         >
                             Use current location
                         </button>
@@ -305,7 +308,7 @@ function ProfileForm({
                         name="locationName"
                         value={formData.locationName}
                         onChange={handleInputChange}
-                        placeholder="Location"
+                        placeholder="Location Name"
                     />
 
                     <input
