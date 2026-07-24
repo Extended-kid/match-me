@@ -247,7 +247,15 @@ function ProfileForm({
                 </section>
 
                 <section className="profile-form-location-fields">
-                    <h4 className="profile-form-title">Location</h4>
+                    <div className="profile-form-location-header">
+                        <h4 className="profile-form-title">Location</h4>
+                        <button
+                            type="button"
+                            className="profile-form-location-button"
+                        >
+                            Use current location
+                        </button>
+                    </div>
 
                     <input
                         name="locationName"
