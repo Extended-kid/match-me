@@ -2258,6 +2258,31 @@ body {
 
 /* --- TABLET VIEW --- */
 @media (min-width: 641px) and (max-width: 899px) {
+    .dashboard {
+        align-content: start;
+        align-items: start;
+    }
+
+    .dashboard > * {
+        align-self: start;
+    }
+
+    .recommendation-content {
+        height: auto;
+        align-self: start;
+    }
+
+    .recommendation-carousel {
+        gap: 12px;
+        align-items: center;
+    }
+
+    .recommendation-cards-container {
+        flex: 1;
+        margin: 0;
+        justify-content: center;
+        gap: 60px;
+    }
 }
 
 /* --- PHONE VIEW --- */

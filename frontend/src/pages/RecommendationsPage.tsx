@@ -21,10 +21,16 @@ function RecommendationsPage() {
     const [preferedDistance, setPreferedDistance] = useState(maxDistance);
     const [appliedDistance, setAppliedDistance] = useState(maxDistance);
     const [cardsPerPage, setCardsPerPage] = useState(() =>
-        window.innerWidth <= 1024 ? 1 : 3,
+        getCardsPerPage(window.innerWidth),
     );
 
     const totalPages = Math.ceil(recommendedIds.length / cardsPerPage);
+
+    function getCardsPerPage(width: number) {
+        if (width <= 640) return 1; // phone
+        if (width <= 899) return 2; // normal tablet
+        return 3; // large tablet/desktop
+    }
 
     function renderDistanceSlider() {
         return (
@@ -97,7 +103,7 @@ function RecommendationsPage() {
 
     useEffect(() => {
         function handleResize() {
-            setCardsPerPage(window.innerWidth <= 1024 ? 1 : 3);
+            setCardsPerPage(getCardsPerPage(window.innerWidth));
         }
 
         window.addEventListener("resize", handleResize);
