@@ -9,6 +9,12 @@ type ProfileFormProps = {
     onProfileSaved: (profile: Profile) => void;
 };
 
+type GeolocationPosition = {
+    latitude: number;
+    longitude: number;
+    accuracy: number;
+};
+
 function ProfileForm({
     profile,
     userLocation,
@@ -120,6 +126,46 @@ function ProfileForm({
                     : [...previousData.preferredGenders, gender],
             };
         });
+    }
+
+    function handleGeolocationSuccess(position: any): void {
+        const { latitude, longitude } = position.coords;
+        console.log(latitude, longitude);
+
+        setFormData((previousData) => ({
+            ...previousData,
+            locationName: "",
+            locationLatitude: latitude.toFixed(3),
+            locationLongitude: longitude.toFixed(3),
+        }));
+    }
+
+    function handleGeolocationError(error: any): void {
+        console.error(error);
+
+        if (error.code === error.PERMISSION_DENIED) {
+            setMessage("Location permission denied");
+        }
+
+        if (error.code === error.POSITION_UNAVAILABLE) {
+            setMessage("Location is unavailable");
+        }
+
+        if (error.code === error.TIMEOUT) {
+            setMessage("Location request timed out");
+        }
+    }
+
+    async function handleUseCurrentLocation() {
+        if (!navigator.geolocation) {
+            setMessage("Your browser does not support geolocation");
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            handleGeolocationSuccess,
+            handleGeolocationError,
+        );
     }
 
     function validateForm(): string | null {
@@ -252,6 +298,7 @@ function ProfileForm({
                         <button
                             type="button"
                             className="profile-form-location-button"
+                            onClick={() => handleUseCurrentLocation()}
                         >
                             Use current location
                         </button>
@@ -261,7 +308,7 @@ function ProfileForm({
                         name="locationName"
                         value={formData.locationName}
                         onChange={handleInputChange}
-                        placeholder="Location"
+                        placeholder="Location Name"
                     />
 
                     <input
