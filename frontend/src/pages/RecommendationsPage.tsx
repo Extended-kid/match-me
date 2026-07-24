@@ -30,7 +30,7 @@ function RecommendationsPage() {
         return (
             <div className="recommendation-header">
                 <h1 className="recommendation-title">distance</h1>
-                
+
                 <div className="distance-control">
                     <div className="distance-info">
                         <span className="distance-label"></span>

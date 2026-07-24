@@ -582,8 +582,7 @@ body {
 
 .profile-form-profile-fields,
 .profile-form-gender-fields,
-.profile-form-location-fields
- {
+.profile-form-location-fields {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -607,7 +606,7 @@ body {
 .profile-form-gender-fields {
     grid-column: 2;
     grid-row: 2;
-    height:auto;
+    height: auto;
 }
 
 .profile-form-genders {
@@ -659,7 +658,6 @@ body {
 .profile-form-submit-container {
     grid-column: 2;
     grid-row: 3;
-
 }
 
 .profile-form button {
@@ -827,7 +825,8 @@ body {
     margin: 0;
     font-size: medium;
     letter-spacing: 0.5px;
-
+    min-width: 0;
+    flex: 1 1 auto;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -838,17 +837,16 @@ body {
     align-items: center;
     grid-column: 2;
     grid-row: 1;
-
     min-width: 0;
+    gap: 6px;
 }
 
 .chat-preview-card-status {
     width: 10px;
     height: 10px;
-
-    margin-left: 6px;
-
     border-radius: 50%;
+    flex: 0 0 10px;
+    margin-left: 0;
 }
 
 .chat-preview-card-status-online {
@@ -1143,7 +1141,7 @@ body {
 }
 
 .profile-edit-button:hover {
-    transform:translateY(-4px)
+    transform: translateY(-4px);
 }
 
 .profile-summary button {
@@ -1240,8 +1238,6 @@ body {
     background: linear-gradient(135deg, #1d4ed8, #2563eb);
 }
 
-
-
 /* =========================
    Recommendations Page
    ========================= */
@@ -1261,7 +1257,6 @@ body {
     flex-direction: column;
     padding: 14px;
     height: 100%;
-
 
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1379,7 +1374,7 @@ body {
     box-sizing: border-box;
     overflow: hidden;
     text-overflow: ellipsis;
-    
+
     background: linear-gradient(
         135deg,
         rgba(37, 99, 235, 0.1),
@@ -1473,8 +1468,6 @@ body {
     border: 3px solid #e3edfc;
     flex-shrink: 0;
 }
-
-
 
 .profile-card-header-content {
     display: flex;
@@ -2231,105 +2224,42 @@ body {
 /* ===================
    RESPONSIVENESS
    =================== */
-/* --- TABLET AND PHONE VIEW --- */
-@media (max-width: 1366px) {
-    .main {
-        margin: 12px;
-        padding: 20px;
-        min-height: calc(100vh - 24px);
-    }
-
-    .main:not(.main-chats) {
-        min-height: calc(100vh - 24px);
-    }
-
-    .app-header {
-        align-items: stretch;
-    }
-
-    .header-nav {
-        width: 100%;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .header-nav-button,
-    .header-button {
-        min-height: 42px;
-    }
-
-    .profile-summary,
-    .gender-preference-section {
-        width: 100%;
-    }
-
-    .dashboard {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "friends"
-            "carousel"
-            "incoming"
-            "sent";
-    }
-
-    .recommendations-page {
-        align-content: start;
-    }
-
-    .recommendation-carousel {
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        margin-top: 20px;
-    }
-
-    .recommendation-cards-container {
-        width: auto;
-        display: flex;
-        justify-content: center;
-        flex-wrap: nowrap;
-    }
-
-    .carousel-arrow {
-        flex-shrink: 0;
-    }
-
-    .recommendation-card {
-        width: min(420px, 100%);
-        max-width: 100%;
-        height: auto;
-        min-height: 260px;
-    }
-
-    .chats-page {
-        flex-direction: row;
-    }
-
-    .chats-page-sidebar {
-        width: 280px;
-        min-width: 240px;
-        max-height: none;
-        border-right: 1px solid rgba(255, 255, 255, 0.2);
-        border-bottom: none;
-    }
-
-    .chats-page-main {
-        min-height: 0;
-    }
-}
-
 /* --- IPAD PRO / LARGE TABLET TUNING --- */
 @media (min-width: 900px) and (max-width: 1366px) {
-    
+    .dashboard {
+        align-content: start;
+        align-items: start;
+    }
+
+    .dashboard > * {
+        align-self: start;
+    }
+
+    .recommendation-content {
+        height: auto;
+        min-height: 420px;
+        max-height: 520px;
+        align-self: start;
+    }
+
+    .main {
+        min-height: auto;
+        height: auto;
+        align-content: start;
+        grid-template-rows: auto auto;
+    }
+
+    .messages-list-body {
+        min-height: 600px;
+        max-height: 650px;
+        overflow-y: auto;
+    }
 }
 
-/* --- ONLY TABLET VIEW --- */
+/* --- TABLET VIEW --- */
 @media (min-width: 641px) and (max-width: 899px) {
-    
 }
 
-/* --- ONLY PHONE VIEW --- */
+/* --- PHONE VIEW --- */
 @media (max-width: 640px) {
-
 }
