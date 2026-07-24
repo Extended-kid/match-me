@@ -2287,4 +2287,243 @@ body {
 
 /* --- PHONE VIEW --- */
 @media (max-width: 640px) {
+    .main {
+        overflow-x: hidden;
+        margin: 0 auto;
+        border-radius: 0;
+    }
+
+    .app-header {
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 0;
+    }
+
+    .header-actions {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .header-nav {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        gap: 12px;
+    }
+
+    .header-nav-button {
+        flex: 0 0 auto;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "friends"
+            "carousel"
+            "incoming"
+            "sent";
+    }
+
+    .dashboard .incoming-requests,
+    .dashboard .sent-requests {
+        width: 100%;
+        min-width: 0;
+        height: 300px;
+        min-height: 300px;
+    }
+
+    .dashboard .incoming-requests-list-scroll,
+    .dashboard .sent-requests-list-scroll {
+        max-height: 200px;
+    }
+
+    .dashboard .friends-carousel-wrapper {
+        width: 100%;
+        min-width: 0;
+        align-items: center;
+    }
+
+    .dashboard .friends-carousel-wrapper .carousel-arrow {
+        flex: 0 0 30px;
+    }
+
+    .dashboard .friends-carousel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        flex: 1;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .dashboard .dashboard-friend-card {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .dashboard .dashboard-friend-name {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .recommendation-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .distance-control {
+        width: 100%;
+        min-width: 0;
+        padding: 10px 12px;
+    }
+
+    .recommendation-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .recommendation-carousel {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr) 32px;
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .recommendation-cards-container {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .recommendation-carousel .carousel-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 1.1rem;
+        line-height: 1;
+    }
+
+    .recommendation-card {
+        flex: 0 0 215px;
+        width: 215px;
+        max-width: 215px;
+        margin: 0 auto;
+    }
+
+    .recommendation-carousel .carousel-arrow:first-child {
+        margin-left: -10px;
+    }
+
+    .recommendation-carousel .carousel-arrow:last-child {
+        transform: translateX(10px);
+    }
+
+    .main-chats {
+        height: auto;
+        max-height: 860px;
+    }
+
+    .chats-page {
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .chats-page-sidebar {
+        width: 100%;
+        min-width: 0;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .chats-page-main {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        flex: 1;
+    }
+
+    .chats-list {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .chats-list-content {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        width: max-content;
+        min-width: 100%;
+        gap: 12px;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .chat-preview-card {
+        flex: 0 0 220px;
+        border-bottom: none;
+        border-radius: 12px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .chat-preview-card-content {
+        grid-template-rows: 10px 20px;
+        row-gap: 2px;
+        padding: 8px 10px;
+    }
+
+    .chat-preview-card-content .chat-message-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .chat-preview-card-user-name,
+    .chat-preview-card-message,
+    .chat-preview-card-time {
+        font-size: 0.9rem;
+    }
+
+    .chat-message-text {
+        font-size: 13px;
+        padding: 7px 10px;
+    }
+
+    .chat-message-name {
+        font-size: 12px;
+    }
+
+    .chat-message-time {
+        font-size: 10px;
+    }
+
+    .profile-summary {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
 }
