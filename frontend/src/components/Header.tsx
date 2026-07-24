@@ -20,7 +20,6 @@ const navItems: { page: Page; label: string }[] = [
     { page: "interests", label: "Your interests" },
     { page: "preferences", label: "Partner preferences" },
     { page: "profile", label: "Profile" },
-    { page: "test", label: "Test" },
 ];
 
 function Header({

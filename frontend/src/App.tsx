@@ -25,7 +25,7 @@ function App() {
     const [isLoading, setIsLoading] = useState(true);
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
     const [profile, setProfile] = useState<Profile | null>(null);
-    const [activePage, setActivePage] = useState<Page>("chats");
+    const [activePage, setActivePage] = useState<Page>("dashboard");
     const [openChatId, setOpenChatId] = useState<number | null>(null);
     const [hasUnreadMessages, setHasUnreadMessages] = useState<boolean>(false);
     const [incomingRequestsCount, setIncomingRequestsCount] = useState(0);

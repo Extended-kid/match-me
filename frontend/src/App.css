@@ -1879,6 +1879,7 @@ body {
     object-fit: cover;
     border: 2px solid #838282;
     box-sizing: border-box;
+    cursor: pointer;
 }
 
 /* =========================
