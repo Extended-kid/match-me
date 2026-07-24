@@ -9,6 +9,12 @@ type ProfileFormProps = {
     onProfileSaved: (profile: Profile) => void;
 };
 
+type GeolocationPosition = {
+    latitude: number;
+    longitude: number;
+    accuracy: number;
+};
+
 function ProfileForm({
     profile,
     userLocation,
@@ -122,12 +128,42 @@ function ProfileForm({
         });
     }
 
-    async function handleUseCurrentLocation() {
-        try {
-        } catch (error) {
-            console.error("Location request failed:", error);
-            setMessage("Location failed. Check console.");
+    function handleGeolocationSuccess(position: any): void {
+        const { latitude, longitude } = position.cords;
+
+        setFormData((previousData) => ({
+            ...previousData,
+            locationLatitude: latitude,
+            locationLongitude: longitude,
+        }));
+    }
+
+    function handleGeolocationError(error: any): void {
+        console.error(error);
+
+        if (error.code === error.PERMISSION_DENIED) {
+            setMessage("Location permission denied");
         }
+
+        if (error.code === error.POSITION_UNAVAILABLE) {
+            setMessage("Location is unavailable");
+        }
+
+        if (error.code === error.TIMEOUT) {
+            setMessage("Location request timed out");
+        }
+    }
+
+    async function handleUseCurrentLocation() {
+        if (!navigator.geolocation) {
+            setMessage("Your browser does not support geolocation");
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            handleGeolocationSuccess,
+            handleGeolocationError,
+        );
     }
 
     function validateForm(): string | null {
