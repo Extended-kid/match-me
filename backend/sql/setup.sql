@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS messages (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE TABLE user_dismiss_actions (
+CREATE TABLE IF NOT EXISTS user_dismiss_actions (
     id SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     dismissed_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -91,14 +91,14 @@ CREATE TABLE user_dismiss_actions (
     CHECK(user_id != dismissed_user_id)
 );
 
-CREATE TABLE chat_read_status (
+CREATE TABLE IF NOT EXISTS chat_read_status (
     chat_id INTEGER NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     last_read_message_id INTEGER REFERENCES messages(id) ON DELETE SET NULL,
     PRIMARY KEY (chat_id, user_id)
 );
 
-CREATE TABLE user_locations (
+CREATE TABLE IF NOT EXISTS user_locations (
     user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     name TEXT NOT NULL CHECK (char_length(trim(name)) > 0),
     latitude DOUBLE PRECISION NOT NULL CHECK (latitude BETWEEN -90 AND 90),
